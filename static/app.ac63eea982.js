@@ -1968,9 +1968,10 @@ function routeOfUrl(url){
   };
 })();
 function _ensureNavSentinel(){
-  if(__navSentinelReady) return;
-  history.pushState({__navSentinel:true},"");
-  __navSentinelReady=true;
+  /* v2.26.67：废弃哨兵。pushState 会制造可退历史条目，iOS 边缘右滑=history.back，
+     系统据此把栈底旧板块画面拉进视口（双页预览）。全程改用 replaceState，
+     使 PWA 历史栈保持单条，右滑无可退目标。此函数保留为空操作以兼容调用点。 */
+  return;
 }
 function go(mod,opts){
   opts=opts||{};
@@ -2011,18 +2012,22 @@ function go(mod,opts){
   if(!opts.fromPop){
     const target=navTarget(__navCur);
     if(location.hash!==target) history.replaceState({mod:mod},"",target);
-    _ensureNavSentinel();
+    /* v2.26.67：不再压哨兵，历史栈保持单条 */
   }
   syncNav();
 }
 window.addEventListener("popstate",()=>{
-  /* V28_NAVGUARD：系统级侧滑/返回键触发后退时，立即弹回当前视图，禁止跨版块回退或退出应用。
-     replaceState/pushState 不触发 popstate，不会递归；页面内返回按钮走 JS，不受影响。 */
+  /* v2.26.67：系统级侧滑/返回键触发后退时弹回当前视图。
+     不再 pushState（那会制造可退历史，让 iOS 右滑反复出现旧板块预览）；
+     仅用 replaceState 把地址栏改回当前路由，历史栈始终单条。 */
   var t=navTarget(__navCur);
   if(location.hash!==t) history.replaceState({mod:__navCur.mod},"",t);
-  history.pushState({__navSentinel:true},"");
 });
 window.addEventListener("hashchange",()=>{
+  /* v2.26.67 回退守卫：系统右滑引起的 hash 变化会与内部路由不一致，
+     此时直接 replaceState 弹回，绝不 go() 切板块（杜绝"滑一下退回材料库"）。 */
+  const t=navTarget(__navCur);
+  if(location.hash!==t){ history.replaceState({mod:__navCur.mod},"",t); return; }
   const r=parseRoute();
   const curMod=(document.querySelector(".module.active")||{}).id;
   if(curMod!=="m-"+r.mod) go(r.mod,{fromPop:true,course:r.course,step:r.step,sub:r.sub});
