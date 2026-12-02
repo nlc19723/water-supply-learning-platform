@@ -2239,8 +2239,12 @@ if(window.ResizeObserver){
     var isIOS=/iP(hone|ad|od)/.test(ua)||
       ((navigator.platform==="MacIntel"||/Macintosh/.test(ua))&&navigator.maxTouchPoints>1);
     var isAndroid=/Android/i.test(ua);
-    var c=isIOS?"plat-ios":isAndroid?"plat-android":"plat-desktop";
+    /* v2.26.67 B批次：纯血鸿蒙(HarmonyOS NEXT / OpenHarmony / ArkWeb) UA 无 Android
+       字样，原逻辑会误判为 plat-desktop 而在手机上套用桌面布局；归入移动端并打标。 */
+    var isHarmony=/HarmonyOS|OpenHarmony|ArkWeb/i.test(ua);
+    var c=isIOS?"plat-ios":(isAndroid||isHarmony)?"plat-android":"plat-desktop";
     document.body.classList.add(c);
+    if(isHarmony) document.body.classList.add("plat-harmony");
     return c;
   }
   var PLAT=detectPlatform();

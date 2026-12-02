@@ -5150,3 +5150,24 @@ body.cv-focus #m-courses.module.active{
 @media (max-width: 768px){
   input,textarea,select{font-size:16px!important}
 }
+
+
+/* ==================================================================
+   v2.26.67 · B批次：鸿蒙移动端与折叠屏适配（2026-12-02）
+   增量覆盖 + 渐进增强：普通手机与桌面零影响，不动现有断点规则。
+   ================================================================== */
+/* B-1 md 两栏（600–860）：消除“860 单列 → 861 双列”断层突变。
+   双折叠展开(740–840)由一屏一列改为两列；861+ 沿用 auto-fill 平滑衔接。 */
+@media (min-width:600px) and (max-width:860px){
+  #mat-lib .grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+}
+/* B-2 折叠屏 Viewport Segments 渐进增强：仅在支持该 API 的浏览器生效，
+   普通设备整个媒体块被忽略。竖直铰链(book)：固定栏缩到单段，不跨折痕。 */
+@media (horizontal-viewport-segments:2){
+  .nav,.toast{max-width:env(viewport-segment-width 0)!important}
+  #mat-lib .wrap,#courseView .cv-md{padding-right:max(16px,calc(100vw - env(viewport-segment-right 1)))!important}
+}
+/* 水平铰链(tabletop)：正文限高到上半段，交互留在下半段。 */
+@media (vertical-viewport-segments:2) and (device-posture:tabletop){
+  #courseView .cv-main{max-height:env(viewport-segment-height 0)!important;overflow-y:auto!important}
+}
