@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-version" content="2.26.67">
+<meta name="app-version" content="2.26.94">
 <link rel="icon" type="image/png" href="favicon.png">
 <!-- PWA 配置 -->
 <link rel="manifest" href="manifest.json">
@@ -90,7 +90,7 @@ if ('serviceWorker' in navigator) {
 
 
 
-  <link rel="stylesheet" href="static/app.a73abab08c.css">
+  <link rel="stylesheet" href="static/app.d272014d9f.css">
   <style>
   /* 合版说明：材料库「材料图库/安装图库」与课程体系「课程分类库/练习题全库」两个切换器
      统一视觉——胶囊外框包住两个按钮、居中、加大一号；移动端随内容滚动不吸顶；桌面端下滑吸顶固定（见下方 media 规则）。
@@ -246,14 +246,14 @@ if ('serviceWorker' in navigator) {
       </div>
       <div class="navitem" data-mod="kb" role="tab" tabindex="0" aria-selected="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.66 3.58 3 8 3s8-1.34 8-3V5M4 11v6c0 1.66 3.58 3 8 3s8-1.34 8-3v-6"/></svg>
-        <span>知识库问答</span><span class="tag plan">规划中</span>
+        <span>知识库问答</span><span class="tag live">已上线</span>
       </div>
       <div class="navitem" data-mod="lab" role="tab" tabindex="0" aria-selected="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L4.6 18a2 2 0 0 0 1.7 3h11.4a2 2 0 0 0 1.7-3L14 9.5V3"/><path d="M7.5 15h9"/></svg>
         <span>功能实验区</span><span class="tag plan">实验中</span>
       </div>
     </nav>
-    <div class="side-foot">版本 v2.26.67<br>© 供水公司培训中心</div>
+    <div class="side-foot">版本 v2.26.94<br>© 供水公司培训中心</div>
   </aside>
 
   <!-- 主区 -->
@@ -265,7 +265,7 @@ if ('serviceWorker' in navigator) {
         <div class="msub" id="topSub">供水材料的图鉴与认知 · 点卡片看大图与完整说明</div>
       </div>
       <div class="spacer"></div>
-      <span class="ver-chip" id="verChip">v2.26.67</span>
+      <span class="ver-chip" id="verChip">v2.26.94</span>
       <span class="pill ok" id="stagePill" role="status" data-state="ok">阶段一 · 已上线</span>
     </div>
     <div class="content" id="mainContent" tabindex="-1">
@@ -484,25 +484,34 @@ if ('serviceWorker' in navigator) {
         </div>
       </section>
 
-      <!-- 模块四：知识库问答 -->
+      <!-- 模块四：知识库问答（v4.0 真实检索 · 1103 条） -->
       <section class="module" id="m-kb">
-        <div class="qa">
-          <div class="qabox">
-            <div class="search">
-              <input id="qaInput" placeholder="问供水：如「DN100 球墨铸铁管怎么连接？」" aria-describedby="qaTip">
-              <button class="btn primary" id="qaBtn" disabled aria-disabled="true">提问</button>
+        <div class="kb4">
+          <div class="kb4-head">
+            <div class="kb4-title">
+              <h2>知识库问答</h2>
+              <p>1103 条精炼问答，覆盖 145 门课。支持分类筛选、错字容错、口语理解、领域整词命中与多路召回。</p>
             </div>
-            <div class="qatip warn" id="qaTip">请输入问题关键词后提问，或从右侧知识分类点选</div>
-            <div class="answer" id="qaAnswer"></div>
+            <div class="kb4-stat"><b id="kbTotal">1103</b><span>条可检索</span></div>
           </div>
-          <div class="kat">
-            <h4>知识分类（规划）<span class="demo-badge">示例数据 · 篇数虚标</span></h4>
-            <div class="kitem" data-q="球墨铸铁管" role="button" tabindex="0">国家标准与规范 <span class="n">12 篇</span></div>
-            <div class="kitem" data-q="阀门" role="button" tabindex="0">操作规程 SOP <span class="n">28 篇</span></div>
-            <div class="kitem" data-q="爆管" role="button" tabindex="0">事故案例库 <span class="n">9 篇</span></div>
-            <div class="kitem" data-q="水表" role="button" tabindex="0">常见 FAQ <span class="n">45 条</span></div>
-            <div class="kitem" data-q="阀门井" role="button" tabindex="0">厂家样本 <span class="n">30+</span></div>
+          <div class="kb4-searchrow">
+            <div class="kb4-search">
+              <input id="qaInput" type="search" placeholder="问供水：如「伐门关不严怎么办」「4分管多大」" aria-describedby="qaTip" autocomplete="off">
+              <button class="btn primary" id="qaBtn" disabled aria-disabled="true">检索</button>
+            </div>
+            <div class="kb4-filters">
+              <label>分类 <select id="kbFcat"><option value="">全部</option></select></label>
+              <label>业务域 <select id="kbFd"><option value="">全部</option></select></label>
+              <label>意图 <select id="kbFi"><option value="">全部</option></select></label>
+              <label>课程 <input id="kbFc" placeholder="如 C34" aria-label="课程号筛选"></label>
+            </div>
           </div>
+          <div class="qatip" id="qaTip">输入问题后回车检索 · 支持错字与口语说法</div>
+          <div class="kb4-under" id="kbUnder" style="display:none"></div>
+          <div class="kb4-meta"><span id="kbCount">—</span><span id="kbRecall" class="kb4-recall"></span></div>
+          <div class="kb4-domgrid" id="kbDomgrid"></div>
+          <div class="kb4-list" id="qaAnswer"></div>
+          <button class="kb4-more" id="kbMore" style="display:none">加载更多</button>
         </div>
       </section>
 
@@ -650,10 +659,11 @@ if ('serviceWorker' in navigator) {
 
 <!-- V28_GESTURE_END -->
 
-  <script src="static/curriculum.ec40df4ab6.js"></script>
+  <script src="static/curriculum.dd4a79653dd8.js"></script>
   <script src="static/materials.1ff2e1adf0.js"></script>
   <script src="static/slang-data.js"></script>
   <script src="static/term-data.js"></script>
-  <script src="static/app.ac63eea982.js"></script>
+  <script src="static/kb-search.4b3191614d.js"></script>
+  <script src="static/app.405a0a20b1.js"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
  * 为什么图片能跨版本安全复用：图片文件名自带内容哈希（名称.哈希.jpg），
  * 内容变了文件名就变、URL 就变，缓存自然 miss 拿新图；内容没变则 URL 不变、命中缓存。
  */
-const APP_CACHE = 'water-learn-v2.26.67';
+const APP_CACHE = 'water-learn-v2.26.94';
 // XXXXXXXX 由 release.sh 根据 favicon + icons 内容指纹注入；图标不变则此名不变
 const ASSETS_CACHE = 'water-learn-assets-0e8c2d8b';
 
@@ -21,9 +21,10 @@ const APP_CORE = [
   './slang.html',
   './flange.html',
   './term.html',
-  './static/app.a73abab08c.css',
-  './static/app.ac63eea982.js',
-  './static/curriculum.ec40df4ab6.js',
+  './static/app.d272014d9f.css',
+  './static/app.405a0a20b1.js',
+  './static/kb-search.4b3191614d.js',
+  './static/curriculum.dd4a79653dd8.js',
   './static/materials.1ff2e1adf0.js',
   './static/slang-data.js',
   './static/flange-data.js',
@@ -160,7 +161,7 @@ const IMAGE_CORE = [
   './images/钢法兰（平焊对焊）.eef8817377.jpg',
   './images/钢焊接三通.1a5825dcfb.jpg',
   './images/钢焊接弯头.a59c2ce563.jpg',
-  './images/镁合金牺牲阳极.bf0aeadca8.jpg',
+  './images/镁合金牺牲阳极.bbce2c6d8a.jpg',
   './images/静音式（缓闭）止回阀.af7b265102.jpg',
   './images/鞍型管件（马鞍三通）.7ce83e498d.jpg',
   './images/黄铜内螺纹浮动球阀.6606a55ccd.jpg',

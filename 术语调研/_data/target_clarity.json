@@ -1,0 +1,34 @@
+{
+  "_说明": "v9 目标澄清门（输入层·闸㉖）：用户输入后先判定『要查的目标』是否明确。status=clear 才可直接进入采集（目的可由主题推断）；status=ambiguous/too_broad 时【必须停下】，用 candidate_targets / clarifying_questions 向用户确认目标，并在 clarification.user_answer 记录用户回答——没有用户回答禁止产出报告。",
+  "topic": "供水学习平台材料卡完整说明和课程中的专业名称、功能、缩略词术语解译，以及自来水行业术语拓展",
+  "screen": {
+    "signals": [
+      "命中宽泛词：行业",
+      "未命中强锚点（年份/相对时间/数字量纲/成对对比/监管文本/量化指标）",
+      "有多个对象但未说明比什么/看哪一面（缺对比维度词）",
+      "未限定地域/法域"
+    ],
+    "breadth_hits": [
+      "行业"
+    ],
+    "broad_topic_hits": [],
+    "strong_anchor_hits": [],
+    "weak_anchor_hits": [],
+    "intent_hits": [],
+    "paired_compare": false,
+    "region_hits": [],
+    "topic_len": 45,
+    "suggested_status": "ambiguous",
+    "note": "粗筛仅供参考：最终 status 由 agent 做 LLM 语义终审后写回。suggested=clear 才建议直接开跑；否则必须先向用户确认目标。判定口径：只认强锚点（年份/相对时间/数字量纲/成对对比/监管文本/量化指标）；意向问句（能不能买/该不该/哪个好…）无界定词时按模糊处理。"
+  },
+  "status": "",
+  "rationale": "",
+  "candidate_targets": [],
+  "clarifying_questions": [],
+  "clarification": {
+    "required": false,
+    "asked": false,
+    "user_answer": "",
+    "resolved_status": ""
+  }
+}

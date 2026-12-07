@@ -81,7 +81,7 @@ echo "图标资产指纹：$ASSET_FP"
 anchor_index_1='name="app-version" content="{V}"'   # meta
 anchor_index_2='版本 v{V}'                            # 侧栏底栏
 anchor_index_3='id="verChip">v{V}'                    # 角标
-anchor_version='"v":"{V}"'                           # version.json
+anchor_version='"v": "{V}"'                          # version.json（冒号后带空格）
 anchor_sw='water-learn-v{V}'                         # sw.js APP_CACHE 名
 anchor_assets='water-learn-assets-XXXXXXXX'          # sw.js ASSETS_CACHE 指纹占位
 
@@ -124,6 +124,11 @@ for fn, old, new_s in jobs:
     p = os.path.join(d, fn)
     s = open(p, encoding='utf-8').read()
     n = s.count(old)
+    # version.json 锚点兼容冒号后有无空格：{"v":"x"} / {"v": "x"}
+    if n == 0 and fn == 'version.json':
+        old = old.replace('"v":"', '"v": "')
+        new_s = new_s.replace('"v":"', '"v": "')
+        n = s.count(old)
     assert n == 1, f'{fn} 中锚点 {old!r} 命中 {n} 次（应为 1），已中止以防漏改/误改'
     open(p, 'w', encoding='utf-8').write(s.replace(old, new_s, 1))
     print(f'  ✓ {fn}: {old} -> {new_s}')

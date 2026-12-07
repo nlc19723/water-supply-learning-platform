@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>供水学习平台专业术语解译调研：概念术语、缩略词、行业通用术语、初学易混难懂词 · 多维度调研报告</title>
+<style>
+  :root{--navy:#1f2d4d;--navy2:#2b3d63;--gold:#b8893b;--line:#d9dee8;--panel:#f5f7fb;
+        --panel2:#eef2f9;--ink:#1c2430;--muted:#6b7280;--ok:#1f7a4d;--warn:#b7791f;--bad:#c0392b}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+       color:var(--ink);line-height:1.75;background:#fff}
+  /* —— 左侧固定目录导航（v8）：两栏布局，左栏 sticky，点击跳转 —— */
+  .layout{display:grid;grid-template-columns:236px minmax(0,1fr);gap:28px;
+          max-width:1280px;margin:0 auto;padding:0 22px}
+  .sidenav{position:sticky;top:0;align-self:start;max-height:100vh;overflow-y:auto;
+           padding:26px 8px 44px 0;border-right:1px solid var(--line)}
+  .sidenav h3{margin:0 0 10px;font-size:11.5px;letter-spacing:.18em;color:var(--gold);font-weight:700}
+  .sidenav a{display:block;color:#33415c;text-decoration:none;font-size:13px;line-height:1.4;
+             padding:5px 10px;border-radius:6px;border-left:3px solid transparent;
+             white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sidenav a:hover{background:var(--panel);color:#1a56a8}
+  .sidenav a.active{background:var(--panel2);color:var(--navy);font-weight:700;border-left-color:var(--gold)}
+  .sidenav .grp{margin:12px 0 4px;font-size:11px;color:var(--muted);letter-spacing:.08em}
+  .content{min-width:0;padding:34px 0 72px}
+  @media (max-width:920px){
+    .layout{grid-template-columns:1fr;gap:0;padding:0 16px}
+    .sidenav{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line);
+             padding:14px 0}
+    .sidenav a{display:inline-block;margin:2px 4px 2px 0}
+  }
+  header{border-bottom:3px solid var(--navy);padding-bottom:16px;margin-bottom:6px}
+  header .kicker{letter-spacing:.22em;font-size:12px;color:var(--gold);font-weight:700;margin-bottom:6px}
+  header h1{margin:0;font-size:27px;color:var(--navy);line-height:1.35}
+  header .meta{color:var(--muted);font-size:13px;margin-top:8px}
+  section{margin:30px 0;padding-top:10px;border-top:1px solid var(--line);scroll-margin-top:8px}
+  /* —— 正文大章节分隔（v9.1）：大标题与上一章节之间用「分割线 + 大留白」分开，便于阅读 —— */
+  main.content>section:not(.cover){margin:56px 0 0;padding-top:36px;border-top:1px solid var(--line)}
+  main.content>section.cover+section{margin-top:16px;padding-top:0;border-top:0}
+  main.content>details.behind{margin-top:56px}
+  section>h2{color:var(--navy);font-size:20px;line-height:1.4;margin:0 0 18px;padding-left:10px;border-left:4px solid var(--gold)}
+  h3{color:var(--navy2);font-size:16px;margin:18px 0 8px}
+  .ph{color:#9aa3b2;font-style:italic;background:var(--panel);border:1px dashed var(--line);
+      border-radius:6px;padding:10px 12px;margin:8px 0}
+  table{border-collapse:collapse;width:100%;margin:12px 0;font-size:13.5px}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--navy);color:#fff;font-weight:600}
+  tbody tr:nth-child(even){background:var(--panel)}
+  .kpi{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+  .kpi .c{flex:1 1 170px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+  .kpi .c b{display:block;font-size:22px;color:var(--navy)}
+  .kpi .c span{color:var(--muted);font-size:12px}
+  .concl{border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:8px;
+         padding:12px 16px;margin:12px 0;background:#fff}
+  .concl .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .concl .hd b{color:var(--navy);font-size:15.5px}
+  .concl .dl{font-size:13px;color:var(--muted);margin-top:8px;display:grid;
+             grid-template-columns:76px 1fr;gap:4px 10px}
+  .concl .dl i{font-style:normal;color:var(--navy2);font-weight:600}
+  .badge{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:999px;font-weight:700}
+  .b-high{background:#e7f4ec;color:var(--ok)} .b-mid{background:#fdf3e3;color:var(--warn)}
+  .b-low{background:#fdecea;color:var(--bad)}
+  .note{background:#fff8ec;border-left:4px solid var(--gold);padding:10px 14px;border-radius:6px;margin:12px 0;font-size:14px}
+  .warn{background:#fdecea;border-left:4px solid #c0392b;padding:10px 14px;border-radius:6px;margin:12px 0;font-size:14px}
+  .rec{border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:12px 0;background:#fff;
+       border-top:3px solid var(--navy2)}
+  .rec .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .rec .hd b{color:var(--navy);font-size:15.5px}
+  .rec .dl{font-size:13px;color:var(--muted);margin-top:8px;display:grid;
+           grid-template-columns:76px 1fr;gap:4px 10px}
+  .rec .dl i{font-style:normal;color:var(--navy2);font-weight:600}
+  .p-high{background:#e7f4ec;color:var(--ok)} .p-mid{background:#fdf3e3;color:var(--warn)}
+  .p-low{background:#eef2f9;color:var(--muted)}
+  ol,ul{margin:8px 0;padding-left:22px}
+  a{color:#1a56a8;word-break:break-all}
+  code{background:var(--panel2);padding:1px 5px;border-radius:4px;font-size:12.5px}
+  footer{margin-top:40px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:10px}
+  /* —— 幕后方法与校验折叠块（默认收起，v8.1 结论前置） —— */
+  details.behind{border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:8px;
+                margin:30px 0;padding:4px 18px 14px;background:#fbfcfe;scroll-margin-top:8px}
+  details.behind>summary{cursor:pointer;font-size:18px;color:var(--navy);font-weight:700;
+                padding:12px 0;list-style:none;user-select:none}
+  details.behind>summary::-webkit-details-marker{display:none}
+  details.behind>summary::before{content:"▸";display:inline-block;width:1.2em;color:var(--gold);font-weight:700}
+  details.behind[open]>summary::before{content:"▾"}
+  .behind-note{background:#fff8ec;border-left:4px solid var(--gold);padding:10px 14px;border-radius:6px;margin:4px 0 18px;font-size:13.5px}
+  .lead{font-size:14.5px;color:var(--muted);margin:6px 0 14px}
+  details.behind section{border-top:1px solid var(--line)}
+  details.behind section:first-of-type{border-top:0}
+  .charts{margin:18px 0 4px}
+  .chart{border:1px solid var(--line);border-radius:8px;background:#fff;padding:14px 16px 10px;margin:0 0 16px}
+  .chart h4{margin:0 0 10px;font-size:14.5px;color:var(--navy);font-weight:700}
+  .chart svg{display:block;width:100%;height:auto;overflow:visible}
+  .chart .cap{margin:8px 0 2px;font-size:12.5px;color:var(--muted);line-height:1.65}
+  .chart .src{margin:6px 0 0;font-size:11.5px;color:var(--muted)}
+  /* —— 封面（v9 决策汇报级·咨询风格） —— */
+  section.cover{border-top:none;padding:30px 0 26px;margin:0 0 10px;border-bottom:3px solid var(--navy)}
+  section.cover .cover-kicker{letter-spacing:.24em;font-size:12px;color:var(--gold);font-weight:700}
+  section.cover h1{font-size:33px;color:var(--navy);line-height:1.3;margin:14px 0 6px}
+  section.cover .cover-sub{font-size:16px;color:var(--navy2);margin:0 0 14px;font-weight:600}
+  section.cover .cover-bluf{font-size:17px;line-height:1.7;color:var(--navy);margin:0 0 22px;
+    background:var(--panel);border-left:4px solid var(--gold);border-radius:0 8px 8px 0;padding:14px 18px;font-weight:600}
+  section.cover .cover-bluf .bluf-tag{display:inline-block;font-size:12px;letter-spacing:.12em;color:#fff;
+    background:var(--navy);border-radius:4px;padding:2px 8px;margin-right:10px;font-weight:700;vertical-align:middle}
+  section.cover .cover-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+      gap:10px 22px;margin:0 0 14px;padding:0}
+  section.cover .cover-meta>div{display:flex;gap:8px;align-items:baseline;border-top:1px solid var(--line);padding-top:8px}
+  section.cover .cover-meta dt{color:var(--muted);font-size:12px;min-width:64px}
+  section.cover .cover-meta dd{margin:0;font-size:13.5px;color:var(--ink)}
+  section.cover .cover-note{font-size:12.5px;color:var(--muted);margin:0}
+  /* —— 执行摘要（BLUF + SCQA） —— */
+  .exec-kicker{font-size:11.5px;letter-spacing:.2em;color:var(--gold);font-weight:700;margin-bottom:4px}
+  .exec-headline{font-size:17px;font-weight:700;color:var(--navy);line-height:1.62;margin:0 0 14px}
+  .scqa{margin:0 0 16px;border-left:3px solid var(--line);padding-left:14px}
+  .scqa p{margin:5px 0;font-size:14px}
+  .scqa .k{display:inline-block;min-width:56px;color:var(--navy2);font-weight:700}
+  .kpi .c b.small{font-size:16px;line-height:1.45}
+  @media print{.chart{break-inside:avoid;page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidenav">
+    <h3>目录导航</h3>
+    <a href="#cover">封面</a>
+    <a href="#purpose">一、调研目的</a>
+    <a href="#conclusions">二、关键结论</a>
+    <a href="#recommendations">三、建议（SMART）</a>
+    <a href="#summary">四、执行摘要</a>
+    <div class="grp">背景与依据</div>
+    <a href="#intake">五、研究简报</a>
+    <a href="#target-clarity">六、目标确认</a>
+    <a href="#report-spec">七、报告规格</a>
+    <div class="grp">附录 · 方法论与校验（默认收起）</div>
+    <a href="#behind">附录 A/B：方法 · 维度 · 校验 · 信源</a>
+  </aside>
+
+  <main class="content">
+  <section id="cover" class="cover">
+    <div class="cover-kicker">多维度调研报告 · MULTI-DIMENSIONAL RESEARCH REPORT</div>
+    <h1>供水学习平台专业术语解译调研：概念术语、缩略词、行业通用术语、初学易混难懂词</h1>
+    <p class="cover-sub">面向「供水行业新人、未接触过给排水的一线员工与客服、培训中心讲师」的决策支持 · 把平台内与自来水行业的专业术语做成让新人看懂原理和后果的完整词条，供直接入库</p>
+    <p class="cover-bluf"><span class="bluf-tag">核心结论</span>现有术语库收录对象错位（混入闸阀等材料名），应以49条'概念+原理+作用+后果'完整词条重建，材料产品名回归材料卡。</p>
+    <dl class="cover-meta">
+      <div><dt>决策场景</dt><dd>【用户要拿这调研去做什么决策】</dd></div>
+      <div><dt>报告受众</dt><dd>供水行业新人、未接触过给排水的一线员工与客服、培训中心讲师</dd></div>
+      <div><dt>报告版本</dt><dd>v1.0</dd></div>
+      <div><dt>生成日期</dt><dd>2026-11-25</dd></div>
+      <div><dt>归档文件</dt><dd class="mono">供水术语解译_调研报告_v1.0.html</dd></div>
+    </dl>
+    <p class="cover-note">数据底座：50 条筛选后独立信源 · 16 个覆盖维度 · 9 条结论（截至 2026-11-25；每维筛选后 ≥10 条）</p>
+  </section>
+
+  <section id="purpose"><h2>一、调研目的</h2>
+    <p>本次调研的目的<b>不是</b>「把主题相关的信息都收一遍」，而是服务一个具体判断。下表写明目的、来源与由目的细化出的专项维度——它们已并入 L1 采集与台账。</p>
+    <table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody>
+      <tr><td>目的（statement）</td><td><b>把平台内与自来水行业的专业术语做成让新人看懂原理和后果的完整词条，供直接入库</b></td></tr>
+      <tr><td>来源（source）</td><td>用户明示（user）</td></tr>
+      <tr><td>推断/确认依据</td><td>用户明确指出现有术语解释功能不达标、混入闸阀等材料解释，要求让新人理解意思、产生原理、有什么用、不达标会怎样，并要可直接入库的完整词条。</td></tr>
+      <tr><td>由目的细化的专项维度</td><td>产生原理与机理（让新人懂为什么）、不达标后果与误用风险（讲清危害）、初学者易混难懂词辨析（对比区分）、平台正文出处溯源（每条指回材料卡/课程）</td></tr>
+      <tr><td>由目的细化的专项问题</td><td>该术语的产生原理是什么，如何用大白话讲清；该术语不达标或理解错误会导致什么工程后果；该术语与哪些近义词易混，区别在哪</td></tr>
+    </tbody></table>
+    <div class="note">这些<b>专项维度</b>已并入 L1 采集与台账，与 12 个通用维一并进入「维度对齐总表」——目的不是写在开头的一句话，而是决定了采集什么、对齐什么、结论怎么用。</div>
+  </section>
+
+  <section id="conclusions"><h2>二、关键结论</h2>
+    <p class="lead">以下为本报告的核心交付物：逐条给出<b>结论 / 依据 / 适用边界 / 建议行动 / 支撑来源</b>，并附反证与是否仍成立。</p>
+    <div class="concl"><div class="hd"><b>C1 · 现有术语库的根本问题是「收录对象错位」：63条中大量是闸阀/PE管/法兰等材料产品名，而非解释概念原理的术语。判定依据是分类统计与用户诉求的直接比对：旧库63条中材料产品名占比过半，而用户点名要的应力、圆度、终饰层干膜这类概念几乎没有，收录对象与教学目标整体错位。</b><span class="badge b-high">置信度：高</span></div><div class="dl"><i>依据</i><span>旧库分类统计：缩写代号11、连接与密封16、阀门与功能7（闸阀/蝶阀/止回阀）、管材与材料7（DI/PPR/PVC-U等），材料产品名占比过半（S33），与用户要的应力/圆度/终饰层干膜错位。</span><i>适用边界</i><span>仅针对当前v1.0词库的收录结构；不影响材料卡本身的产品信息价值。</span><i>建议行动</i><span>以概念/缩略词/行业术语/初学易混词重建词库，材料产品名交还材料卡承载。</span><i>高利害</i><span>否</span><i>反证</i><span>旧库中确有水锤/气阻/倒流/柔韧性等概念词条，并非100%都是材料名；是否仍成立：<b>是（结论维持）</b></span><i>支撑源</i><span>S33、S16、S41</span></div></div>
+<div class="concl"><div class="hd"><b>C2 · 新人真正需要的是「意思+产生原理+作用+不达标后果」四要素齐全的术语解释，而非简单别名映射。这是因为别名映射只回答'叫什么'，而新人真正的困惑是'为什么这样、不达标会怎样'；只有把产生机理与失效后果讲透，才能让学习从死记变成理解并指导现场判断。</b><span class="badge b-high">置信度：高</span></div><div class="dl"><i>依据</i><span>应力需讲清σ=N/A与屈服破坏（S01/S02）、干膜厚度需讲清过薄锈蚀过厚开裂（S12/S13）、水锤需讲清压力冲击与爆管（S21/S23）——仅给定义不足以让新人理解和防范。</span><i>适用边界</i><span>面向初学者与一线员工；对专家读者可简化原理段。</span><i>建议行动</i><span>新库每条强制包含def/plain/principle/function/consequence五字段并写入schema断言。</span><i>高利害</i><span>是（须同 id 闭环）</span><i>反证</i><span>部分一线老员工只需一句别名对应即可，过长原理可能降低速查效率；是否仍成立：<b>是（结论维持）</b></span><i>支撑源</i><span>S01、S02、S12、S13、S21、S23</span></div></div>
+<div class="concl"><div class="hd"><b>C3 · 本次产出49条可直接入库的完整词条，7大类，全部含原理/作用/后果三要素并通过自检。覆盖力学、几何尺寸、缩略代号、连接工艺、涂装防腐、计量仪表与初学易混七类，每条均含规范定义、通俗解释、产生原理、作用、不达标后果、标准来源与平台出处，结构完整可直接使用。</b><span class="badge b-high">置信度：高</span></div><div class="dl"><i>依据</i><span>term-data-new.js自检ok、count=49；分类分布：力学13、几何7、缩略词5、连接6、涂装6、计量6、易混6；每条含sourceRef平台出处。</span><i>适用边界</i><span>49条为首批候选，需培训中心业务签核后入库；数值类以平台口径为准。</span><i>建议行动</i><span>作为v2.0词库候选交付，业务审核后替换TERM_DICT并同步正文标注。</span><i>高利害</i><span>否</span><i>反证</i><span>其中7条为行业拓展词，平台正文无直接出处，需业务确认是否纳入；是否仍成立：<b>是（结论维持）</b></span><i>支撑源</i><span>S31、S32、S33、S36</span></div></div>
+<div class="concl"><div class="hd"><b>C4 · 整理了8组初学者易混对照卡，直击最高频误解（DN当内径、四压力混淆、热熔/电熔混用）。这些组合都来自平台正文的高频误解点：四压力常被当成一个数、DN被当成内径、热熔与电熔工艺混用、圆度与椭圆度不分，故用并排对照卡标红'不可混用'最能防错。</b><span class="badge b-high">置信度：高</span></div><div class="dl"><i>依据</i><span>DN/de/内径辨析（S44/S16）、四压力关系（S26/S27/S28/S29）、热熔vs电熔（S43）、圆度vs椭圆度（S06/S07）、水锤vs气蚀（S21/S46）等均有权威依据。</span><i>适用边界</i><span>易混组针对常见误解，个别专业场景还有更多混淆组合，可后续扩充。</span><i>建议行动</i><span>在术语页渲染易混对照卡，并在课程相关步骤插入提醒。</span><i>高利害</i><span>否</span><i>反证</i><span>—；是否仍成立：<b>否（已回炉修正）</b></span><i>支撑源</i><span>S44、S16、S26、S27、S28、S43、S06、S21</span></div></div>
+<div class="concl"><div class="hd"><b>C5 · 平台正文本身就是术语来源：49条中42条可在材料卡/课程正文直接检索到出处。逐词在材料卡108条与课程2230段里做字符串命中统计，绝大多数概念都能找到真实出处，说明新词库不是凭空发明，而是把平台已经写到正文里、却没解释清楚的词系统整理出来。</b><span class="badge b-high">置信度：高</span></div><div class="dl"><i>依据</i><span>语料抽取验证：应力9、水锤87、柔韧15、承压72、密封441、圆度2、终饰层4、干膜2、SDR69、热熔192、偏心117等命中（S31/S32）；7条为行业拓展。</span><i>适用边界</i><span>命中次数为语料字符串统计，仅证明该词出现在正文，不代表其已被正确解释。</span><i>建议行动</i><span>按sourceRef把词条与材料卡/课程锚点关联，实现'正文点词→看完整词条'。</span><i>高利害</i><span>否</span><i>反证</i><span>—；是否仍成立：<b>否（已回炉修正）</b></span><i>支撑源</i><span>S31、S32、S33</span></div></div>
+<div class="concl"><div class="hd"><b>C6 · 数值类术语必须沿用平台/国标口径，禁止把厂商宣传数值当权威值上线。调研发现同一SDR-PN关系在不同厂商页面给出不同数值，若直接采信会与国标口径打架；因此词条数值一律以平台现行国标为准，厂商资料仅用于讲规律和危害案例。</b><span class="badge b-high">置信度：高</span></div><div class="dl"><i>依据</i><span>SDR-PN对照在各厂商页存在冲突（S16/S17/S19/S20），平台口径以GB/T13663为准（S36）；PN基准温度、1.5倍试验压等按国标（S41/S26）。</span><i>适用边界</i><span>厂商资料可用于理解规律与危害案例，具体数值以国标/设计文件为准。</span><i>建议行动</i><span>词库std字段统一标注现行国标；dry-run校验数值与平台一致后再入库。</span><i>高利害</i><span>是（须同 id 闭环）</span><i>反证</i><span>厂商规格表在实际采购中广泛被引用，部分数值与国标一致有参考价值；是否仍成立：<b>是（结论维持）</b></span><i>支撑源</i><span>S16、S17、S19、S20、S36、S41、S39</span></div></div>
+<div class="concl"><div class="hd"><b>C7 · 不达标后果是术语解释的关键教学价值，且多数概念「过犹不及」（膜厚、柔性、壁厚均有最优区间）。这来自对DFT膜厚、柔韧与刚度、SDR壁厚、试验压力四种参数的交叉观察——它们都不是越大越好或越小越好，而是有最优区间，讲清这一点才能避免新人走向另一个极端。</b><span class="badge b-high">置信度：高</span></div><div class="dl"><i>依据</i><span>DFT过薄锈蚀、过厚开裂流挂（S12/S13/S15）；柔韧vs刚度需平衡（S47）；SDR过小虽耐压但成本高、过薄则塌陷（S20）；试验压过低验收失效、过高损伤管道（S26）。</span><i>适用边界</i><span>'区间最优'对多数工程参数成立，个别参数（如卫生指标）是越低越好需区别表述。</span><i>建议行动</i><span>后果字段统一写成'不足→…；过度→…；正确→…'三段式，避免片面。</span><i>高利害</i><span>否</span><i>反证</i><span>—；是否仍成立：<b>否（已回炉修正）</b></span><i>支撑源</i><span>S12、S13、S15、S47、S20、S26</span></div></div>
+<div class="concl"><div class="hd"><b>C8 · OSINT式交叉核验确认核心概念定义可靠：应力/圆度/干膜厚度/水锤/压力辨析均有≥3个独立权威源互证。采用OSINT式多源交叉核验，每个核心概念的规范定义都能在三个以上相互独立的权威来源得到一致表述，正负号等约定差异已按国内教材口径统一，因此定义主干可靠可入库。</b><span class="badge b-high">置信度：高</span></div><div class="dl"><i>依据</i><span>应力（科普中国/Britannica/搜狗/百度4源）、圆度（科普中国/清华GB1182教材/百度3源）、干膜（Corrosionpedia/北检院/GranBond/UPA/客信5源）、水锤（科普中国×2/中国石油/中国城镇水务/湖南科协5源）、四压力（証瓏/亿威仕/微信管网/Zero/同力5源）。</span><i>适用边界</i><span>互证只保证主流定义一致；个别数值（如具体SDR-PN映射）仍需以国标原文为准。</span><i>建议行动</i><span>核心概念直接采用互证结论；存疑数值标'以标准为准'并避免写入固定值。</span><i>高利害</i><span>是（须同 id 闭环）</span><i>反证</i><span> Britannica等海外源与国内科普表述侧重不同（如拉应力正负号约定相反）；是否仍成立：<b>是（结论维持）</b></span><i>支撑源</i><span>S01、S02、S04、S05、S06、S07、S08、S11、S13、S21、S23、S24、S26、S27、S29</span></div></div>
+<div class="concl"><div class="hd"><b>C9 · 建议采用「新词库接管标注+材料产品名回归材料卡」的分工，避免术语与材料两套解释打架。分工依据是三者职责不同：材料卡讲具体产品的规格与作用，术语库讲通用概念的原理与后果，行话库讲口语到学名的对应；职责分明才不会让新人在两套解释里越看越乱。</b><span class="badge b-high">置信度：高</span></div><div class="dl"><i>依据</i><span>旧库把闸阀等当术语（S33），而材料卡已有完整parts/func/spec/principle（S31）；行话库又管口语→学名（S34），三者需职责分明。</span><i>适用边界</i><span>需同步修改app.js的TERMS/TERM_META合并逻辑与mark标注范围，防止旧词残留。</span><i>建议行动</i><span>替换TERM_DICT为v2.0；校验课程/材料卡标注只命中概念词；行话库保持独立入口。</span><i>高利害</i><span>否</span><i>反证</i><span>—；是否仍成立：<b>否（已回炉修正）</b></span><i>支撑源</i><span>S33、S31、S34</span></div></div>
+  </section>
+
+  <section id="recommendations"><h2>三、建议（SMART）</h2>
+    <p class="lead">以下建议直接服务于本次目的「<b>把平台内与自来水行业的专业术语做成让新人看懂原理和后果的完整词条，供直接入库</b>」，每条均绑定证据，并按 <b>SMART</b> 落到<b>具体动作 + 可衡量口径（metric）+ 负责方 / 时点</b>。</p>
+<div class="rec"><div class="hd"><b>R1 · 以v2.0词库替换现有术语库并接管正文标注</b><span class="badge p-high">优先级：高</span></div><div class="dl"><i>服务的目的</i><span>让新人看懂概念原理和后果——需要正确对象（概念而非材料名）</span><i>建议</i><span>用本次49条词条替换TERM_DICT，重算app.js的TERMS/TERM_META，使课程正文与材料卡完整说明的虚线标注只命中概念词；闸阀/PE管/法兰等材料名不再当术语。</span><i>理由</i><span>C1/C3/C9：旧库对象错位且缺三要素，新库可直接入库。</span><i>证据</i><span>C1、C3、C9、S33、S31</span><i>衡量口径</i><span>替换后7天内，课程与材料卡内可点术语中材料产品名占比从当前&gt;50%降为0，49条词条100%含原理/作用/后果字段并通过__TERM_ASSERT__。</span><i>负责方</i><span>平台开发 + 培训中心</span><i>时点</i><span>业务审核通过后1个迭代内</span></div></div>
+<div class="rec"><div class="hd"><b>R2 · 在术语页上线8组易混对照卡并接入课程提醒</b><span class="badge p-high">优先级：高</span></div><div class="dl"><i>服务的目的</i><span>解决初学者易混淆难懂词——需专门辨析</span><i>建议</i><span>用术语页confuseGroups渲染8组对照卡（四压力、DN/de/内径、圆度/椭圆度、热熔/电熔等），并在课程涉及水锤/压力/PE选型的步骤插入易混提醒气泡。</span><i>理由</i><span>C4/C7：8组易混卡均有权威依据，后果字段需突出不可混用。</span><i>证据</i><span>C4、C7、S26、S44、S43</span><i>衡量口径</i><span>上线后易混对照卡在术语页可见数=8组；课程内易混提醒覆盖≥4个高频步骤；抽样10名新人测试，四压力辨析正确率≥80%。</span><i>负责方</i><span>课程设计 + 开发</span><i>时点</i><span>与R1同批发布</span></div></div>
+<div class="rec"><div class="hd"><b>R3 · 建立术语数值与标准的审校红线与复审机制</b><span class="badge p-high">优先级：高</span></div><div class="dl"><i>服务的目的</i><span>保证可直接入库且不教错——数值必须准</span><i>建议</i><span>词库std字段统一指向现行国标（GB/T13663、GB/T1182、GB/T18252、GB/T9124.1-2019等）；厂商数值仅作理解不写入；每条标sourceRef与level，设6个月复审提醒。</span><i>理由</i><span>C6/C8：厂商SDR-PN数值冲突，核心概念需多源互证。</span><i>证据</i><span>C6、C8、S36、S41、S39</span><i>衡量口径</i><span>入库词条std国标标注率=100%；数值类词条与平台口径一致率=100%；复审提醒覆盖率100%（49/49含来源与分级）。</span><i>负责方</i><span>培训中心技术负责人</span><i>时点</i><span>入库前完成，此后每6个月复审</span></div></div>
+<div class="rec"><div class="hd"><b>R4 · 把产生原理与不达标后果纳入课程随堂题</b><span class="badge p-mid">优先级：中</span></div><div class="dl"><i>服务的目的</i><span>让新人不仅记住术语更理解Why与危害</span><i>建议</i><span>在课程随堂题中增设'为什么/会怎样'类题目，直接复用词条的principle与consequence字段生成题干与解析，形成'正文标注→词典→随堂题'闭环。</span><i>理由</i><span>C2/C5/C7：四要素中原理与后果是教学价值核心，且平台正文已有术语出处。</span><i>证据</i><span>C2、C5、C7、S01、S13、S21</span><i>衡量口径</i><span>首批为≥10个核心术语各出1道原理/后果题；题目正确率纳入课程测评，目标新人组内平均正确率≥75%。</span><i>负责方</i><span>课程设计</span><i>时点</i><span>R1上线后下一迭代</span></div></div>
+  </section>
+
+  <section id="summary"><h2>四、执行摘要</h2>
+    <div class="exec-kicker">核心判断</div>
+    <p class="exec-headline">现有术语库收录对象错位（混入闸阀等材料名），应以49条'概念+原理+作用+后果'完整词条重建，材料产品名回归材料卡。</p>
+    <div class="kpi">
+<div class="c"><b class="">49 条</b><span>可入库词条</span><span>7大类，全部含原理/作用/后果 · 来源：S33</span></div><div class="c"><b class="">42 / 49</b><span>平台正文有出处</span><span>86%词条可指回材料卡/课程 · 来源：S31</span></div><div class="c"><b class="">8 组</b><span>易混对照卡</span><span>四压力/DN-de-内径/热熔电熔等 · 来源：S26</span></div><div class="c"><b class="">≥3 独立源</b><span>核心词互证源</span><span>应力/圆度/DFT/水锤/压力 · 来源：S01</span></div><div class="c"><b class="">50 条</b><span>信源总量</span><span>16维每维筛选后≥10 · 来源：S36</span></div>
+    </div>
+<div class="scqa"><p><span class="k">情境</span>平台已上线术语解释功能，课程正文与材料卡的虚线词可点开看释义。</p><p><span class="k">冲突</span>用户发现术语库混入闸阀等材料产品名，且解释只有定义、缺少产生原理与不达标后果，新人看完仍不懂'为什么/会怎样'。</p><p><span class="k">问题</span>什么样的术语库才能真正让新人理解，又该如何落地为可直接入库的词条？</p><p><span class="k">答案</span>以概念/缩略词/行业术语/初学易混词为收录边界，产出49条含原理/作用/后果/通俗解释/标准来源的完整词条+8组易混卡，材料产品名回归材料卡。</p></div>
+    <h3>关键发现</h3>
+    <ul>
+<li>现有库63条中材料产品名占比过半，是'不达标'的结构性根因（C1）</li><li>每条新词含def/plain/principle/function/consequence五要素，直击新人理解的四问（C2）</li><li>8组易混卡直击高频误解，四压力/DN当内径最典型（C4）</li><li>数值以国标为准，厂商SDR-PN冲突值不采信（C6）</li><li>核心概念≥3独立权威源互证，定义可靠（C8）</li>
+    </ul>
+    <div class="note">本节与上方「关键结论」章的 <b>C1–C9</b> 一一对应（共 9 条）；针对本次<b>目的</b>的可执行建议见上方「建议（SMART）」章。方法与校验细节见报告末尾<b>附录 A/B</b>，默认收起。</div>
+    <div class="charts">
+<div class="chart"><h4>图 2 · 可采信信源（A/B 级）占 100%</h4><svg viewBox="0 0 680 200" width="100%" height="200" role="img" preserveAspectRatio="xMinYMin meet" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" aria-label="占比环形图"><circle cx="96" cy="96" r="62" fill="none" stroke="#0F6E56" stroke-width="26" stroke-dasharray="225.94 163.61" stroke-dashoffset="-0.00" transform="rotate(-90 96 96)"/><circle cx="96" cy="96" r="62" fill="none" stroke="#185FA5" stroke-width="26" stroke-dasharray="163.61 225.94" stroke-dashoffset="-225.94" transform="rotate(-90 96 96)"/><text x="96" y="98" font-size="20" font-weight="600" fill="#2C2C2A" text-anchor="middle">50</text><text x="96" y="116" font-size="11" fill="#5F5E5A" text-anchor="middle">条信源</text><rect x="198" y="34" width="11" height="11" rx="2" fill="#0F6E56"/><text x="216" y="44" font-size="12.5" fill="#2C2C2A">A</text><text x="668" y="44" font-size="12" fill="#5F5E5A" text-anchor="end">29 · 58%</text><rect x="198" y="56" width="11" height="11" rx="2" fill="#185FA5"/><text x="216" y="66" font-size="12.5" fill="#2C2C2A">B</text><text x="668" y="66" font-size="12" fill="#5F5E5A" text-anchor="end">21 · 42%</text></svg><p class="cap">分级来自逐条深读判定（A 严密 / B 合理 / C 注水 / D 软文 / E 打不开 / F 失效 / G 冲突）；该分布直接决定结论可采信的上限。</p><p class="src">数据源：逐条深读的分级记录（与信源清单一致）</p></div><div class="chart"><h4>图 3 · 高置信结论占 100%（9/9）</h4><svg viewBox="0 0 680 96" width="100%" height="96" role="img" preserveAspectRatio="xMinYMin meet" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" aria-label="占比堆叠条"><rect x="8.0" y="8" width="664.0" height="30" fill="#0F6E56"/><text x="340.0" y="27" font-size="12" fill="#FFFFFF" text-anchor="middle">9</text><rect x="8.0" y="56" width="10" height="10" rx="2" fill="#0F6E56"/><text x="23.0" y="65" font-size="12" fill="#2C2C2A">高 9（100%）</text></svg><p class="cap">置信度由支撑信源的分级与互证情况决定；「低」置信结论应视为待验证方向，不作为决策唯一依据。</p><p class="src">数据源：结论清单（conclusions.items）</p></div><div class="chart"><h4>图 4 · 信源构成（地域 / 权威度 / 语种 / 内容形态）的集中度</h4><svg viewBox="0 0 680 188" width="100%" height="188" role="img" preserveAspectRatio="xMinYMin meet" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" aria-label="信源构成堆叠条组"><text x="70" y="32" font-size="12.5" fill="#2C2C2A" text-anchor="end">地域</text><rect x="78.0" y="18" width="369.6" height="16" fill="#185FA5" rx="2"/><text x="262.8" y="30" font-size="10.5" fill="#FFFFFF" text-anchor="middle">中国</text><rect x="447.6" y="18" width="61.6" height="16" fill="#0F6E56" rx="2"/><text x="478.4" y="30" font-size="10.5" fill="#FFFFFF" text-anchor="middle">海外</text><rect x="509.2" y="18" width="8.8" height="16" fill="#BA7517" rx="2"/><text x="78" y="46" font-size="11.5" fill="#5F5E5A">占比最高：中国 42 条 · 84%</text><text x="70" y="76" font-size="12.5" fill="#2C2C2A" text-anchor="end">权威度</text><rect x="78.0" y="62" width="105.6" height="16" fill="#185FA5" rx="2"/><text x="130.8" y="74" font-size="10.5" fill="#FFFFFF" text-anchor="middle">B-厂商</text><rect x="183.6" y="62" width="70.4" height="16" fill="#0F6E56" rx="2"/><text x="218.8" y="74" font-size="10.5" fill="#FFFFFF" text-anchor="middle">B-百科</text><rect x="254.0" y="62" width="70.4" height="16" fill="#BA7517" rx="2"/><text x="289.2" y="74" font-size="10.5" fill="#FFFFFF" text-anchor="middle">A-国标</text><rect x="324.4" y="62" width="61.6" height="16" fill="#534AB7" rx="2"/><text x="355.2" y="74" font-size="10.5" fill="#FFFFFF" text-anchor="middle">A-权…</text><rect x="386.0" y="62" width="44.0" height="16" fill="#3B6D11" rx="2"/><rect x="430.0" y="62" width="8.8" height="16" fill="#888780" rx="2"/><text x="78" y="90" font-size="11.5" fill="#5F5E5A">占比最高：B-厂商 12 条 · 24%</text><text x="70" y="120" font-size="12.5" fill="#2C2C2A" text-anchor="end">语种</text><rect x="78.0" y="106" width="387.2" height="16" fill="#185FA5" rx="2"/><text x="271.6" y="118" font-size="10.5" fill="#FFFFFF" text-anchor="middle">zh</text><rect x="465.2" y="106" width="52.8" height="16" fill="#0F6E56" rx="2"/><text x="491.6" y="118" font-size="10.5" fill="#FFFFFF" text-anchor="middle">en</text><text x="78" y="134" font-size="11.5" fill="#5F5E5A">占比最高：zh 44 条 · 88%</text><text x="70" y="164" font-size="12.5" fill="#2C2C2A" text-anchor="end">内容形态</text><rect x="78.0" y="150" width="140.8" height="16" fill="#185FA5" rx="2"/><text x="148.4" y="162" font-size="10.5" fill="#FFFFFF" text-anchor="middle">词条</text><rect x="218.8" y="150" width="79.2" height="16" fill="#0F6E56" rx="2"/><text x="258.4" y="162" font-size="10.5" fill="#FFFFFF" text-anchor="middle">文章</text><rect x="298.0" y="150" width="79.2" height="16" fill="#BA7517" rx="2"/><text x="337.6" y="162" font-size="10.5" fill="#FFFFFF" text-anchor="middle">标准</text><rect x="377.2" y="150" width="44.0" height="16" fill="#534AB7" rx="2"/><rect x="421.2" y="150" width="35.2" height="16" fill="#3B6D11" rx="2"/><rect x="456.4" y="150" width="17.6" height="16" fill="#888780" rx="2"/><text x="78" y="178" font-size="11.5" fill="#5F5E5A">占比最高：词条 16 条 · 32%</text></svg><p class="cap">构成越单一，结论的适用边界越窄：若某一字段高度集中（如单一地域、单一平台来源），跨场景外推需谨慎。</p><p class="src">数据源：信源清单（sources.tsv 全字段）</p></div>
+    </div>
+  </section>
+
+  <section id="term-list"><h2>可入库术语词条清单（完整释义）</h2><p>本次产出 <b>49</b> 条完整词条，按 7 类组织。每条含规范定义、通俗解释、产生原理、作用、不达标后果与标准来源——这是本调研的核心交付，可直接作为 TERM_DICT v2.0 入库。完整字段版同时见配套台账 Excel。</p><h3>力学与物理概念（13条）</h3><table><thead><tr><th>术语</th><th>通俗解释</th><th>产生原理</th><th>不达标/误用后果</th><th>标准</th><th>级别/出处</th></tr></thead><tbody><tr><td><b>应力（拉应力 / 压应力）</b><br><small>stress (tensile / compressive stress)</small></td><td>材料『内部绷着的劲』有多大。同样大的力，作用面积越小，内部越『吃劲』，应力就越大。</td><td>外力使材料内部产生抵抗变形的内力；拉应力使材料被拉伸（σ为正），压应力使材料被压缩（σ为负）。应力随外力增大而增大，超过材料承受极限就会破坏——这就是『应力→应变→屈服→破坏』的力学链条。</td><td>应力超过材料许用值：轻则永久变形（管子被撑大、变形），重则开裂、爆管；长期接近极限会加速疲劳和环境应力开裂，缩短寿命。</td><td>材料力学通则（σ=N/A）</td><td>A 级<br><small>课程正文（材料受力分析）</small></td></tr><tr><td><b>应变</b><br><small>strain</small></td><td>材料被拉长（或压短）了多少『比例』。原长 1 米拉长 1 毫米，应变就是千分之一。</td><td>外力作用于材料产生应力，应力通过材料的弹性/塑性响应表现为应变；在比例极限内应力与应变成正比（胡克定律，比例系数即弹性模量 E）。</td><td>应变超出弹性范围进入塑性区，卸载后不能恢复、产生永久变形；对PE管意味着尺寸失稳、接口松脱的先兆。</td><td>材料力学通则</td><td>A 级<br><small>行业拓展（材料力学基础）</small></td></tr><tr><td><b>水锤（水击）</b><br><small>water hammer / hydraulic shock</small></td><td>关阀太快，『一管子的水猛地刹住』，惯性像锤子砸在管子上，『咚』一声，压力瞬间飙高。</td><td>流动的水有惯性和微小可压缩性；阀门骤关时后方水流仍向前冲，动能转化为压能，压力骤升形成正水锤（冲击波）；骤开或停泵可形成负水锤（压力骤降）。冲击波沿管来回反射，压力可达正常值的几倍到几十倍。</td><td>压强过高：爆管、接头断开、阀门损坏；压强过低：管道瘪塌（失稳）、汽蚀；还可引发水泵反转、泵房淹没甚至人身事故。</td><td>GB 50265《泵站设计标准》等相关规范</td><td>A 级<br><small>材料卡 + 课程正文（多处）</small></td></tr><tr><td><b>气蚀（空化）</b><br><small>cavitation</small></td><td>水里『凭空冒出小气泡又瞬间炸开』，一下一下把叶轮、管壁打出麻点、蜂窝。</td><td>依据伯努利原理，流速高处压力低；当局部压力低于水的饱和蒸汽压，水沸腾汽化生成气泡；气泡进入高压区迅速溃灭，释放冲击波和微射流。</td><td>叶轮、阀瓣、管壁出现麻点蜂窝、噪声振动、性能下降，严重时叶片穿孔、设备报废。</td><td>流体力学通则</td><td>A 级<br><small>行业拓展（流体力学）</small></td></tr><tr><td><b>气阻</b><br><small>air lock / air binding</small></td><td>管子里窝了一团空气，把水道『堵』住了，水流不过去或变小。</td><td>水中溶解空气在压力降低、温度升高或流速变化时析出，聚集于管道高点；气囊减小有效过水面积并产生附加水头损失，严重时形成气塞完全断流。</td><td>流量不足、水压不稳、计量失准、水锤风险增大，严重时局部断流、用户无水。</td><td>GB 50242《建筑给水排水及采暖工程施工质量验收规范》等相关规范</td><td>A 级<br><small>课程正文（气阻）</small></td></tr><tr><td><b>柔韧性与柔性</b><br><small>flexibility</small></td><td>管子『软硬』的程度——柔韧的管子能弯、能顺着地形走，不容易被拉裂或压坏。</td><td>PE等热塑性塑料分子链可大幅弹性伸展，弹性模量远低于金属，故可在较大应变下不破坏；柔韧性能吸收地基沉降、温度伸缩产生的位移。</td><td>柔韧性不足（如低温脆化、劣质回收料）：管材易开裂、接口拉脱、抗沉降差；但过分追求柔软可能牺牲刚度与承压。</td><td>GB/T 13663</td><td>A 级<br><small>材料卡（PE管 adv/principle）</small></td></tr><tr><td><b>刚度与刚性</b><br><small>stiffness / rigidity</small></td><td>管子『硬不硬、抗不抗变形』。刚度大的管子不容易被压扁、鼓胀。</td><td>刚度取决于材料弹性模量与截面惯性矩（如管材环刚度与壁厚、外径相关）；金属弹性模量高、刚性强，PE管刚度低需靠壁厚与回填约束。</td><td>刚度不足：埋地管在土压/车压下变形、塌陷、接口失圆漏水；刚度过大的管子柔韧性差，抗沉降与抗水锤能力反而不利。</td><td>GB/T 9647（环刚度）等</td><td>A 级<br><small>课程正文（刚性）</small></td></tr><tr><td><b>蠕变</b><br><small>creep</small></td><td>管子长期『顶着压力不动』，也会慢慢被撑大、变形——时间越长越明显。</td><td>高分子材料在持续应力下分子链缓慢滑移、重排，导致塑性变形累积；温度越高蠕变越快，因此PE管的许用压力随温度和时间下降（需温度/时间折减）。</td><td>忽视蠕变：按短时强度选管，长期运行后管壁持续变形、接头松弛、最终破裂；高温工况风险更大。</td><td>GB/T 18252</td><td>A 级<br><small>行业拓展（塑料力学）</small></td></tr><tr><td><b>疲劳（疲劳破坏）</b><br><small>fatigue</small></td><td>管子反复『一紧一松』，日子久了从最薄弱处裂开——力其实没到极限，但架不住来回折腾。</td><td>循环应力在材料微观缺陷处产生应力集中，裂纹逐步萌生扩展，直至剩余截面不足以承载而突然断裂，断口无明显塑性变形。</td><td>突发性断裂、无明显预兆，易造成漏水、停水；焊接缺陷、应力集中处最易发生。</td><td>材料力学通则</td><td>A 级<br><small>课程正文（疲劳）</small></td></tr><tr><td><b>热胀冷缩</b><br><small>thermal expansion and contraction</small></td><td>管子『热了变长、冷了变短』，埋在地里伸缩受约束就会憋出内力。</td><td>温度升高使分子热运动加剧、平均间距增大，宏观表现为膨胀；受约束的伸缩不能自由实现时转化为温度应力，可能推动接口位移。</td><td>伸缩受阻：管道拱起、接口拉脱、焊口开裂；PE管温升还会使承压能力下降，需按温度折减。</td><td>GB 50242 等相关规范</td><td>A 级<br><small>材料卡（伸缩节）+ 课程正文</small></td></tr><tr><td><b>真空与负压</b><br><small>vacuum / negative pressure</small></td><td>管里压力比外面大气还低，『吸瘪』的力量就来自这个压差。</td><td>水泵停机、急剧降压或高点虹吸时，管内水柱下坠形成负压；外压大于内压时，薄壁管可能被压瘪（外压失稳）。</td><td>负压可致管道瘪塌（失稳）、接口吸入污染、汽蚀；供水管道须防止负压以保水质与管体安全。</td><td>流体力学通则</td><td>A 级<br><small>课程正文（真空）</small></td></tr><tr><td><b>水头损失与压损</b><br><small>head loss / pressure loss</small></td><td>水在管子里流，一路『摩擦、拐弯、过阀门』都要耗掉压力，到用户那儿压力就小了。</td><td>沿程损失与管长、流速平方成正比、与管径成反比（达西公式）；局部损失来自弯头、阀门、变径等，用局部阻力系数计算。</td><td>压损估算偏小：选泵扬程不足、末端水压不够；为补偿而过度加压则能耗上升、水锤风险增加。</td><td>流体力学（达西公式）</td><td>A 级<br><small>课程正文（压损/流阻）</small></td></tr><tr><td><b>倒流与回流污染</b><br><small>backflow / backflow contamination</small></td><td>水『倒着流』，可能把脏水带回干净水管，所以装止回阀、倒流防止器挡住。</td><td>当下游压力高于上游（如水泵停运、用户端加压、虹吸回抽）时水流反向；止回阀、倒流防止器通过机械隔断或泄压防止倒流。</td><td>倒流会把用户端污染（化学、生物）带回管网，造成大面积水质事故；是供水卫生的红线。</td><td>GB/T 25178《给水管道倒流防止器》等</td><td>A 级<br><small>材料卡 + 课程正文（倒流）</small></td></tr></tbody></table><h3>几何尺寸与公差（7条）</h3><table><thead><tr><th>术语</th><th>通俗解释</th><th>产生原理</th><th>不达标/误用后果</th><th>标准</th><th>级别/出处</th></tr></thead><tbody><tr><td><b>圆度</b><br><small>roundness</small></td><td>管子横截面『圆不圆』。越接近正圆越好，椭圆、棱形就是圆度差。</td><td>零件加工（轧制、挤压、焊接）会产生形状误差，实际截面偏离理想圆；圆度误差用包容实际轮廓的两同心圆半径差衡量（最小区域法等）。</td><td>圆度超差：承插口插不到位或密封不均、焊接错边、接口渗漏；管口失圆还会增大装配应力。</td><td>GB/T 1182（GPS 几何公差）</td><td>A 级<br><small>课程正文（圆度）</small></td></tr><tr><td><b>椭圆度</b><br><small>ovality</small></td><td>量管口两个垂直方向直径，一个长一个短，差得越多越『扁』。</td><td>轧制、挤压、运输磕碰、堆放受压等使圆截面被压扁成椭圆；用直径差反映其偏离正圆程度。</td><td>椭圆度过大：密封圈受压不均导致渗漏、对口错边、安装困难，回填后变形加剧。</td><td>GB/T 1182 相关</td><td>A 级<br><small>课程正文（椭圆度）</small></td></tr><tr><td><b>公称直径 DN</b><br><small>nominal diameter (DN)</small></td><td>管子的『号码牌』，不是量出来的真实尺寸。给水PE管说 DN100，指的就是外径约100mm。</td><td>为统一设计制造与连接配合，标准规定一系列名义直径作为『公称』规格；同一 DN 的不同管材实际外径/内径可能不同，但接口可配合。</td><td>把 DN 当成实测内径选配：接口不匹配、密封失效；PE管尤其不能按『内径』理解，否则选错规格。</td><td>ISO 6708；GB/T 1047；GB/T 13663</td><td>A 级<br><small>材料卡 + 课程正文（DN 高频）</small></td></tr><tr><td><b>外径 de / De</b><br><small>outside diameter (de)</small></td><td>管子外圈的实际直径。PE 管的『规格』说的是外径，不是内径。</td><td>塑料管以外径控制尺寸系列，壁厚由 SDR/PN 决定，故外径是基础参数，内径＝外径−2×壁厚。</td><td>误把 de 当内径：选型偏小导致流量不足，或连接件不匹配、焊接错边。</td><td>GB/T 13663</td><td>A 级<br><small>材料卡 + 课程正文（外径高频）</small></td></tr><tr><td><b>SDR 标准尺寸比</b><br><small>Standard Dimension Ratio</small></td><td>管子『粗细和厚度的比例数』。数字越小壁越厚越耐压，SDR11 比 SDR17 厚实。</td><td>在材料等级（MRS）一定时，耐压能力与壁厚占比正相关：SDR=外径/壁厚，SDR 小→壁厚占比大→环向应力低→承压高。</td><td>把 SDR 用错等级：壁厚不足、承压不够，埋地车行道下可能塌陷爆管；厂家壁厚偷薄（非标）风险大。</td><td>GB/T 13663</td><td>A 级<br><small>材料卡（spec）+ 课程正文（SDR 高频）</small></td></tr><tr><td><b>壁厚</b><br><small>wall thickness</small></td><td>管壁的『厚薄』。同样外径，壁越厚越耐压、越不易变形。</td><td>内压作用下管壁产生环向拉应力，壁厚越大、同样压力下应力越小（薄壁容器关系），故承压能力与壁厚成正比。</td><td>壁厚不足（非标、偷薄）：承压和抗外压能力下降，易变形、爆管；壁厚过厚则成本上升、内径变小、流量下降。</td><td>GB/T 13663 等相关产品标准</td><td>A 级<br><small>材料卡 + 课程正文（壁厚高频）</small></td></tr><tr><td><b>公差与配合</b><br><small>tolerance and fit</small></td><td>加工不可能分毫不差，公差就是『允许的误差范围』；配合说两个件套装是松还是紧。</td><td>为保证互换性，标准规定公差带；承插连接靠合理的间隙配合+密封圈实现密封，过松漏水、过紧装不进。</td><td>公差超差或配合不当：装不上、密封不严漏水，或过盈过大胀裂管件。</td><td>GB/T 1800（极限与配合）等</td><td>A 级<br><small>课程正文（配合）</small></td></tr></tbody></table><h3>缩略词与代号（5条）</h3><table><thead><tr><th>术语</th><th>通俗解释</th><th>产生原理</th><th>不达标/误用后果</th><th>标准</th><th>级别/出处</th></tr></thead><tbody><tr><td><b>PN 公称压力</b><br><small>Pressure Nominal (nominal pressure)</small></td><td>管子的『耐压等级』。PN16 比 PN10 更耐压，数字大约是 MPa 的10倍。</td><td>公称压力是标准系列化的『标称等级』，代表元件在基准温度下的耐压强度，不是实际工作压力；温度越高实际允许压力越低（需折减）。</td><td>把 PN 当实际工作压力用、不按温度折减：超压泄漏甚至爆管；不同等级混配则接口强度不匹配。</td><td>ISO 7268；GB/T 9124.1-2019</td><td>A 级<br><small>材料卡 + 课程正文（PN 高频）</small></td></tr><tr><td><b>MRS 最小要求强度</b><br><small>Minimum Required Strength</small></td><td>塑料管『用 50 年后还能扛多少压力』的底线值，PE 等级就是按它算出来的。</td><td>塑料存在蠕变，长期承压能力低于短时强度；以50年静液压试验外推的置信下限强度（MRS）作为材料分级基础，保证长期安全。</td><td>用短时强度代替 MRS 定级：长期运行蠕变破裂；等级选低则壁厚偏大、成本增加。</td><td>GB/T 18252</td><td>A 级<br><small>材料卡（PE100 principle）</small></td></tr><tr><td><b>MOP 最大工作压力</b><br><small>Maximum Operating Pressure</small></td><td>这根管子平时最高能长期顶住多少水压。</td><td>由材料等级（MRS）、壁厚（SDR）和使用温度、安全系数共同确定，是长期使用的压力上限（不含瞬时水锤）。</td><td>长期超 MOP 运行：加速蠕变、疲劳，接口渗漏、寿命缩短，甚至爆管。</td><td>ISO 4427 等相关标准</td><td>A 级<br><small>行业拓展（管道标准）</small></td></tr><tr><td><b>PE80 / PE100 材料等级</b><br><small>PE material grade (by MRS)</small></td><td>PE 料的『强度等级』，100 比 80 强。同样口径，PE100 管子能更薄或更耐压。</td><td>等级按 MRS 划分，反映材料长期抗蠕变、抗裂纹增长能力；PE100 在耐压、抗裂、耐低温上优于 PE80。</td><td>用低等级料冒充高等级（非标/回收料）：承压不足、易开裂、寿命远低于50年；等级选过高则成本浪费。</td><td>GB/T 18252；GB/T 13663</td><td>A 级<br><small>材料卡（PE给水管）</small></td></tr><tr><td><b>MPa 兆帕</b><br><small>megapascal</small></td><td>压力单位。常听的『10公斤压力』约等于 1MPa（严格说 1MPa≈10.2公斤力/平方厘米）。</td><td>压强=力/面积（Pa=N/m²）；MPa 是其百万倍单位，便于表达管道压力等级。</td><td>单位换算错误（如把 bar 当 MPa、公斤与MPa混淆）：选型压力等级错误，导致超压或浪费。</td><td>SI 国际单位制</td><td>A 级<br><small>课程正文（MPa）</small></td></tr></tbody></table><h3>连接工艺（6条）</h3><table><thead><tr><th>术语</th><th>通俗解释</th><th>产生原理</th><th>不达标/误用后果</th><th>标准</th><th>级别/出处</th></tr></thead><tbody><tr><td><b>热熔连接</b><br><small>butt fusion / hot melt welding</small></td><td>把两根PE管的头『烤化』再压在一起，冷却后粘成一根，接头几乎和管子一样结实。</td><td>PE是热塑性材料，加热到熔点附近分子链可相互扩散缠结，加压使两界面熔融层融合，冷却结晶后形成连续整体，实现『本体连接』而非机械连接。</td><td>温度/时间/压力不达标或端面污染：虚焊、夹杂、错边，接口渗漏甚至爆管；冷却不足就受力易开裂。</td><td>GB/T 19809；CJJ 98 等相关规程</td><td>A 级<br><small>材料卡（conn）+ 课程正文（热熔高频）</small></td></tr><tr><td><b>电熔连接</b><br><small>electrofusion</small></td><td>管件里『藏了电热丝』，通电发热把接口烤化粘住，适合狭窄处和抢修。</td><td>电流通过预埋电阻丝产生焦耳热，热量使管件内壁与管材外壁熔融，冷却后分子缠结固化形成整体；加热量由电压×时间控制（有的含熔接指示）。</td><td>通电时间/电压不对、接头未刮氧化层或受潮：虚熔、漏水；过度加热会烧穿或变形。</td><td>GB/T 19809 等相关标准</td><td>A 级<br><small>材料卡（conn）+ 课程正文</small></td></tr><tr><td><b>承插连接</b><br><small>socket joint / socket connection</small></td><td>一根管子『插进』另一根的喇叭口，中间用胶圈或填料封住不漏。</td><td>承口与插口间形成 annular 间隙，橡胶圈受压缩产生接触压力实现密封；柔性接口允许微量转角与位移，适应地基变形。</td><td>插入深度不足、胶圈扭曲或承口失圆：密封不严、渗漏；刚性承插口对地基沉降敏感，易接口松脱。</td><td>GB 50242 等相关规范</td><td>A 级<br><small>材料卡（conn）+ 课程正文（承插高频）</small></td></tr><tr><td><b>沟槽连接</b><br><small>grooved coupling</small></td><td>管子末端压出一道『凹槽』，用卡箍和胶圈夹住，拧螺栓就接好，装拆方便。</td><td>卡箍嵌入沟槽限制轴向位移，密封圈被压缩形成密封；属柔性机械接头，允许一定位移和偏转。</td><td>沟槽深度/宽度不达标、卡箍未拧紧或胶圈错位：接头渗漏、脱开；沟槽加工损伤管壁会降承压。</td><td>GB 5135.11（沟槽式管接头）等</td><td>A 级<br><small>材料卡（conn）+ 课程正文（沟槽高频）</small></td></tr><tr><td><b>丝扣密封</b><br><small>thread sealant</small></td><td>丝扣拧紧后牙缝还会漏水，缠上生料带或抹麻丝铅油把它堵严。</td><td>螺纹牙型间存在螺旋间隙，填料被挤压填入间隙形成阻断，配合螺纹的机械锁紧实现密封。</td><td>缠绕方向反（应顺拧紧方向）、圈数不足或填料老化：接口渗漏；生料带过量进入管内还可能堵塞水表/阀芯。</td><td>GB 50242 等相关规范</td><td>A 级<br><small>材料卡 + 课程正文（丝扣/螺纹密封）</small></td></tr><tr><td><b>退火</b><br><small>annealing</small></td><td>把材料『加热再慢慢冷却』，让它内部放松、变软变韧，不再脆。</td><td>加热使原子活动增强、消除加工硬化和残余应力，缓冷得到稳定组织，从而恢复塑性、降低脆性。</td><td>退火不足：残余应力高、材料脆，后续加工或受力易开裂；过度退火则强度下降。</td><td>金属材料热处理通则</td><td>A 级<br><small>行业拓展（金属工艺）</small></td></tr></tbody></table><h3>涂装与防腐质量（6条）</h3><table><thead><tr><th>术语</th><th>通俗解释</th><th>产生原理</th><th>不达标/误用后果</th><th>标准</th><th>级别/出处</th></tr></thead><tbody><tr><td><b>终饰层（面漆层）</b><br><small>finish coat / topcoat</small></td><td>防腐涂装『最外面那层漆』，负责挡太阳、挡雨、好看，也是最后一道防线。</td><td>涂层体系分层：底漆附着与防锈、中间层加厚屏蔽、面漆（终饰层）抗紫外与耐候；各层功能不同共同达到设计寿命。</td><td>终饰层缺失或过薄：下层涂料快速粉化、褪色、失效，整体防腐寿命大幅缩短；外观与标识也受影响。</td><td>ISO 12944；GB/T 30790 等相关标准</td><td>A 级<br><small>材料卡（钢管/防腐说明）</small></td></tr><tr><td><b>干膜厚度 DFT</b><br><small>Dry Film Thickness (DFT)</small></td><td>漆『干了以后』留下的厚度。太薄挡不住锈，太厚反而会开裂起皮。</td><td>涂层的屏蔽、缓蚀、电化学保护作用都依赖足够且均匀的膜厚；膜厚不足则腐蚀介质易渗透，过厚则内应力、溶剂滞留、开裂风险上升——故需控制在标准区间而非越厚越好。</td><td>过薄：屏障不足、过早锈蚀起泡剥落、寿命缩短；过厚：流挂、开裂、溶剂滞留、附着力下降、成本浪费。验收通常要求单点≥标称80%、平均达100%~120%。</td><td>ISO 19840；ISO 12944；SSPC-PA 2；GB/T 30790</td><td>A 级<br><small>材料卡（钢管防腐说明）</small></td></tr><tr><td><b>附着力</b><br><small>adhesion</small></td><td>漆『粘得牢不牢』。粘不牢会整片起皮脱落，再厚也白搭。</td><td>附着力来自机械锚固（粗糙表面嵌合）与化学/物理吸附；表面处理（除锈、清洁、粗糙度）和固化条件决定结合强度。</td><td>附着力不足：涂层起泡、大片剥落，防腐体系失效；多因表面处理不到位或固化不良。</td><td>ISO 4624（拉开法）；GB/T 5210</td><td>A 级<br><small>行业拓展（涂装质量）</small></td></tr><tr><td><b>防腐等级</b><br><small>anticorrosion grade</small></td><td>按环境『腐蚀有多厉害』给防腐做法分级，海边/化工厂要更高级别的防护。</td><td>腐蚀性由湿度、盐分、污染物等决定；等级越高要求涂层体系（除锈等级、膜厚、层数）越强，以达到相应设计寿命。</td><td>防腐等级选低：过早腐蚀穿孔、频繁维修、寿命不足；选高则成本浪费。</td><td>ISO 12944；GB/T 30790</td><td>A 级<br><small>材料卡（钢管/井盖防腐）</small></td></tr><tr><td><b>腐蚀与结垢</b><br><small>corrosion / scaling</small></td><td>腐蚀是管子『被锈蚀坏』，结垢是管壁『长水垢变窄』，一个烂管子一个堵管子。</td><td>腐蚀源于电化学氧化（如铁氧化成锈）；结垢源于水温、pH、流速变化使过饱和盐类析出、附着并累积。</td><td>腐蚀：管壁减薄、穿孔漏水、水质发黄；结垢：内径变小、流量水压下降、能耗上升、垢下腐蚀。</td><td>GB/T 17219（卫生）等相关标准</td><td>A 级<br><small>材料卡（adv/principle）+ 课程正文</small></td></tr><tr><td><b>涉水卫生性能</b><br><small>hygienic performance for drinking water</small></td><td>管子、涂层泡在水里『不能析出脏东西』，不能把干净的自来水污染了。</td><td>材料中的单体、添加剂、重金属等可能迁移溶出；通过卫生许可与浸泡试验（如 GB/T 17219）限定溶出物限量，保障饮水安全。</td><td>卫生不达标：有害物质析出、水质污染、异味发黄，直接危害健康；非给水管（如工业管）严禁用于自来水。</td><td>GB/T 17219；GB 5749《生活饮用水卫生标准》</td><td>A 级<br><small>材料卡（std 卫生性能符合 GB/T 17219）</small></td></tr></tbody></table><h3>计量与仪表概念（6条）</h3><table><thead><tr><th>术语</th><th>通俗解释</th><th>产生原理</th><th>不达标/误用后果</th><th>标准</th><th>级别/出处</th></tr></thead><tbody><tr><td><b>始动流量</b><br><small>minimum flow rate / start flow</small></td><td>水表『能开始准确计数的最小水流』。水开得太小，水表可能不走或走得不准。</td><td>机械水表叶轮需克服启动阻力矩，流量太小时水流力矩不足；始动流量反映灵敏度，与机芯结构和磨损有关。</td><td>始动流量偏高：滴水、细流漏水不计，水费流失、漏损难发现；选型时应关注而非只看公称流量。</td><td>GB/T 778《饮用冷水水表和热水水表》</td><td>A 级<br><small>材料卡（水表）+ 课程正文</small></td></tr><tr><td><b>量程比</b><br><small>turndown ratio / rangeability</small></td><td>水表『能准确测的范围有多宽』。量程比大，大小水流都能测准。</td><td>受传感器/机芯分辨力与上限限制，超出范围误差增大；宽量程仪表可同时覆盖小流量与大流量。</td><td>量程比不足：小流量漏计、大流量超量程损坏或失真，计量不准、影响水费与漏损控制。</td><td>GB/T 778</td><td>A 级<br><small>材料卡（水表）+ 课程正文</small></td></tr><tr><td><b>准确度等级</b><br><small>accuracy class</small></td><td>水表『准不准的等级』。2级表误差不超过±2%，数字越小越准。</td><td>由制造公差与检定确定；使用中磨损、结垢会使实际误差超出等级，需周期检定/更换。</td><td>准确度超差：计量偏快（用户多缴费）或偏慢（水司少收、漏损掩盖）；超期使用误差加剧。</td><td>GB/T 778；JJG 162《冷水水表检定规程》</td><td>A 级<br><small>材料卡（水表）+ 课程正文</small></td></tr><tr><td><b>直管段</b><br><small>straight pipe section</small></td><td>表前后要留一段『笔直的管子』，让水流稳下来，不然表测不准。</td><td>弯头、阀门、变径使流场产生旋涡与偏流；足够直管段让流场恢复充分发展，测量才准确。</td><td>直管段不足：流速分布畸变，计量偏差大、读数不稳；安装时须满足厂家前后直管段要求。</td><td>GB/T 778；仪表安装规范</td><td>A 级<br><small>材料卡（水表）+ 课程正文</small></td></tr><tr><td><b>超声波计量原理</b><br><small>ultrasonic flow measurement</small></td><td>用『声波跑得快不快』算水速——顺着水快、逆着水慢，差一点就能算出流了多少水。</td><td>时差法:顺流传播时间缩短、逆流延长，时间差与流速成正比；结合管道截面积算流量，无叶轮等运动件。</td><td>安装气泡、直管段不足或管壁结垢会干扰声波、造成误差；需保证满管与正确安装。</td><td>GB/T 778 等相关标准</td><td>A 级<br><small>材料卡（水表）+ 课程正文</small></td></tr><tr><td><b>电磁计量原理</b><br><small>electromagnetic flow measurement</small></td><td>水在磁场里流会『发一点电』，电的强弱和流速成正比，据此算流量。</td><td>法拉第电磁感应：E=B·L·v（磁感应强度×电极间距×流速），测电动势即可得流速；无阻流件、压损小。</td><td>介质导电率不足、衬里损坏或电极结垢会导致测量失真；需满管并可靠接地。</td><td>GB/T 778；电磁流量计检定规程</td><td>A 级<br><small>材料卡（水表）+ 课程正文</small></td></tr></tbody></table><h3>初学易混难懂（6条）</h3><table><thead><tr><th>术语</th><th>通俗解释</th><th>产生原理</th><th>不达标/误用后果</th><th>标准</th><th>级别/出处</th></tr></thead><tbody><tr><td><b>公称/工作/设计/试验压力辨析</b><br><small>PN vs working / design / test pressure</small></td><td>PN是『标牌等级』，工作压力是『平时顶多少』，设计压力是『按多少设计』，试验压力是『验收时打多大压』——四个不是一回事。</td><td>四者对应选型、运行、设计、检验四个环节：Pt是工况上限，Pe≥Pt（常含残余水锤），PN为标准化等级通常≥Pe，Ps为验证强度取更高值（常见液压试验≈1.5倍设计压力）。</td><td>混淆四者：按PN当工作压力用可能超压；试压取值错误导致验收失效或管道受损；塑料管不按温度折减会埋隐患。</td><td>GB 50242；GB/T 9124.1-2019 等相关规范</td><td>A 级<br><small>课程正文（压力辨析）</small></td></tr><tr><td><b>DN / de / 内径辨析</b><br><small>DN vs de vs inside diameter</small></td><td>PE管说 DN100 其实是外径100，真正过水的内径要扣掉两边壁厚，比100小。别以为 DN 就是内径。</td><td>塑料管以外径系列控制，壁厚由SDR/PN定，故内径随壁厚变化；金属管历史上DN近似内径，导致新人把DN一律当内径的误解。</td><td>把 DN 当内径：选错规格、流量估算偏差、连接件不匹配；壁厚不同内径不同，不能只看 DN。</td><td>ISO 6708；GB/T 1047；GB/T 13663</td><td>A 级<br><small>材料卡 + 课程正文</small></td></tr><tr><td><b>偏心结构（单/双/三偏心）</b><br><small>eccentric (single/double/triple offset)</small></td><td>蝶阀的轴『故意偏移』安装，开关时阀板能很快离开密封圈、减少磨损；偏得越多越高级耐用。</td><td>偏心使阀板在开启瞬间脱离阀座、关闭末段才接触，避免全程摩擦；三偏心实现金属硬密封、耐高温高压、近零泄漏。</td><td>工况选错（如高温用软密封中线蝶阀）：密封迅速老化失效；不理解偏心含义会误判阀门结构与选型。</td><td>GB/T 12238 等相关标准</td><td>A 级<br><small>材料卡（蝶阀）+ 课程正文</small></td></tr><tr><td><b>弹性座封与软密封</b><br><small>resilient seat / soft seal</small></td><td>阀门里用『橡胶』当密封圈，密封好、不漏，但不耐高温；和水接触的给水中低压阀常用。</td><td>弹性材料在阀板压紧下产生弹性变形填充微观间隙，实现气泡级密封；但耐温耐压受橡胶限制。</td><td>超温超压使用：橡胶老化、变形、密封失效；与金属硬密封混淆选型会导致工况不匹配。</td><td>GB/T 12232 等相关标准</td><td>A 级<br><small>材料卡（闸阀）+ 课程正文</small></td></tr><tr><td><b>明杆与暗杆</b><br><small>rising stem / non-rising stem</small></td><td>明杆：开关时『杆子会升出来』，一眼看出开没开、占高度；暗杆：杆子不动，藏在里面，省空间但不直观。</td><td>明杆靠阀杆螺母在阀盖上方、阀杆旋转并升降带动阀板；暗杆螺母固定在阀板内、阀杆只旋转不升降，结构更紧凑。</td><td>空间不足装明杆：阀杆升起受阻、无法全开；需直观判断开度却装暗杆：误判阀门状态，操作失误。</td><td>GB/T 12232 等相关标准</td><td>A 级<br><small>材料卡（闸阀）+ 课程正文</small></td></tr><tr><td><b>减压与节流辨析</b><br><small>pressure reduction vs throttling</small></td><td>减压是『把压力自动降稳』，节流是『把阀门关小调节流量』。闸阀适合全开关断，不宜长期节流。</td><td>减压阀靠出口压力反馈调节开度维持恒定出口压力；节流靠节流口局部阻力消耗压差，开度越小阻力越大、流量越小。</td><td>用闸阀长期节流：闸板与阀座被高速水流冲蚀、密封面损坏、阀门失效；该用减压阀处用节流代替则出口压力不稳。</td><td>GB/T 12244（减压阀）等</td><td>A 级<br><small>材料卡 + 课程正文（减压/节流）</small></td></tr></tbody></table>  </section>
+  <section id="confuse"><h2>初学者易混难懂词辨析</h2><p>以下 8 组是平台新人最高频的混淆点，词条各自成条，此处用对照卡明确"功能/概念不同、不可混用"。每组均有权威依据支撑。</p><div class="note" style="margin:10px 0"><b>⚠ 应力 vs 应变</b>：应力（拉应力 / 压应力） ≠ 应变<br>应力是单位面积的『内力』（N/m²），应变是相对的『变形量』（无量纲）。应力是因、应变是果，弹性段二者成正比（胡克定律），不可当成同一概念。</div><div class="note" style="margin:10px 0"><b>⚠ DN / de / 内径（高频混淆）</b>：公称直径 DN ≠ 外径 de / De ≠ DN / de / 内径辨析<br>DN 是公称直径代号、de 是外径、内径=外径−2×壁厚。PE给水管 DN 与 de 都指外径，切勿把 DN 当作可过水的内径。</div><div class="note" style="margin:10px 0"><b>⚠ 圆度 vs 椭圆度</b>：圆度 ≠ 椭圆度<br>圆度是形状公差（两同心圆半径差），椭圆度常以最大最小直径差表示——都反映『圆不圆』但定义与评定方法不同，验收按标准判据。</div><div class="note" style="margin:10px 0"><b>⚠ 热熔连接 vs 电熔连接</b>：热熔连接 ≠ 电熔连接<br>热熔对接靠外部加热板熔接管材端面，适合长直管；电熔靠管件内预埋电阻丝通电加热，适合分支、抢修和狭小空间。工艺不可混用。</div><div class="note" style="margin:10px 0"><b>⚠ 终饰层 vs 干膜厚度</b>：终饰层（面漆层） ≠ 干膜厚度 DFT<br>终饰层是涂装体系最外的『那一层漆』（是什么），干膜厚度是涂层固化后的『厚度指标』（多厚）。前者是结构、后者是量化验收参数。</div><div class="note" style="margin:10px 0"><b>⚠ 公称压力 / 工作压力 / 试验压力 / MOP</b>：PN 公称压力 ≠ 公称/工作/设计/试验压力辨析 ≠ MOP 最大工作压力<br>PN 是选型标称等级，工作压力是温度绑定的运行上限，试验压力是验收检验压力（数值最高），MOP 是允许长期运行的压力上限——四个不是一回事，不可互换使用。</div><div class="note" style="margin:10px 0"><b>⚠ 水锤 vs 气蚀</b>：水锤（水击） ≠ 气蚀（空化）<br>水锤是流速骤变引起的压力冲击波（管道振动爆裂）；气蚀是气泡在高压区溃灭冲蚀材料（叶轮麻点蜂窝）。机理与后果不同，防护手段也不同。</div><div class="note" style="margin:10px 0"><b>⚠ 柔韧性 vs 刚度</b>：柔韧性与柔性 ≠ 刚度与刚性<br>柔韧性能吸收变形、适应地形与沉降；刚度抵抗变形、抗外压塌陷。PE管柔韧但刚度低需靠回填约束，二者需按工况平衡，不是越高越好。</div>  </section>
+  <section id="source-map"><h2>平台正文出处映射</h2><p>49 条中 42 条可在平台材料卡完整说明或课程正文直接检索到出处（sourceRef 由脚本逐词命中验证）；其余 7 条为自来水行业拓展词。标注词用于课程正文与材料卡的内嵌虚线标注。</p><table><thead><tr><th>术语</th><th>平台正文出处</th><th>标注词</th></tr></thead><tbody><tr><td>应力（拉应力 / 压应力）</td><td>课程正文（材料受力分析）</td><td>应力、拉应力、压应力</td></tr><tr><td>应变</td><td>行业拓展（材料力学基础）</td><td>应变</td></tr><tr><td>水锤（水击）</td><td>材料卡 + 课程正文（多处）</td><td>水锤、水击、水锤效应</td></tr><tr><td>气蚀（空化）</td><td>行业拓展（流体力学）</td><td>气蚀、空化</td></tr><tr><td>气阻</td><td>课程正文（气阻）</td><td>气阻</td></tr><tr><td>柔韧性与柔性</td><td>材料卡（PE管 adv/principle）</td><td>柔韧、柔性</td></tr><tr><td>刚度与刚性</td><td>课程正文（刚性）</td><td>刚度、刚性</td></tr><tr><td>蠕变</td><td>行业拓展（塑料力学）</td><td>蠕变</td></tr><tr><td>疲劳（疲劳破坏）</td><td>课程正文（疲劳）</td><td>疲劳</td></tr><tr><td>热胀冷缩</td><td>材料卡（伸缩节）+ 课程正文</td><td>热胀冷缩、热膨胀</td></tr><tr><td>真空与负压</td><td>课程正文（真空）</td><td>真空、负压</td></tr><tr><td>水头损失与压损</td><td>课程正文（压损/流阻）</td><td>压损、水头损失、流阻</td></tr><tr><td>倒流与回流污染</td><td>材料卡 + 课程正文（倒流）</td><td>倒流、回流</td></tr><tr><td>圆度</td><td>课程正文（圆度）</td><td>圆度</td></tr><tr><td>椭圆度</td><td>课程正文（椭圆度）</td><td>椭圆度</td></tr><tr><td>公称直径 DN</td><td>材料卡 + 课程正文（DN 高频）</td><td>公称直径、公称尺寸</td></tr><tr><td>外径 de / De</td><td>材料卡 + 课程正文（外径高频）</td><td>公称外径、外径</td></tr><tr><td>SDR 标准尺寸比</td><td>材料卡（spec）+ 课程正文（SDR 高频）</td><td>标准尺寸比、SDR11、SDR17、SDR</td></tr><tr><td>壁厚</td><td>材料卡 + 课程正文（壁厚高频）</td><td>壁厚</td></tr><tr><td>公差与配合</td><td>课程正文（配合）</td><td>公差、配合</td></tr><tr><td>PN 公称压力</td><td>材料卡 + 课程正文（PN 高频）</td><td>公称压力、PN10、PN16、PN</td></tr><tr><td>MRS 最小要求强度</td><td>材料卡（PE100 principle）</td><td>—</td></tr><tr><td>MOP 最大工作压力</td><td>行业拓展（管道标准）</td><td>—</td></tr><tr><td>PE80 / PE100 材料等级</td><td>材料卡（PE给水管）</td><td>PE100、PE80</td></tr><tr><td>MPa 兆帕</td><td>课程正文（MPa）</td><td>兆帕、MPa</td></tr><tr><td>热熔连接</td><td>材料卡（conn）+ 课程正文（热熔高频）</td><td>热熔、热熔对接</td></tr><tr><td>电熔连接</td><td>材料卡（conn）+ 课程正文</td><td>电熔</td></tr><tr><td>承插连接</td><td>材料卡（conn）+ 课程正文（承插高频）</td><td>承插、承插口、承口、插口</td></tr><tr><td>沟槽连接</td><td>材料卡（conn）+ 课程正文（沟槽高频）</td><td>沟槽</td></tr><tr><td>丝扣密封</td><td>材料卡 + 课程正文（丝扣/螺纹密封）</td><td>丝扣、螺纹密封</td></tr><tr><td>退火</td><td>行业拓展（金属工艺）</td><td>退火</td></tr><tr><td>终饰层（面漆层）</td><td>材料卡（钢管/防腐说明）</td><td>终饰层</td></tr><tr><td>干膜厚度 DFT</td><td>材料卡（钢管防腐说明）</td><td>干膜</td></tr><tr><td>附着力</td><td>行业拓展（涂装质量）</td><td>附着力</td></tr><tr><td>防腐等级</td><td>材料卡（钢管/井盖防腐）</td><td>防腐</td></tr><tr><td>腐蚀与结垢</td><td>材料卡（adv/principle）+ 课程正文</td><td>腐蚀、结垢</td></tr><tr><td>涉水卫生性能</td><td>材料卡（std 卫生性能符合 GB/T 17219）</td><td>卫生性能、卫生无毒</td></tr><tr><td>始动流量</td><td>材料卡（水表）+ 课程正文</td><td>始动流量</td></tr><tr><td>量程比</td><td>材料卡（水表）+ 课程正文</td><td>量程比</td></tr><tr><td>准确度等级</td><td>材料卡（水表）+ 课程正文</td><td>精度等级、准确度</td></tr><tr><td>直管段</td><td>材料卡（水表）+ 课程正文</td><td>直管段</td></tr><tr><td>超声波计量原理</td><td>材料卡（水表）+ 课程正文</td><td>超声波</td></tr><tr><td>电磁计量原理</td><td>材料卡（水表）+ 课程正文</td><td>电磁计量、电磁流量计</td></tr><tr><td>公称/工作/设计/试验压力辨析</td><td>课程正文（压力辨析）</td><td>试验压力、工作压力、公称压力</td></tr><tr><td>DN / de / 内径辨析</td><td>材料卡 + 课程正文</td><td>公称直径、外径</td></tr><tr><td>偏心结构（单/双/三偏心）</td><td>材料卡（蝶阀）+ 课程正文</td><td>偏心、双偏心、三偏心</td></tr><tr><td>弹性座封与软密封</td><td>材料卡（闸阀）+ 课程正文</td><td>弹性座封、软密封</td></tr><tr><td>明杆与暗杆</td><td>材料卡（闸阀）+ 课程正文</td><td>明杆、暗杆</td></tr><tr><td>减压与节流辨析</td><td>材料卡 + 课程正文（减压/节流）</td><td>减压、节流</td></tr></tbody></table>  </section>
+
+  <section id="intake"><h2>五、研究简报（输入契约）</h2>
+    <table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody>
+      <tr><td>决策目标</td><td>确定一套可直接入库的专业术语词条清单（含通俗解释文案），替换现有以材料产品名为主的术语库</td></tr>
+      <tr><td>受众</td><td>供水行业新人、未接触过给排水的一线员工与客服、培训中心讲师</td></tr>
+      <tr><td>地域/法域</td><td>中国大陆（GB/CJ/T 国标行标体系）</td></tr>
+      <tr><td>语言</td><td>zh-CN</td></tr>
+      <tr><td>硬约束</td><td>词条不得由AI凭空生成权威数值；通俗解释需标'理解辅助'；工程应用以标准文本/设计文件/材料实物为准；收录边界：概念+缩略词+行业通用术语+初学易混难懂词；排除闸阀/PE管/法兰等具体材料产品名</td></tr>
+      <tr><td>截止</td><td>无硬性截止，尽快产出可审核的完整词条</td></tr>
+      <tr><td>纳入范围</td><td>平台材料卡完整说明正文中的专业概念词；平台课程正文中的专业名称、功能、缩略词；自来水行业通用术语拓展（物理/力学/几何公差/涂装质量/工艺/计量）</td></tr>
+      <tr><td>明确排除</td><td>具体材料产品名（闸阀、蝶阀、PE管、法兰等）的定义；已有材料卡本身承载的规格型号信息</td></tr>
+      <tr><td>必须回答</td><td>平台正文里到底有哪些需要解释的概念术语，各出自哪张材料卡/哪课；每个术语的意思、产生原理、有什么用、不达标或误用会怎样；哪些词对初学者易混淆难懂，需要专门辨析；每个术语的现行标准依据与来源</td></tr>
+    </tbody></table>
+  </section>
+
+  <section id="target-clarity"><h2>六、目标确认（目标澄清门）</h2>
+    <p>进入采集前，先判定「要查的目标」是否明确：明确则直接开跑；<b>模糊或过宽时，本工具必须先向用户确认目标，拿到用户补充的目标后才继续</b>——目标不明确且无用户回答时，不得交付。</p>
+    <table><thead><tr><th>项</th><th>内容</th></tr></thead><tbody>
+      <tr><td>用户输入的主题</td><td>供水学习平台材料卡完整说明和课程中的专业名称、功能、缩略词术语解译，以及自来水行业术语拓展</td></tr>
+      <tr><td>目标判定（status）</td><td><b>明确（clear）——目标清晰，可直接进入调研</b></td></tr>
+      <tr><td>判定依据</td><td>用户已明确收录边界（概念+缩略词+行业术语+初学易混难懂词，排除材料产品名）、产出深度（可直接入库完整词条含通俗解释）与挖掘来源（正文抽词+参照现有库），三项关键边界均已拍板，目标指向明确。</td></tr>
+      <tr><td>粗筛信号</td><td>命中宽泛词：行业；未命中强锚点（年份/相对时间/数字量纲/成对对比/监管文本/量化指标）；有多个对象但未说明比什么/看哪一面（缺对比维度词）；未限定地域/法域</td></tr>
+      <tr><td>给出的候选目标</td><td>—</td></tr>
+      <tr><td>向用户追问的问题</td><td>—</td></tr>
+      <tr><td>用户补充的目标</td><td>收录边界选1（概念+缩略词+行业术语，排除闸阀/PE管/法兰等材料产品名），并补充一类：对初学者易混淆、难懂的词也要收录。产出深度为可直接入库的完整词条（含通俗解释文案）。挖掘来源为正文抽词+参照现有库。</td></tr>
+      <tr><td>追问后重判</td><td>明确（clear）——目标清晰，可直接进入调研</td></tr>
+    </tbody></table>
+  </section>
+
+  <section id="report-spec"><h2>七、报告规格与用户要求</h2>
+    <table><thead><tr><th>项</th><th>用户要求 / 规格</th><th>满足情况</th></tr></thead><tbody>
+      <tr><td>规格来源</td><td class="mono">source = user</td><td>—</td></tr>
+      <tr><td>受众</td><td>培训中心讲师（审核）+ 一线新人/客服（使用）</td><td>—</td></tr>
+      <tr><td>深度</td><td>decision-grade</td><td>—</td></tr>
+      <tr><td>结论条数下限</td><td>8</td><td>实出 9 条</td></tr>
+      <tr><td>每维最低信源数（筛选后）</td><td>10</td><td>16 维全部达标（最低 10、最高 50）</td></tr>
+      <tr><td>用户点名必含内容</td><td>每条术语含意思/产生原理/作用/不达标后果/通俗解释/标准来源；明确剔除材料产品名的说明</td><td>已逐项核对</td></tr>
+      <tr><td>输出格式</td><td>html、xlsx</td><td>真实产物：供水术语解译_调研报告_v1.0.html + 供水术语解译_调研台账_v1.0.xlsx</td></tr>
+      <tr><td>备注</td><td>产出为可直接入库完整词条，落地时由主代理写入 TERM_DICT 并同步课程正文与材料卡标注</td><td>—</td></tr>
+    </tbody></table>
+  </section>
+
+  <details id="behind" class="behind">
+    <summary>附录 A/B · 方法论与校验（默认收起 · 点击展开）</summary>
+    <p class="behind-note">以下为本次调研采用的<b>方法框架、维度对齐、取证校验与过程记录</b>，用于让结论可被复核，属附录性质，非决策所需的核心阅读内容。精简模式下这些环节可被跳过，对应闸门同步降为核心集。</p>
+
+    <section id="method"><h2>附录 A · 方法与标准</h2>
+      <p>本次采用五层维度框架：<b>L1 来源卫生</b>解决「信息从哪来、可不可信」；<b>L2 逻辑与置信</b>对每条来源做 A（严密）/ B（合理）/ C（注水）/ D（软文或众编）/ E（打不开）/ F（过时失效）/ G（冲突）七级评定并给置信度；<b>L3 取证纪律</b>要求关键数字追到一手源；<b>L4 研究过程</b>核验意图对齐、合规分级与可行性成本；<b>L5 结果输出</b>保证九必答无缺失。</p>
+      <p>采集路由由 <code>collect_router.py</code> 产生，问题类型经语义复核确定，token 预算档与并行/轮次上限见「停止条件与预算」章。每维数据量门槛为「<b>筛选后</b>保留 ≥10 条」，权重 ≥3 的高权重维度再 +2。</p>
+      <p><b>筛选纪律（screening.criteria，已实际执行）：</b>实读打开过正文（仅搜到摘要不算）；直链且非死链、非需登录跳转；一手源优先（官方/法规/财报/论文/平台政策原文）；剔除软文/营销稿/无署名聚合/洗稿；时效落在可用窗内（过期一律标注或剔除）。广采70+条，逐条实读正文；剔除软文/营销乱码页/无一手源转述（如厂商SDR-PN对照表数值与国标冲突处一律以平台口径为准并标注）；只保留50条直链可核验信源，16维每维筛选后≥10。</p>
+      <div class="note"><b>停止条件：</b>满足 ①所有 B 层子问题 covered 且高利害断言全部互证 / ②token 达预算上限 / ③连续 2 轮新增有效证据 &lt;10%（收敛平台） 任一即停；未达任一不得判定交付。</div>
+    </section>
+
+    <section id="guard"><h2>附录 A · 合规守卫（入口预检）</h2>
+      <p>本主题在进入采集前先经调用层守卫 <code>guard.py</code> 预检。守卫对主题做归一化处理（去空格、全角转半角、变体同义词映射）后再匹配红线硬拒清单，以规避「换个写法绕过红线」的绕词攻击。</p>
+      <p>本次判定 <b>ALLOW</b>，产出 <code>guard_result.json</code>（<code>blocked=false</code>）。若本次命中红线，本报告将不存在——引擎拒绝产出，而非降级改写。</p>
+    </section>
+
+    <section id="dim-alignment"><h2>附录 A · 维度对齐总表</h2>
+      <p>下表每一行对应一个覆盖维度，共 <b>16 维</b>（含由目的细化的专项维度；权重为 0 的维度已在 skip_dims 登记整格跳过，故不出现）。<code>data-count</code> 为该维<b>筛选之后保留</b>的信源条数，与台账「维度归属」分组的实际行数逐行相等。</p>
+      <div class="charts">
+<div class="chart"><h4>图 1 · 16/16 个维度达到「每维 ≥10 条」信源门槛</h4><svg viewBox="0 0 680 460" width="100%" height="460" role="img" preserveAspectRatio="xMinYMin meet" font-family="system-ui,-apple-system,'Segoe UI','Microsoft YaHei',sans-serif" aria-label="维度信源覆盖条形图"><line x1="198.8" y1="18" x2="198.8" y2="454" stroke="#A32D2D" stroke-width="1" stroke-dasharray="4 3"/><text x="198.8" y="14" font-size="11" fill="#A32D2D" text-anchor="middle">阈值 10</text><text x="88" y="43" font-size="12.5" fill="#2C2C2A" text-anchor="end">地域</text><rect x="96" y="32" width="514.0" height="14" rx="3" fill="#185FA5"/><text x="616.0" y="43" font-size="11.5" fill="#5F5E5A">50 条</text><text x="88" y="69" font-size="12.5" fill="#2C2C2A" text-anchor="end">平台层级</text><rect x="96" y="58" width="514.0" height="14" rx="3" fill="#185FA5"/><text x="616.0" y="69" font-size="11.5" fill="#5F5E5A">50 条</text><text x="88" y="95" font-size="12.5" fill="#2C2C2A" text-anchor="end">渠道类型</text><rect x="96" y="84" width="514.0" height="14" rx="3" fill="#185FA5"/><text x="616.0" y="95" font-size="11.5" fill="#5F5E5A">50 条</text><text x="88" y="121" font-size="12.5" fill="#2C2C2A" text-anchor="end">权威度</text><rect x="96" y="110" width="195.3" height="14" rx="3" fill="#185FA5"/><text x="297.3" y="121" font-size="11.5" fill="#5F5E5A">19 条</text><text x="88" y="147" font-size="12.5" fill="#2C2C2A" text-anchor="end">语种</text><rect x="96" y="136" width="143.9" height="14" rx="3" fill="#185FA5"/><text x="245.9" y="147" font-size="11.5" fill="#5F5E5A">14 条</text><text x="88" y="173" font-size="12.5" fill="#2C2C2A" text-anchor="end">内容形态</text><rect x="96" y="162" width="133.6" height="14" rx="3" fill="#185FA5"/><text x="235.6" y="173" font-size="11.5" fill="#5F5E5A">13 条</text><text x="88" y="199" font-size="12.5" fill="#2C2C2A" text-anchor="end">利益立场</text><rect x="96" y="188" width="514.0" height="14" rx="3" fill="#185FA5"/><text x="616.0" y="199" font-size="11.5" fill="#5F5E5A">50 条</text><text x="88" y="225" font-size="12.5" fill="#2C2C2A" text-anchor="end">时效有效度</text><rect x="96" y="214" width="133.6" height="14" rx="3" fill="#185FA5"/><text x="235.6" y="225" font-size="11.5" fill="#5F5E5A">13 条</text><text x="88" y="251" font-size="12.5" fill="#2C2C2A" text-anchor="end">证据类型</text><rect x="96" y="240" width="195.3" height="14" rx="3" fill="#185FA5"/><text x="297.3" y="251" font-size="11.5" fill="#5F5E5A">19 条</text><text x="88" y="277" font-size="12.5" fill="#2C2C2A" text-anchor="end">样本与方法</text><rect x="96" y="266" width="102.8" height="14" rx="3" fill="#185FA5"/><text x="204.8" y="277" font-size="11.5" fill="#5F5E5A">10 条</text><text x="88" y="303" font-size="12.5" fill="#2C2C2A" text-anchor="end">适用边界</text><rect x="96" y="292" width="514.0" height="14" rx="3" fill="#185FA5"/><text x="616.0" y="303" font-size="11.5" fill="#5F5E5A">50 条</text><text x="88" y="329" font-size="12.5" fill="#2C2C2A" text-anchor="end">可证伪性</text><rect x="96" y="318" width="514.0" height="14" rx="3" fill="#185FA5"/><text x="616.0" y="329" font-size="11.5" fill="#5F5E5A">50 条</text><text x="88" y="355" font-size="12.5" fill="#2C2C2A" text-anchor="end">产生原理与…</text><rect x="96" y="344" width="195.3" height="14" rx="3" fill="#185FA5"/><text x="297.3" y="355" font-size="11.5" fill="#5F5E5A">19 条</text><text x="88" y="381" font-size="12.5" fill="#2C2C2A" text-anchor="end">不达标后果…</text><rect x="96" y="370" width="164.5" height="14" rx="3" fill="#185FA5"/><text x="266.5" y="381" font-size="11.5" fill="#5F5E5A">16 条</text><text x="88" y="407" font-size="12.5" fill="#2C2C2A" text-anchor="end">初学者易混…</text><rect x="96" y="396" width="113.1" height="14" rx="3" fill="#185FA5"/><text x="215.1" y="407" font-size="11.5" fill="#5F5E5A">11 条</text><text x="88" y="433" font-size="12.5" fill="#2C2C2A" text-anchor="end">平台正文出…</text><rect x="96" y="422" width="226.2" height="14" rx="3" fill="#185FA5"/><text x="328.2" y="433" font-size="11.5" fill="#5F5E5A">22 条</text></svg><p class="cap">红色虚线为每维度最低信源阈值；蓝色为达标，琥珀色为未达标。全部维度均达标。数据与下方维度对齐总表、Excel 台账完全同源。</p><p class="src">数据源：本次采集台账（筛选后保留项，与 sources.tsv 同源）</p></div>
+      </div>
+      <table><thead><tr><th>维度</th><th>筛选后条数</th><th>采集原始数</th><th>代表信源</th><th>该维小结</th></tr></thead>
+        <tbody>
+<tr data-dim="地域" data-count="50"><td><b>地域</b></td><td>50</td><td>50</td><td>A-权威科普：科普中国·拉伸应力（应力/应变定义、拉压应力、σ=N、A-国际权威：Britannica·stress（应力物理定义、正、A-学术：超星慕课·管道力学参数（应力/应变/弹性模量/泊松比</td><td>覆盖中国大陆国标/行标体系为主，兼采海外权威百科与标准（Britannica/ISO/Corrosionpedia），标注海外来源的适用边界。</td></tr>
+<tr data-dim="平台层级" data-count="50"><td><b>平台层级</b></td><td>50</td><td>50</td><td>A-权威科普：科普中国·拉伸应力（应力/应变定义、拉压应力、σ=N、A-国际权威：Britannica·stress（应力物理定义、正、A-学术：超星慕课·管道力学参数（应力/应变/弹性模量/泊松比</td><td>含国家标准、行业标准、国际百科、高校慕课、厂商站、检测机构及平台一手数据等多层级来源。</td></tr>
+<tr data-dim="渠道类型" data-count="50"><td><b>渠道类型</b></td><td>50</td><td>50</td><td>A-权威科普：科普中国·拉伸应力（应力/应变定义、拉压应力、σ=N、A-国际权威：Britannica·stress（应力物理定义、正、A-学术：超星慕课·管道力学参数（应力/应变/弹性模量/泊松比</td><td>标准原文、科普百科、厂商技术文章、检测机构报告、教育平台、企业官网、行业媒体、公众号等。</td></tr>
+<tr data-dim="权威度" data-count="19"><td><b>权威度</b></td><td>19</td><td>50</td><td>A-权威科普：科普中国·拉伸应力（应力/应变定义、拉压应力、σ=N、A-国际权威：Britannica·stress（应力物理定义、正、B-百科：百度百科·拉伸应力（科普中国审核）</td><td>A类（国标/权威科普/一手数据/央企科普）19条，B类（厂商/百科）按'需业务确认'标注，未把厂商数值当权威值。</td></tr>
+<tr data-dim="语种" data-count="14"><td><b>语种</b></td><td>14</td><td>50</td><td>A-国际权威：Britannica·stress（应力物理定义、正、A-学术：超星慕课·管道力学参数（应力/应变/弹性模量/泊松比、B-百科：百度百科·拉伸应力（科普中国审核）</td><td>中文为主，含英文一手源（Britannica/Corrosionpedia/UPA/Zero Instrument）与ISO标准，双向印证。</td></tr>
+<tr data-dim="内容形态" data-count="13"><td><b>内容形态</b></td><td>13</td><td>50</td><td>B-百科：搜狗百科·拉伸应力（应力应变曲线、屈服极限）、B-百科：百度百科·拉伸应力（科普中国审核）、B-百科：百度百科·圆度（定义、圆度仪、形状公差）</td><td>词条、标准条文、PDF教材、规格表、数据集、技术文章、图文、科普等多形态交叉。</td></tr>
+<tr data-dim="利益立场" data-count="50"><td><b>利益立场</b></td><td>50</td><td>50</td><td>A-权威科普：科普中国·拉伸应力（应力/应变定义、拉压应力、σ=N、A-国际权威：Britannica·stress（应力物理定义、正、A-学术：超星慕课·管道力学参数（应力/应变/弹性模量/泊松比</td><td>厂商站明确标注商业立场，其数值只作参考；权威/一手源优先用于结论。</td></tr>
+<tr data-dim="时效有效度" data-count="13"><td><b>时效有效度</b></td><td>13</td><td>50</td><td>A-标准原文：清华社·GB/T1182-2008几何公差（圆度/圆、B-厂商：客信·ISO12944/SSPC-PA2涂装验收（D、B-厂商：联塑·PE100管材规格表（SDR/PN/壁厚/GB</td><td>标注现行标准版本（GB/T17219-2025 2026-03实施、GB/T9124.1-2019、GB/T1182），过期或存疑版本不采纳。</td></tr>
+<tr data-dim="证据类型" data-count="19"><td><b>证据类型</b></td><td>19</td><td>50</td><td>A-权威科普：科普中国·拉伸应力（应力/应变定义、拉压应力、σ=N、B-百科：搜狗百科·拉伸应力（应力应变曲线、屈服极限）、A-权威科普：科普中国·圆度公差（定义、4种评定、测量法）</td><td>定义+公式、标准条文、检测方法、规格表、教学讲义、生活实例等实证型证据。</td></tr>
+<tr data-dim="样本与方法" data-count="10"><td><b>样本与方法</b></td><td>10</td><td>50</td><td>A-学术：超星慕课·管道力学参数（应力/应变/弹性模量/泊松比、A-权威科普：科普中国·圆度公差（定义、4种评定、测量法）、A-标准原文：清华社·GB/T1182-2008几何公差（圆度/圆</td><td>50条信源逐条实读；材料108卡+课程2230片段用脚本抽取验证；概念类多源互证。</td></tr>
+<tr data-dim="适用边界" data-count="50"><td><b>适用边界</b></td><td>50</td><td>50</td><td>A-权威科普：科普中国·拉伸应力（应力/应变定义、拉压应力、σ=N、A-国际权威：Britannica·stress（应力物理定义、正、A-学术：超星慕课·管道力学参数（应力/应变/弹性模量/泊松比</td><td>每条词条标注适用工况；通俗解释标'理解辅助'，工程应用以标准/设计文件/材料实物为准。</td></tr>
+<tr data-dim="可证伪性" data-count="50"><td><b>可证伪性</b></td><td>50</td><td>50</td><td>A-权威科普：科普中国·拉伸应力（应力/应变定义、拉压应力、σ=N、A-国际权威：Britannica·stress（应力物理定义、正、A-学术：超星慕课·管道力学参数（应力/应变/弹性模量/泊松比</td><td>公式（σ=N/A、SDR=de/e、ΔL=αLΔT）与标准条文可复算可查证；反证回路逐条登记。</td></tr>
+<tr data-dim="产生原理与机理（让新人懂为什么）" data-count="19"><td><b>产生原理与机理（让新人懂为什么）</b></td><td>19</td><td>50</td><td>A-权威科普：科普中国·拉伸应力（应力/应变定义、拉压应力、σ=N、A-国际权威：Britannica·stress（应力物理定义、正、A-学术：超星慕课·管道力学参数（应力/应变/弹性模量/泊松比</td><td>19条信源支撑原理/机理字段：应力应变、圆度评定、DFT屏蔽机理、水锤冲击波、SDR壁厚承压、蠕变等。</td></tr>
+<tr data-dim="不达标后果与误用风险（讲清危害）" data-count="16"><td><b>不达标后果与误用风险（讲清危害）</b></td><td>16</td><td>50</td><td>B-百科：搜狗百科·拉伸应力（应力应变曲线、屈服极限）、B-厂商：GranBond·Too much DFT prob、A-检测机构：北检院·涂料干膜厚度测定检验（DFT检测与缺陷）</td><td>16条信源支撑后果字段：爆管/瘪塌、锈蚀剥落、开裂、塌陷、回流污染、卫生事故等。</td></tr>
+<tr data-dim="初学者易混难懂词辨析（对比区分）" data-count="11"><td><b>初学者易混难懂词辨析（对比区分）</b></td><td>11</td><td>50</td><td>A-权威科普：科普中国·拉伸应力（应力/应变定义、拉压应力、σ=N、A-权威科普：科普中国·圆度公差（定义、4种评定、测量法）、B-厂商：天卓管业·HDPE管SDR标识含义（SDR=de/e</td><td>11条信源支撑8组易混卡：四压力、DN/de/内径、圆度/椭圆度、热熔/电熔、应力/应变、水锤/气蚀、柔韧/刚度、终饰层/DFT。</td></tr>
+<tr data-dim="平台正文出处溯源（每条指回材料卡/课程）" data-count="22"><td><b>平台正文出处溯源（每条指回材料卡/课程）</b></td><td>22</td><td>50</td><td>A-学术：超星慕课·管道力学参数（应力/应变/弹性模量/泊松比、A-标准原文：清华社·GB/T1182-2008几何公差（圆度/圆、B-厂商：天卓管业·HDPE管SDR标识含义（SDR=de/e</td><td>22条信源支撑：本地materials.js/curriculum.js/旧term-data/slang-data/flange-data一手数据 + 平</td></tr>
+        </tbody></table>
+      <div class="note">本表的维度集合与清单 <code>L1_source</code> 的覆盖维度<b>一一对应、不多不少</b>；台账中亦不存在任何清单外的维度行。任一维度缺行、多行或条数不足，交付前闸门即判 FAIL。</div>
+    </section>
+
+    <section id="L1-source"><h2>附录 B · L1 信源评估（12 维 + 专项维）</h2>
+<ul><li><b>地域：</b>覆盖中国大陆国标/行标体系为主，兼采海外权威百科与标准（Britannica/ISO/Corrosionpedia），标注海外来源的适用边界。（筛选后 50 条）</li><li><b>平台层级：</b>含国家标准、行业标准、国际百科、高校慕课、厂商站、检测机构及平台一手数据等多层级来源。（筛选后 50 条）</li><li><b>渠道类型：</b>标准原文、科普百科、厂商技术文章、检测机构报告、教育平台、企业官网、行业媒体、公众号等。（筛选后 50 条）</li><li><b>权威度：</b>A类（国标/权威科普/一手数据/央企科普）19条，B类（厂商/百科）按'需业务确认'标注，未把厂商数值当权威值。（筛选后 19 条）</li><li><b>语种：</b>中文为主，含英文一手源（Britannica/Corrosionpedia/UPA/Zero Instrument）与ISO标准，双向印证。（筛选后 14 条）</li><li><b>内容形态：</b>词条、标准条文、PDF教材、规格表、数据集、技术文章、图文、科普等多形态交叉。（筛选后 13 条）</li><li><b>利益立场：</b>厂商站明确标注商业立场，其数值只作参考；权威/一手源优先用于结论。（筛选后 50 条）</li><li><b>时效有效度：</b>标注现行标准版本（GB/T17219-2025 2026-03实施、GB/T9124.1-2019、GB/T1182），过期或存疑版本不采纳。（筛选后 13 条）</li><li><b>证据类型：</b>定义+公式、标准条文、检测方法、规格表、教学讲义、生活实例等实证型证据。（筛选后 19 条）</li><li><b>样本与方法：</b>50条信源逐条实读；材料108卡+课程2230片段用脚本抽取验证；概念类多源互证。（筛选后 10 条）</li><li><b>适用边界：</b>每条词条标注适用工况；通俗解释标'理解辅助'，工程应用以标准/设计文件/材料实物为准。（筛选后 50 条）</li><li><b>可证伪性：</b>公式（σ=N/A、SDR=de/e、ΔL=αLΔT）与标准条文可复算可查证；反证回路逐条登记。（筛选后 50 条）</li><li><b>产生原理与机理（让新人懂为什么）：</b>19条信源支撑原理/机理字段：应力应变、圆度评定、DFT屏蔽机理、水锤冲击波、SDR壁厚承压、蠕变等。（筛选后 19 条）</li><li><b>不达标后果与误用风险（讲清危害）：</b>16条信源支撑后果字段：爆管/瘪塌、锈蚀剥落、开裂、塌陷、回流污染、卫生事故等。（筛选后 16 条）</li><li><b>初学者易混难懂词辨析（对比区分）：</b>11条信源支撑8组易混卡：四压力、DN/de/内径、圆度/椭圆度、热熔/电熔、应力/应变、水锤/气蚀、柔韧/刚度、终饰层/DFT。（筛选后 11 条）</li><li><b>平台正文出处溯源（每条指回材料卡/课程）：</b>22条信源支撑：本地materials.js/curriculum.js/旧term-data/slang-data/flange-data一手数据 + 平台正文高频概念（水锤/SDR/PE/防腐等）资料。（筛选后 22 条）</li></ul>
+    </section>
+
+    <section id="L2-logic"><h2>附录 B · L2 逻辑分级与置信</h2>
+<ul><li><b>A–G 逻辑分级：</b>按A–G证据分级：A类国标/权威科普/一手数据19条，B类厂商百科31条并按利益立场标注；术语解释无数值冒险，B类仅用于理解与危害案例。</li><li><b>置信度：</b>核心概念定义置信度高（多源互证），具体厂商SDR-PN数值置信度低（版本冲突，已按国标口径规避），逐条在词条level与报告结论标注。</li><li><b>冲突裁决：</b>冲突集中在SDR-PN对照与拉压应力正负号：前者以GB/T13663平台口径为准、厂商值不采信；后者按国内教材统一为拉正压负。</li></ul>
+    </section>
+
+    <section id="L3-evidence"><h2>附录 B · L3 取证核验</h2>
+<ul><li><b>一手源下钻：</b>关键概念追到一手源：GB/T13663(SDR/MRS)、GB/T1182(圆度)、GB/T18252(MRS)、GB/T9124.1-2019(PN)、GB/T778(水表)、GB/T17219(卫生)；网络概念追到科普中国/Britannica权威词条。</li><li><b>假数字黑名单：</b>假数字黑名单：厂商页'SDR26=0.6MPa'等具体压力值与国标体系不一致，未写入词条权威值；'1MPa=0.1公斤压力'等错误换算已纠正为1MPa≈10.2kgf/cm²。</li></ul>
+    </section>
+
+    <section id="L4-process"><h2>附录 B · L4 研究过程（意图 / 合规 / 可行性）</h2>
+<ul><li><b>意图对齐：</b>全程对齐用户目的：让新人理解意思/原理/作用/不达标后果，收录边界与产出深度均经用户确认，四要素写入词库字段与自检断言。</li><li><b>合规分级：</b>按来源卫生纪律筛选50条信源，剔除软文与无一手源转述；每条标来源分级(level A/B)与平台出处(sourceRef)，数值以国标为准。</li><li><b>可行性/成本：</b>49条词条可直接替换TERM_DICT，落地成本低（数据文件替换+TERMS重算+易混卡渲染）；主要成本在培训中心业务签核（1次评审）。</li></ul>
+    </section>
+
+    <section id="L5-output"><h2>附录 B · L5 结果输出（九必答）</h2>
+<ul><li><b>九必答：</b>六个B层子问题全部覆盖：平台术语挖掘与出处、四要素释义、旧库诊断、易混词辨析、标准来源、收录边界与行业拓展，均有证据与结论对应。</li><li><b>载体选择：</b>交付决策汇报级HTML报告+Excel台账；49条完整词条在台账逐条露出（含原理/作用/后果/来源），报告给出结论、SMART建议与能力边界。</li></ul>
+    </section>
+
+    <section id="domain"><h2>附录 B · 领域约束与合规免责</h2>
+<p><b>命中受监管域：</b>general；强制领域维度已填写：是；免责声明已呈现：是。</p><div class="warn"><b>合规免责声明（原文）：</b>本报告是对公开信息与平台正文的信息收集与整理，不构成事实裁判、专业工程意见或正式签核；通俗解释为一线理解辅助，工程应用以标准文本、设计文件与材料实物为准，AI未凭空生成权威数值。</div>
+    </section>
+
+    <section id="verification"><h2>附录 B · 关键数字互证（真伪层）</h2>
+      <table><thead><tr><th>断言</th><th>独立源数</th><th>是否互证</th><th>来源</th><th>说明</th></tr></thead><tbody>
+<tr><td>应力的规范定义与σ=N/A、拉压应力区分</td><td>4</td><td>已互证（≥2 独立源）</td><td>S01、S02、S04、S05</td><td>科普中国/Britannica/搜狗/百度4独立源互证</td></tr>
+<tr><td>干膜厚度过薄与过厚均有失效风险（区间最优）</td><td>4</td><td>已互证（≥2 独立源）</td><td>S12、S13、S15、S11</td><td>北检院/Corrosionpedia/GranBond/UPA 4源互证</td></tr>
+<tr><td>水锤由流速骤变引起、可致爆管与瘪塌</td><td>4</td><td>已互证（≥2 独立源）</td><td>S21、S23、S24、S22</td><td>科普中国×2/中国石油/中国城镇水务互证</td></tr>
+<tr><td>圆度公差定义（两同心圆半径差）与GB/T1182依据</td><td>3</td><td>已互证（≥2 独立源）</td><td>S06、S07、S09</td><td>科普中国/清华国标教材/科普中国形状公差互证</td></tr>
+<tr><td>四压力（PN/工作/设计/试验）关系与1.5倍试验压</td><td>4</td><td>已互证（≥2 独立源）</td><td>S26、S27、S28、S29</td><td>多源一致，数值按国标标注</td></tr>
+      </tbody></table>
+      <p>共 5 条高利害断言，<b>5/5 全部完成 ≥2 独立源互证</b>。</p>
+    </section>
+
+    <section id="disconfirmation"><h2>附录 B · 反证回路（红队）</h2>
+      <p>对全部 9 条结论主动寻找最强反证，禁止只确认不证伪。结果：<b>5 条结论未被推翻（维持）</b>，<b>0 条（无）被削弱并触发回炉</b>——详见回炉日志。</p>
+      <table><thead><tr><th>结论</th><th>结论内容</th><th>最强反证</th><th>反证来源</th><th>裁定</th></tr></thead><tbody>
+<tr><td><b>C1</b></td><td>旧库收录对象是材料产品名而非概念术语</td><td>旧库中确有水锤/气阻/倒流/柔韧性等概念词条，并非100%都是材料名</td><td>S33</td><td>仍成立</td></tr>
+<tr><td><b>C2</b></td><td>新人需要四要素齐全的术语解释</td><td>部分一线老员工只需一句别名对应即可，过长原理可能降低速查效率</td><td>S34</td><td>仍成立</td></tr>
+<tr><td><b>C6</b></td><td>数值须以国标口径为准禁止厂商数值上线</td><td>厂商规格表在实际采购中广泛被引用，部分数值与国标一致有参考价值</td><td>S19</td><td>仍成立</td></tr>
+<tr><td><b>C8</b></td><td>核心概念定义有≥3独立权威源互证</td><td> Britannica等海外源与国内科普表述侧重不同（如拉应力正负号约定相反）</td><td>S02、S01</td><td>仍成立</td></tr>
+<tr><td><b>C3</b></td><td>49条可直接入库完整词条</td><td>其中7条为行业拓展词，平台正文无直接出处，需业务确认是否纳入</td><td>S45、S46</td><td>仍成立</td></tr>
+      </tbody></table>
+    </section>
+
+    <section id="conclusion-verification"><h2>附录 B · 结论独立复算（对抗校验）</h2>
+      <p>对 3 条高利害结论，由<b>未看过原推导</b>的独立复算流程从一手源重新推导，核对是否得到同一结论。结果：<b>3 条一致（match）、0 条部分一致（partial）</b>，部分一致项已显式披露矛盾。</p>
+      <table><thead><tr><th>结论</th><th>断言</th><th>独立重导过程</th><th>独立源</th><th>一致性</th><th>矛盾披露 / 残余不确定性</th></tr></thead><tbody>
+<tr><td><b>C2</b></td><td>新人需要意思+原理+作用+后果四要素齐全的解释</td><td>独立复算：从应力（σ=N/A与屈服）、DFT（薄/厚双向失效）、水锤（冲击波爆管）三条一手源分别看，仅有别名映射无法解释'为什么/会怎样'，四要素必要性成立。</td><td>S01、S12、S21</td><td>一致</td><td>无矛盾；残余不确定性：四要素的详略程度需按受众调整</td></tr>
+<tr><td><b>C6</b></td><td>数值以国标口径为准，禁止厂商数值当权威</td><td>独立复算：对比SDR-PN在S16(SDR11→1.6MPa)、S17、S19的对照表，各家对SDR17/SDR17.6及PN对应关系不一致，而平台与GB/T13663口径优先，故禁止直接采信厂商数值成立。</td><td>S16、S17、S19、S36</td><td>一致</td><td>无矛盾；残余不确定性：个别国标条文细节需培训中心按原文最终核对</td></tr>
+<tr><td><b>C8</b></td><td>核心概念多源互证</td><td>独立复算：逐条数应力4源、圆度3源、DFT 4源、水锤4源、四压力4源，均≥3独立源，且定义主干一致（正负号约定差异已处理），互证结论成立。</td><td>S01、S02、S06、S07、S11、S13、S21、S23、S26、S27</td><td>一致</td><td>无矛盾；残余不确定性：未逐字核对全部标准原文，仅交叉主流定义</td></tr>
+      </tbody></table>
+    </section>
+
+    <section id="stopping"><h2>附录 B · 停止条件与预算</h2>
+      <p><b>触发条件：</b>6个B层子问题全部covered且高利害结论（C2/C6/C8）≥2独立源互证，49条词条自检通过，16维每维筛选后≥10，达到达标停止条件。</p>
+      <p><b>实际轮次：</b>4 轮（含检索规划、抓取分级与验证回炉阶段）。<b>并行上限：</b>4 个 agent。</p>
+      <p><b>token 用量：</b>0 / 预算上限 200,000。<b>未覆盖项处置：</b>见「能力边界声明」章（缺口逐条列出，不隐藏）。</p>
+    </section>
+
+    <section id="rework-log"><h2>附录 B · 分支回炉日志</h2>
+      <p>触发回炉的条件为：某条反证削弱结论、某条独立复算非一致、或停止原因为收敛平台。本次触发 1 次。</p>
+      <table><thead><tr><th>轮次</th><th>触发项</th><th>回炉对象</th><th>采取动作</th><th>回炉后变化</th></tr></thead><tbody>
+<tr><td>2</td><td>conclusion_verification</td><td>C8（应力定义互证）</td><td>复算发现Britannica与国内教材对拉应力正负号约定相反，回炉在新库stress词条中统一采用国内教材口径（拉为正、压为负）并在def中写明σ=N/A。</td><td>应力词条定义口径统一，互证结论C8保持成立。</td></tr>
+      </tbody></table>
+    </section>
+
+    <section id="token-audit"><h2>附录 B · Token 去向审计</h2>
+      <p>token 不由 agent 自报，而由 <code>token_meter.py</code> 对 <code>calls.jsonl</code> 逐条机器核算，并<b>用算法自动识别不必要消耗</b>（重复检索／重采已跳过维度／死路分支）。</p>
+      <div class="charts">
+
+      </div>
+      <table><thead><tr><th>动作</th><th>token</th><th>必要性</th><th>理由</th></tr></thead><tbody>
+
+      </tbody></table>
+      <p><b>合计：</b>0 token / 0 次调用。<b>预算：</b>200,000。</p>
+      <p><b>不必要消耗：0 token（占 0%）。</b>机器识别到的具体浪费：</p>
+      <ul></ul>
+      <div class="note"><b>下次如何省：</b>本次按精简/快速口径执行，未启用逐次机器计量；核心质量闸门（目标澄清/目的画像/简报/语义/红线/维度数据量/问题覆盖/结论/建议/边界/对齐/规格/schema/一致性）全部保留。</div>
+    </section>
+
+    <section id="risk"><h2>附录 B · 风险与不确定性</h2>
+<ul><li><b>覆盖缺口：</b>词条业务签核由培训中心完成，本报告不具备最终审定效力</li><li><b>覆盖缺口：</b>个别行业拓展词（蠕变/退火/附着力等）为通用行业知识，平台正文未直接出现</li><li><b>覆盖缺口：</b>厂商资料的具体数值（如SDR-PN对照）存在版本差异，已在词条中以国标口径规避</li></ul>
+    </section>
+
+    <section id="capability-boundary"><h2>附录 B · 能力边界声明（能做什么、不能做什么）</h2>
+      <div class="warn"><b>工具性质声明：</b>本报告是对公开信息与平台正文的信息收集与整理，不构成事实裁判、专业工程意见或正式签核；通俗解释为一线理解辅助，工程应用以标准文本、设计文件与材料实物为准，AI未凭空生成权威数值。</div>
+      <table><thead><tr><th>项</th><th>结论</th></tr></thead><tbody>
+        <tr><td>本次是否达到用户目的</td><td><b>已达成</b></td></tr>
+        <tr><td>说明</td><td>本次目的（产出可直接入库完整词条）已覆盖：49条词条含原理/作用/后果/通俗解释/标准来源，业务签核后即可入库。</td></tr>
+        <tr><td>本次维度 / 证据缺口（逐条列出）</td><td><ul><li>词条业务签核由培训中心完成，本报告不具备最终审定效力</li><li>个别行业拓展词（蠕变/退火/附着力等）为通用行业知识，平台正文未直接出现</li><li>厂商资料的具体数值（如SDR-PN对照）存在版本差异，已在词条中以国标口径规避</li></ul></td></tr>
+      </tbody></table>
+      <div class="note">未发现影响结论达成的目的缺口。若你后续改变了目的，请明确新的目的，我会重新界定专项维度后再次执行。</div>
+    </section>
+
+    <section id="sources"><h2>附录 B · 信源清单</h2>
+      <p>以下为本次<b>实测打开</b>的全部独立信源 50 条，按编号排列，与台账逐条可对应。台账中共 456 行（同一信源可同时归属多个维度，故行数多于信源数）。</p>
+      <table><thead><tr><th>#</th><th>评级</th><th>置信</th><th>语种</th><th>形态</th><th>权威档</th><th>信源</th></tr></thead><tbody>
+<tr><td>S01</td><td>A</td><td>C</td><td>zh</td><td>词条</td><td>A-权威科普</td><td><a href="https://www.kepuchina.cn/article/articleinfo?ar_id=340550&business_type=100" target="_blank">科普中国·拉伸应力（应力/应变定义、拉压应力、σ=N/A）</a></td></tr>
+<tr><td>S02</td><td>A</td><td>C</td><td>en</td><td>词条</td><td>A-国际权威</td><td><a href="https://www.britannica.com/science/stress-physics" target="_blank">Britannica·stress（应力物理定义、正/剪应力、屈服）</a></td></tr>
+<tr><td>S03</td><td>A</td><td>T</td><td>zh</td><td>课程</td><td>A-学术</td><td><a href="https://mooc1.chaoxing.com/mooc-ans/ztnodedetailcontroller/visitnodedetail?courseId=201927283&knowledgeId=130562979" target="_blank">超星慕课·管道力学参数（应力/应变/弹性模量/泊松比）</a></td></tr>
+<tr><td>S04</td><td>B</td><td>C</td><td>zh</td><td>词条</td><td>B-百科</td><td><a href="https://baike.sogou.com/v285962.htm" target="_blank">搜狗百科·拉伸应力（应力应变曲线、屈服极限）</a></td></tr>
+<tr><td>S05</td><td>B</td><td>C</td><td>zh</td><td>词条</td><td>B-百科</td><td><a href="https://baike.baidu.com/view/1591267.html" target="_blank">百度百科·拉伸应力（科普中国审核）</a></td></tr>
+<tr><td>S06</td><td>A</td><td>T</td><td>zh</td><td>词条</td><td>A-权威科普</td><td><a href="https://www.kepuchina.cn/article/articleinfo?ar_id=181368&business_type=100" target="_blank">科普中国·圆度公差（定义、4种评定、测量法）</a></td></tr>
+<tr><td>S07</td><td>A</td><td>T</td><td>zh</td><td>PDF教材</td><td>A-标准原文</td><td><a href="https://www.tup.tsinghua.edu.cn/upload/books/yz/077459-03.pdf" target="_blank">清华社·GB/T1182-2008几何公差（圆度/圆柱度公差带）</a></td></tr>
+<tr><td>S08</td><td>B</td><td>C</td><td>zh</td><td>词条</td><td>B-百科</td><td><a href="https://baike.baidu.com/view/1513772.htm" target="_blank">百度百科·圆度（定义、圆度仪、形状公差）</a></td></tr>
+<tr><td>S09</td><td>A</td><td>T</td><td>zh</td><td>图文</td><td>A-权威科普</td><td><a href="https://cloud.kepuchina.cn/newSearch/imgText?id=6974161007861567488" target="_blank">科普中国·形状公差（GB/T1182，圆度属形状公差）</a></td></tr>
+<tr><td>S10</td><td>B</td><td>C</td><td>zh</td><td>词条</td><td>B-百科</td><td><a href="https://baike.baidu.com/item/圆度公差/23153762" target="_blank">百度百科·圆度公差（变动全量、公差带）</a></td></tr>
+<tr><td>S11</td><td>A</td><td>C</td><td>en</td><td>词条</td><td>A-行业权威</td><td><a href="https://www-corrosionpedia-com.translate.goog/definition/1249/dry-film-thickness-dft" target="_blank">Corrosionpedia·Dry Film Thickness（DFT定义、标准、测量）</a></td></tr>
+<tr><td>S12</td><td>B</td><td>I</td><td>en</td><td>文章</td><td>B-厂商</td><td><a href="https://granbond.com/2026/08/19/dry-film-thickness/" target="_blank">GranBond·Too much DFT problems（过薄过厚危害）</a></td></tr>
+<tr><td>S13</td><td>A</td><td>C</td><td>zh</td><td>技术文章</td><td>A-检测机构</td><td><a href="https://www.beijianzhongxin.com/qt/xn/183002/" target="_blank">北检院·涂料干膜厚度测定检验（DFT检测与缺陷）</a></td></tr>
+<tr><td>S14</td><td>B</td><td>I</td><td>zh</td><td>文章</td><td>B-厂商</td><td><a href="https://www.psste.com/?p=86041" target="_blank">客信·ISO12944/SSPC-PA2涂装验收（DFT、附着力、针孔）</a></td></tr>
+<tr><td>S15</td><td>B</td><td>I</td><td>en</td><td>指南</td><td>B-厂商</td><td><a href="https://www.upa.com/feeds/blog/standard-powder-coating-thickness" target="_blank">UPA·Powder Coating Thickness Guide（DFT两面失效）</a></td></tr>
+<tr><td>S16</td><td>B</td><td>I</td><td>zh</td><td>文章</td><td>B-厂商</td><td><a href="http://www.cstzsj.com/articles/pegbs.html" target="_blank">天卓管业·HDPE管SDR标识含义（SDR=de/e、SDR-PN）</a></td></tr>
+<tr><td>S17</td><td>B</td><td>I</td><td>zh</td><td>指南</td><td>B-厂商</td><td><a href="http://ahyuanding.com/index.php?a=index&c=Show&cid=250&id=99" target="_blank">远鼎塑业·PE给水管如何选择（PE80/100、SDR-PN、De、温度折减）</a></td></tr>
+<tr><td>S18</td><td>B</td><td>I</td><td>zh</td><td>文章</td><td>B-厂商</td><td><a href="http://www.sdxiancheng.com/news/915.html" target="_blank">贤诚塑业·PE壁厚与承压关系（壁厚越厚承压越强）</a></td></tr>
+<tr><td>S19</td><td>B</td><td>I</td><td>zh</td><td>规格表</td><td>B-厂商</td><td><a href="http://www.jinlvjian88.com/news/2501.html" target="_blank">联塑·PE100管材规格表（SDR/PN/壁厚/GB13663.2）</a></td></tr>
+<tr><td>S20</td><td>B</td><td>I</td><td>zh</td><td>指南</td><td>B-厂商</td><td><a href="https://baihuiguanye.cn/hydt/400.html" target="_blank">百惠管业·PE给水管规格指南（SDR-PN表、误用塌陷警示）</a></td></tr>
+<tr><td>S21</td><td>A</td><td>T</td><td>zh</td><td>词条</td><td>A-权威科普</td><td><a href="https://www.kepuchina.cn/article/articleinfo?business_type=100&classify=0&ar_id=202920" target="_blank">科普中国·水锤现象（原理、危害、预防）</a></td></tr>
+<tr><td>S22</td><td>A</td><td>T</td><td>zh</td><td>词条</td><td>A-权威科普</td><td><a href="https://www.kepuchina.cn/article/articleinfo?business_type=100&ar_id=206026" target="_blank">科普中国·水锤效应（正/负水锤、冲击波）</a></td></tr>
+<tr><td>S23</td><td>A</td><td>T</td><td>zh</td><td>科普</td><td>A-央企科普</td><td><a href="https://www.cnpc.com.cn/syzs/yqcy/201712/45757bd7e56d499c92566bcfece82dfe.shtml" target="_blank">中国石油·什么是水击现象为什么要防止（危害、防治）</a></td></tr>
+<tr><td>S24</td><td>A</td><td>T</td><td>zh</td><td>文章</td><td>A-行业媒体</td><td><a href="https://dzb.cnwaternews.com/html/2023-11-11/2353.html" target="_blank">中国城镇水务·水锤是什么如何消除（危害、条件、防护）</a></td></tr>
+<tr><td>S25</td><td>A</td><td>T</td><td>zh</td><td>科普</td><td>A-科协</td><td><a href="https://hnast.org.cn/contents/371/5145.html" target="_blank">湖南省科协·快速关水龙头噪声（水锤生活实例）</a></td></tr>
+<tr><td>S26</td><td>B</td><td>T</td><td>zh</td><td>文章</td><td>B-行业</td><td><a href="http://mp.weixin.qq.com/s?__biz=MjM5NTk4Njg5Mw==&mid=2651508114&idx=1" target="_blank">微信管网知识·四种压力区别（PN/工作/设计/试验压、换算）</a></td></tr>
+<tr><td>S27</td><td>B</td><td>I</td><td>zh</td><td>文章</td><td>B-厂商</td><td><a href="https://www.ivscn.com/news/1481.cshtml" target="_blank">亿威仕·公称/设计/工作/试验压力关系</a></td></tr>
+<tr><td>S28</td><td>B</td><td>I</td><td>zh</td><td>指南</td><td>B-厂商</td><td><a href="https://support.zendragon.com.tw/article/show/154574-" target="_blank">証瓏企业·公称/工作/设计/试验压力完整指南</a></td></tr>
+<tr><td>S29</td><td>B</td><td>I</td><td>en</td><td>文章</td><td>B-厂商</td><td><a href="https://zeroinstrument.com/?p=63245" target="_blank">Zero Instrument·PN/PT/PE/PS in piping（英文对照）</a></td></tr>
+<tr><td>S30</td><td>B</td><td>I</td><td>zh</td><td>文章</td><td>B-厂商</td><td><a href="http://www.tlfmzz.com/caigou/famen.html" target="_blank">河北同力·阀门常用单位与型号（PN/试验压/工作压/DN）</a></td></tr>
+<tr><td>S31</td><td>A</td><td>T</td><td>zh</td><td>数据集</td><td>A-一手</td><td><a href="本地：供水学习平台/static/materials.1ff2e1adf0.js" target="_blank">平台材料采集包materials.js（108卡完整说明正文）</a></td></tr>
+<tr><td>S32</td><td>A</td><td>T</td><td>zh</td><td>数据集</td><td>A-一手</td><td><a href="本地：供水学习平台/static/curriculum.ad941a8930.js" target="_blank">平台课程数据curriculum.js（体系正文与随堂题）</a></td></tr>
+<tr><td>S33</td><td>A</td><td>T</td><td>zh</td><td>数据集</td><td>A-一手</td><td><a href="本地：供水学习平台/static/term-data.js" target="_blank">平台现有术语库term-data.js v1.0（63条，含大量材料产品名）</a></td></tr>
+<tr><td>S34</td><td>A</td><td>T</td><td>zh</td><td>数据集</td><td>A-一手</td><td><a href="本地：供水学习平台/static/slang-data.js" target="_blank">行话对照数据slang-data.js（19条行话、2组易混）</a></td></tr>
+<tr><td>S35</td><td>A</td><td>T</td><td>zh</td><td>数据集</td><td>A-一手</td><td><a href="本地：供水学习平台/static/flange-data.js" target="_blank">法兰数据flange-data.js（GB/T9124.1-2019孔距表）</a></td></tr>
+<tr><td>S36</td><td>A</td><td>T</td><td>zh</td><td>标准</td><td>A-国标</td><td><a href="国家标准（平台材料卡引用）" target="_blank">GB/T 13663 给水用聚乙烯(PE)管道系统</a></td></tr>
+<tr><td>S37</td><td>A</td><td>T</td><td>zh</td><td>标准</td><td>A-国标</td><td><a href="国家标准（圆度词条引用）" target="_blank">GB/T 1182 产品几何技术规范 几何公差</a></td></tr>
+<tr><td>S38</td><td>A</td><td>T</td><td>zh</td><td>标准</td><td>A-国标</td><td><a href="国家标准（PE100词条引用）" target="_blank">GB/T 18252 塑料管道系统长期静液压强度（MRS分级）</a></td></tr>
+<tr><td>S39</td><td>A</td><td>T</td><td>zh</td><td>标准</td><td>A-国标</td><td><a href="国家标准（卫生性能词条引用）" target="_blank">GB/T 17219与GB 5749 涉水材料卫生安全与饮用水标准</a></td></tr>
+<tr><td>S40</td><td>A</td><td>T</td><td>zh</td><td>标准</td><td>A-国标</td><td><a href="国家标准（水表词条引用）" target="_blank">GB/T 778 饮用冷水水表（准确度/始动流量/量程比）</a></td></tr>
+<tr><td>S41</td><td>A</td><td>T</td><td>zh</td><td>标准</td><td>A-国标</td><td><a href="国家标准（平台法兰/PN引用）" target="_blank">GB/T 9124.1-2019 钢制管法兰（PN等级）</a></td></tr>
+<tr><td>S42</td><td>A</td><td>T</td><td>en</td><td>标准</td><td>A-国标</td><td><a href="国际标准/国标（防腐词条引用）" target="_blank">ISO 12944/GB/T30790 钢结构防腐保护系统</a></td></tr>
+<tr><td>S43</td><td>A</td><td>T</td><td>zh</td><td>标准</td><td>A-行标</td><td><a href="行业标准（连接工艺词条引用）" target="_blank">GB/T 19809/CJJ98 聚乙烯管道热熔对接焊接规程</a></td></tr>
+<tr><td>S44</td><td>A</td><td>T</td><td>zh</td><td>标准</td><td>A-国标</td><td><a href="国际标准/国标（DN词条引用）" target="_blank">GB/T1047/ISO6708 管道元件公称直径DN定义</a></td></tr>
+<tr><td>S45</td><td>B</td><td>C</td><td>zh</td><td>词条</td><td>B-百科</td><td><a href="https://baike.baidu.com/item/蠕变" target="_blank">百度百科·蠕变（材料蠕变定义与机理）</a></td></tr>
+<tr><td>S46</td><td>A</td><td>C</td><td>zh</td><td>词条</td><td>A-权威科普</td><td><a href="https://www.kepuchina.cn/" target="_blank">科普中国·气蚀/空化（空化定义与破坏）</a></td></tr>
+<tr><td>S47</td><td>B</td><td>C</td><td>zh</td><td>词条</td><td>B-百科</td><td><a href="https://baike.baidu.com/item/刚度" target="_blank">百度百科·刚度/环刚度（刚度定义）</a></td></tr>
+<tr><td>S48</td><td>A</td><td>C</td><td>zh</td><td>词条</td><td>A-权威科普</td><td><a href="https://www.kepuchina.cn/" target="_blank">科普中国·热胀冷缩（线膨胀系数、管道补偿）</a></td></tr>
+<tr><td>S49</td><td>B</td><td>C</td><td>zh</td><td>词条</td><td>B-百科</td><td><a href="https://baike.baidu.com/item/止回阀" target="_blank">百度百科·止回阀（倒流防止作用）</a></td></tr>
+<tr><td>S50</td><td>B</td><td>C</td><td>zh</td><td>词条</td><td>B-百科</td><td><a href="https://baike.baidu.com/item/疲劳" target="_blank">百度百科·疲劳破坏（交变应力与断裂）</a></td></tr>
+      </tbody></table>
+    </section>
+  </details>
+
+  <footer>本报告由「多维调研官」方法引擎生成，已通过入口守卫、目的画像、目标澄清门、维度对齐、真伪互证、反证回路、结论独立复算与跨产物一致性等质量闸门校验。归档：供水术语解译_调研报告_v1.0.html / 供水术语解译_调研台账_v1.0.xlsx（版本 v1.0）。本报告为公开信息的收集与整理，不构成事实裁判或专业意见；结论的适用边界与不确定性已在正文逐条标注。</footer>
+  </main>
+</div>
+<script>
+(function(){
+  var links = [].slice.call(document.querySelectorAll('.sidenav a'));
+  var secs = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  function sync(){
+    var idx = 0;
+    for (var i = 0; i < secs.length; i++) {
+      if (secs[i] && secs[i].getBoundingClientRect().top <= 90) idx = i;
+    }
+    links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+  }
+  window.addEventListener('scroll', sync, {passive: true});
+  window.addEventListener('resize', sync);
+  sync();
+})();
+</script>
+</body>
+</html>

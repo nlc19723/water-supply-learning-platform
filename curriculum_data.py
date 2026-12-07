@@ -27,6 +27,9 @@ def build(xlsx_path, cfg_path, out_path):
     family_map = cfg['familyMap']
     order_map = cfg['orderMap']
     anchor_alias = cfg['anchorAlias']
+    # 泛称→本课锚点材料卡 的正文别名映射（可选文件；仅在本课锚点唯一匹配时生成）
+    alias_map_path = os.path.join(HERE, 'alias_map.json')
+    alias_map_all = json.load(open(alias_map_path, encoding='utf-8')) if os.path.exists(alias_map_path) else {}
 
     # ---- courses ----
     courses = []
@@ -49,6 +52,10 @@ def build(xlsx_path, cfg_path, out_path):
             'lecture': s(xr['系统讲授']),
             'structure': s(xr['知识结构与学习要点']),
             'anchors': anchors,
+            # v2.26.94 根治：泛称别名的目标卡名同样经过 anchorAlias 归一，
+            # 与材料锚点共用同一套映射。采集包/别名表里写的简写、带空格写法由此
+            # 统一命中材料库精确卡名，避免前端 name===card 精确匹配时点不开卡。
+            'aliasMap': {w: anchor_alias.get(card, card) for w, card in alias_map_all.get(cid, {}).items()},
             'pitfall': s(xr['本课易错点 / 防雷小抄']),
             'remark': remark if remark is not None else '',
             'seq': om.get('seq', len(courses) + 1),
