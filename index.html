@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-version" content="2.26.94">
+<meta name="app-version" content="2.26.97">
 <link rel="icon" type="image/png" href="favicon.png">
 <!-- PWA 配置 -->
 <link rel="manifest" href="manifest.json">
@@ -27,6 +27,15 @@ if ('serviceWorker' in navigator) {
     console.warn('SW注册失败:', e);
   });
 }
+// v2.26.97 修复6/15：阅读偏好早于 body 渲染应用，避免深色/字号闪烁。
+(function(){
+  try{
+    var fs=localStorage.getItem('rd_fs')||'m';
+    if(['s','m','l'].indexOf(fs)<0) fs='m';
+    document.documentElement.setAttribute('data-fs',fs);
+    if(localStorage.getItem('rd_theme')==='night') document.documentElement.setAttribute('data-theme','night');
+  }catch(e){}
+})();
 </script>
 
 
@@ -218,6 +227,121 @@ if ('serviceWorker' in navigator) {
   .empty-cross.slang-tip{background:var(--s-accent-soft,#E7F0FC);border:1px solid var(--s-line,#E2E8F0);
     border-radius:var(--r-sm,10px);padding:10px 14px;color:var(--s-ink,#1E293B)}
   .empty-cross.slang-tip a{color:var(--s-brand,#0B5CAD)}
+
+  /* ============================================================
+     v2.26.97 课程体系体验体检修复（375 竖屏专项）
+     覆盖样式置于 link 之后，特异性/顺序胜出，无需改动带哈希 app.css。
+     覆盖项：修复3看板/角标 · 修复5结果数 · 修复6字号三档+最小字号 ·
+             修复11序号双轨+计数防挤压 · 修复14答题提示 · 修复15深色模式
+     ============================================================ */
+  /* --- 修复3：三个演示 Tab 置灰 + 「即将上线」角标 --- */
+  #examTabs .tab.soon{opacity:.62;position:relative;color:var(--s-ink-3,#64748B)}
+  #examTabs .tab.soon::after{content:"即将上线";position:absolute;top:-8px;right:-6px;
+    font-size:10px;line-height:1;padding:2px 5px;border-radius:999px;
+    background:var(--s-accent-soft,#E7F0FC);color:var(--s-brand,#0B5CAD);
+    border:1px solid var(--s-line,#E2E8F0);white-space:nowrap;opacity:1}
+  /* 看板：个人维度空状态（去虚拟排名） */
+  .board-self{display:flex;flex-direction:column;align-items:center;gap:10px;
+    padding:36px 24px;text-align:center;color:var(--s-ink-2,#475569)}
+  .board-self .bs-ic{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:26px;color:var(--s-brand,#0B5CAD);background:var(--s-accent-soft,#E7F0FC)}
+  .board-self b{font-size:var(--fs-4,16px);color:var(--s-ink,#1E293B)}
+  .board-self span{font-size:var(--fs-2,13px);line-height:1.7;max-width:34em}
+
+  /* --- 修复5：结果数反馈行 + 空结果引导；修复11：计数防挤压 --- */
+  #m-courses .cl-found{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;
+    min-height:20px;font-size:var(--fs-2,13px);color:var(--s-ink-2,#475569)}
+  #m-courses .cl-found b{color:var(--s-brand,#0B5CAD);font-variant-numeric:tabular-nums}
+  #m-courses .cl-found .cl-count{margin-left:auto;font-size:var(--fs-2,13px);
+    color:var(--s-ink-3,#64748B);white-space:nowrap;font-variant-numeric:tabular-nums}
+  #courseList .cl-empty{flex-direction:column;gap:6px;padding:34px 16px;
+    font-size:var(--fs-2,13px);color:var(--s-ink-2,#475569)}
+  #courseList .cl-empty b{font-size:var(--fs-4,16px);color:var(--s-ink,#1E293B)}
+  #courseList .cl-empty span{font-size:var(--fs-2,13px);color:var(--s-ink-3,#64748B)}
+
+  /* --- 修复11：序号双轨统一——去掉分组栏半透明大 D1，只留课程卡蓝底 01 --- */
+  #m-courses .cl-stage::after{content:none!important;display:none!important}
+
+  /* --- 修复14：答题「点即判」轻提示 --- */
+  #m-courses .cl-quiz-hint{margin:0 0 10px;padding:7px 11px;border-radius:var(--r-xs,6px);
+    background:var(--s-accent-soft,#E7F0FC);border:1px solid var(--s-line,#E2E8F0);
+    font-size:var(--fs-2,13px);line-height:1.5;color:var(--s-ink-2,#475569)}
+
+  /* --- 修复2：顶栏完成态徽章（列表/学习页共用 done 语义色） --- */
+  #m-courses .cv-badge.done{background:rgba(21,128,61,.12);color:var(--s-ok,#15803D);
+    border-color:rgba(21,128,61,.32)}
+
+  /* --- 修复6：字号三档（data-fs=s/m/l）+ 全站最小字号提到 13px --- */
+  /* 默认(m)即现状；s 略收；l 整体放大一档，clamp 上限同步抬高。
+     正文/标签/辅助统一抬到 >=13px，消除 11px 小字。 */
+  :root{--fs-1:clamp(12px,3.2vw,13px);--fs-2:clamp(13px,3.5vw,14px);--fs-caption:13px;--fs-meta:13px}
+  html[data-fs="s"]{--fs-1:clamp(11px,3vw,12px);--fs-2:clamp(12px,3.2vw,13px)}
+  html[data-fs="l"]{--fs-1:clamp(13px,3.6vw,15px);--fs-2:clamp(14px,3.9vw,16px);
+    --fs-3:clamp(15px,4.2vw,17px);--fs-4:18px;--fs-5:clamp(20px,5.2vw,23px);
+    --fs-caption:14px;--fs-meta:14px;--fs-body-sm:16px}
+  /* 学习页 kicker 单独提档（D1：11px→13px） */
+  #m-courses .cv-kicker{font-size:var(--fs-2,13px)}
+
+  /* --- 修复15：深色模式（data-theme="night"）——仅覆盖语义变量，组件零改动 --- */
+  html[data-theme="night"]{
+    --t-paper:#0F1519;--t-surface:#182127;--t-raised:#202C33;--t-sunken:#141D22;
+    --t-ink:#EDF1EF;--t-ink-2:#C2CCC9;--t-ink-3:#9AA8A4;
+    --t-line:#2C3A3F;--t-hair:#243036;--t-accent-soft:#1C2B31;
+    --glass-bg:linear-gradient(135deg,rgba(32,44,51,.9),rgba(20,29,34,.85));
+    --glass-brd:#2C3A3F;color-scheme:dark}
+  html[data-theme="night"] body{background:var(--s-paper);color:var(--s-ink)}
+  /* 深色下顶栏/工具栏等大面积硬编码白底改为语义 surface */
+  html[data-theme="night"] .topbar,
+  html[data-theme="night"] #m-courses .cl-toolbar,
+  html[data-theme="night"] #m-courses .cl-stage,
+  html[data-theme="night"] #m-courses .course.cl-course,
+  html[data-theme="night"] .board,
+  html[data-theme="night"] .panel,
+  html[data-theme="night"] .quiz{background:var(--s-surface);border-color:var(--s-line)}
+  html[data-theme="night"] .btn,
+  html[data-theme="night"] .pill{background:var(--s-surface);color:var(--s-ink);border-color:var(--s-line)}
+  html[data-theme="night"] .btn.primary{background:var(--s-brand);color:#fff;border-color:var(--s-brand)}
+  html[data-theme="night"] .tab.active{background:var(--s-brand);color:#fff;border-color:var(--s-brand)}
+  html[data-theme="night"] #m-courses .cl-search,
+  html[data-theme="night"] #m-courses .cl-sel{background:var(--s-sunken);color:var(--s-ink);border-color:var(--s-line)}
+  html[data-theme="night"] #m-courses .cl-cno{background:var(--s-brand);color:#fff}
+  html[data-theme="night"] .cv-badge.done{color:#6EE7A8;background:rgba(110,231,168,.12)}
+  html[data-theme="night"] #m-courses .cl-list-sub .cl-lchip{
+    background:var(--s-sunken)!important;border-color:var(--s-line)!important;color:var(--s-brand)!important}
+  html[data-theme="night"] #m-courses .cl-list-sub .cl-lchip b{color:var(--s-brand)!important}
+  html[data-theme="night"] #m-courses .cl-tag,
+  html[data-theme="night"] .cl-mat-chip{background:var(--s-sunken);color:var(--s-ink-2);border-color:var(--s-line)}
+
+  /* 修复3排版补丁：四个 Tab 强制单行（缩小内边距/字号），角标移入 tab 内，避免换行错位压到上一行 */
+  #examTabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
+  #examTabs::-webkit-scrollbar{display:none}
+  #examTabs .tab{flex:0 0 auto;padding:8px 11px;font-size:var(--fs-2,13px);white-space:nowrap}
+  #examTabs .tab.soon::after{top:-6px;right:-4px;font-size:9px;padding:2px 4px}
+
+  /* --- 阅读设置控件（字号三档 + 深色模式），固定右下，不遮挡底部导航 --- */
+  #rdTools{position:fixed;right:12px;bottom:78px;z-index:var(--z-sticky,20);
+    display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:var(--font-sans)}
+  #rdToggle{width:44px;height:44px;border-radius:50%;border:1px solid var(--s-line,#E2E8F0);
+    background:var(--s-surface,#fff);color:var(--s-brand,#0B5CAD);cursor:pointer;
+    box-shadow:0 4px 14px rgba(16,32,58,.18);font-size:19px;font-weight:700;line-height:1}
+  #rdToggle:focus-visible{outline:2px solid var(--s-brand,#0B5CAD);outline-offset:2px}
+  #rdPanel{display:none;flex-direction:column;gap:10px;padding:12px 14px;border-radius:14px;
+    background:var(--s-surface,#fff);border:1px solid var(--s-line,#E2E8F0);
+    box-shadow:0 8px 28px rgba(16,32,58,.22);min-width:200px}
+  #rdPanel.open{display:flex}
+  #rdPanel .rd-h{font-size:var(--fs-2,13px);font-weight:700;color:var(--s-ink,#1E293B)}
+  #rdPanel .rd-row{display:flex;align-items:center;gap:6px}
+  #rdPanel .rd-row>span{font-size:var(--fs-2,13px);color:var(--s-ink-2,#475569);min-width:38px}
+  #rdPanel .rd-seg{display:flex;gap:4px;flex:1}
+  #rdPanel .rd-seg button{flex:1;padding:7px 0;border-radius:8px;border:1px solid var(--s-line,#E2E8F0);
+    background:var(--s-surface,#fff);color:var(--s-ink-2,#475569);cursor:pointer;font-size:13px;font-weight:600}
+  #rdPanel .rd-seg button[aria-pressed="true"]{background:var(--s-brand,#0B5CAD);color:#fff;border-color:var(--s-brand,#0B5CAD)}
+  #rdPanel .rd-theme{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding-top:8px;border-top:1px solid var(--s-line,#E2E8F0)}
+  #rdPanel .rd-theme switch{display:none}
+  #rdThemeBtn{padding:7px 12px;border-radius:8px;border:1px solid var(--s-line,#E2E8F0);
+    background:var(--s-surface,#fff);color:var(--s-ink,#1E293B);cursor:pointer;font-size:13px;font-weight:600}
+  @media(max-width:860px){ #rdTools{bottom:76px} }
   </style>
 </head>
 <body>
@@ -253,7 +377,7 @@ if ('serviceWorker' in navigator) {
         <span>功能实验区</span><span class="tag plan">实验中</span>
       </div>
     </nav>
-    <div class="side-foot">版本 v2.26.94<br>© 供水公司培训中心</div>
+    <div class="side-foot">版本 v2.26.97<br>© 供水公司培训中心</div>
   </aside>
 
   <!-- 主区 -->
@@ -265,7 +389,7 @@ if ('serviceWorker' in navigator) {
         <div class="msub" id="topSub">供水材料的图鉴与认知 · 点卡片看大图与完整说明</div>
       </div>
       <div class="spacer"></div>
-      <span class="ver-chip" id="verChip">v2.26.94</span>
+      <span class="ver-chip" id="verChip">v2.26.97</span>
       <span class="pill ok" id="stagePill" role="status" data-state="ok">阶段一 · 已上线</span>
     </div>
     <div class="content" id="mainContent" tabindex="-1">
@@ -471,13 +595,13 @@ if ('serviceWorker' in navigator) {
           </div>
           <div class="tabs" id="examTabs">
             <div class="tab active" data-tab="quiz">顺序练习</div>
-            <div class="tab" data-tab="exam">模拟考试</div>
-            <div class="tab" data-tab="wrong">错题本</div>
-            <div class="tab" data-tab="board">成绩看板</div>
+            <div class="tab soon" data-tab="exam" title="即将上线">模拟考试</div>
+            <div class="tab soon" data-tab="wrong" title="即将上线">错题本</div>
+            <div class="tab soon" data-tab="board" title="即将上线">成绩看板</div>
           </div>
           <div class="panel show" id="p-quiz"></div>
-          <div class="panel" id="p-exam"><div class="quiz"><div class="score"><div class="big">模拟考试 <span class="demo-badge">示例数据</span></div><div class="st">功能演示中：正式考试将从题库随机组卷、限时判分，成绩不计入考核。</div></div></div></div>
-          <div class="panel" id="p-wrong"><div class="quiz"><div class="score"><div class="big">错题本 <span class="demo-badge">示例数据</span></div><div class="st">功能演示中：正式上线后会自动归集错题，支持按知识点重练。</div></div></div></div>
+          <div class="panel" id="p-exam"><div class="quiz"><div class="score"><div class="big">模拟考试 <span class="demo-badge">即将上线</span></div><div class="st">功能开发中：正式考试将从题库随机组卷、限时判分，成绩不计入考核。当前请先用「顺序练习」。</div></div></div></div>
+          <div class="panel" id="p-wrong"><div class="quiz"><div class="score"><div class="big">错题本 <span class="demo-badge">即将上线</span></div><div class="st">功能开发中：正式上线后会自动归集错题，支持按知识点重练。当前答错会在课程页标记「待复习」。</div></div></div></div>
           <div class="panel" id="p-board">
             <div class="board" id="board"></div>
           </div>
@@ -639,6 +763,24 @@ if ('serviceWorker' in navigator) {
   </main>
 </div>
 
+<!-- v2.26.97 阅读设置：字号三档 + 深色模式（修复6/15） -->
+<div id="rdTools">
+  <div id="rdPanel" role="group" aria-label="阅读设置">
+    <div class="rd-h">阅读设置</div>
+    <div class="rd-row"><span>字号</span>
+      <div class="rd-seg" role="group" aria-label="字号大小">
+        <button type="button" data-fs="s" aria-pressed="false">小</button>
+        <button type="button" data-fs="m" aria-pressed="true">中</button>
+        <button type="button" data-fs="l" aria-pressed="false">大</button>
+      </div>
+    </div>
+    <div class="rd-theme"><span style="font-size:var(--fs-2,13px);color:var(--s-ink-2)">深色模式</span>
+      <button type="button" id="rdThemeBtn" aria-pressed="false">开启</button>
+    </div>
+  </div>
+  <button type="button" id="rdToggle" aria-label="打开阅读设置（字号与深色模式）" aria-expanded="false" title="字号 / 深色模式">Aa</button>
+</div>
+
 <!-- V28_MATDOM_START -->
 <div class="cl-mat-mask" id="clMatMask"></div>
 <div class="cl-mat" id="clMat" role="dialog" aria-modal="true" aria-labelledby="clMatTitle">
@@ -659,11 +801,50 @@ if ('serviceWorker' in navigator) {
 
 <!-- V28_GESTURE_END -->
 
-  <script src="static/curriculum.dd4a79653dd8.js"></script>
+  <script src="static/curriculum.765c8e0955f2.js"></script>
   <script src="static/materials.1ff2e1adf0.js"></script>
   <script src="static/slang-data.js"></script>
   <script src="static/term-data.js"></script>
-  <script src="static/kb-search.4b3191614d.js"></script>
-  <script src="static/app.405a0a20b1.js"></script>
+  <script src="static/kb-search.1e14157205.js"></script>
+  <!-- v2.26.97 阅读设置控件绑定（字号三档 + 深色模式） -->
+  <script>
+  (function(){
+    var root=document.documentElement,
+        tog=document.getElementById('rdToggle'),
+        panel=document.getElementById('rdPanel'),
+        themeBtn=document.getElementById('rdThemeBtn'),
+        fsBtns=panel?panel.querySelectorAll('[data-fs]'):[];
+    function reflect(){
+      var fs=root.getAttribute('data-fs')||'m';
+      fsBtns.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-fs')===fs));});
+      var night=root.getAttribute('data-theme')==='night';
+      if(themeBtn){themeBtn.textContent=night?'关闭':'开启';themeBtn.setAttribute('aria-pressed',String(night));}
+    }
+    reflect();
+    if(tog) tog.addEventListener('click',function(){
+      var open=panel.classList.toggle('open');
+      tog.setAttribute('aria-expanded',String(open));
+    });
+    fsBtns.forEach(function(b){b.addEventListener('click',function(){
+      var fs=b.getAttribute('data-fs');
+      root.setAttribute('data-fs',fs);
+      try{localStorage.setItem('rd_fs',fs);}catch(e){}
+      reflect();
+    });});
+    if(themeBtn) themeBtn.addEventListener('click',function(){
+      var night=root.getAttribute('data-theme')!=='night';
+      if(night) root.setAttribute('data-theme','night'); else root.removeAttribute('data-theme');
+      try{localStorage.setItem('rd_theme',night?'night':'day');}catch(e){}
+      reflect();
+    });
+    /* 点击面板外收起 */
+    document.addEventListener('click',function(e){
+      if(!panel||!panel.classList.contains('open')) return;
+      if(panel.contains(e.target)||(tog&&tog.contains(e.target))) return;
+      panel.classList.remove('open');tog.setAttribute('aria-expanded','false');
+    });
+  })();
+  </script>
+  <script src="static/app.8565035e1d.js"></script>
 </body>
 </html>

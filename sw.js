@@ -7,7 +7,7 @@
  * 为什么图片能跨版本安全复用：图片文件名自带内容哈希（名称.哈希.jpg），
  * 内容变了文件名就变、URL 就变，缓存自然 miss 拿新图；内容没变则 URL 不变、命中缓存。
  */
-const APP_CACHE = 'water-learn-v2.26.94';
+const APP_CACHE = 'water-learn-v2.26.97';
 // XXXXXXXX 由 release.sh 根据 favicon + icons 内容指纹注入；图标不变则此名不变
 const ASSETS_CACHE = 'water-learn-assets-0e8c2d8b';
 
@@ -22,9 +22,9 @@ const APP_CORE = [
   './flange.html',
   './term.html',
   './static/app.d272014d9f.css',
-  './static/app.405a0a20b1.js',
-  './static/kb-search.4b3191614d.js',
-  './static/curriculum.dd4a79653dd8.js',
+  './static/app.8565035e1d.js',
+  './static/kb-search.1e14157205.js',
+  './static/curriculum.765c8e0955f2.js',
   './static/materials.1ff2e1adf0.js',
   './static/slang-data.js',
   './static/flange-data.js',
@@ -80,8 +80,8 @@ const IMAGE_CORE = [
   './images/gallery/室外地上式消火栓安装总成.489bba585f.thumb.jpg',
   './images/gallery/室外水表井安装总成.5294bb762c.png',
   './images/gallery/室外水表井安装总成.5294bb762c.thumb.jpg',
-  './images/gallery/水表井立管自动排气阀组.4f003489e2.png',
-  './images/gallery/水表井立管自动排气阀组.4f003489e2.thumb.jpg',
+  './images/gallery/水表井立管自动排气阀组.43a4b7a4f7.png',
+  './images/gallery/水表井立管自动排气阀组.43a4b7a4f7.thumb.jpg',
   './images/gallery/水表组安装总成.4e2f200319.png',
   './images/gallery/水表组安装总成.4e2f200319.thumb.jpg',
   './images/三盘三通.4c4d1e83bf.jpg',
