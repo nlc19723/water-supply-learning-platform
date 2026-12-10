@@ -1400,7 +1400,8 @@ document.addEventListener("keydown",e=>{
 },true);
 OverlayManager.sync();
 function expContent(d){
-  const esc=d.name.replace(/"/g,"&quot;");
+  // 低危转义一致性：与全局 escapeHtml 对齐，覆盖 & < > " ' 五类字符
+  const esc=String(d.name==null?"":d.name).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const fn=shotFile(d.img);
   return `<div class="photo${fn?"":" noimg"}">${fn?`<img class="shot" src="images/${fn}" alt="${esc}" decoding="async" onerror="shotFail(this)">`:""}<div class="ph">${d.icon?`<img class="ico" src="images/icons/${d.icon}.svg" alt="">`:""}<span>暂无实物图</span></div></div>`;
 }
@@ -1423,6 +1424,8 @@ function syncExpScrollHint(){
   _eb.querySelectorAll("img").forEach(im=>{ if(!im.complete) im.addEventListener("load",_recheck,{once:true}); }); /* 图片到位后校准 */
 }
 function expFlip(on){
+  /* M-04：翻面时清除说明面上的术语气泡，避免翻回实物图面后气泡残留浮在卡片上 */
+  if(typeof hideTermTip==="function") hideTermTip();
   expCard.classList.toggle("flipped",on);
   syncExpScrollHint();                      /* 体验优化·P-B：翻面后重新校准说明面滚动提示 */
 }
@@ -1435,7 +1438,13 @@ function openExpand(d,card){
   expSrc=card;
   expCur=d;
   document.getElementById("expTitle").textContent=d.name;
-  document.getElementById("expSub").textContent=d.model+" · "+d.tag+" · "+d.cat+" · "+d.lv2;
+  /* M-03：tag 多为 cat 的词根（如「辅材」→「辅材类」），相邻两段词根重复时省略 tag，
+     保留更完整的 cat，避免面包屑出现「辅材 · 辅材类」这类冗余层级。 */
+  var _tag=String(d.tag||"").trim(),_cat=String(d.cat||"").trim();
+  var _dupTag=_tag&&_cat&&(_cat.indexOf(_tag)>=0||_tag.indexOf(_cat)>=0);
+  var _crumb=[d.model,_dupTag?"":_tag,_cat,d.lv2]
+    .filter(function(x){return x!=null&&String(x).trim()!=="";}).join(" · ");
+  document.getElementById("expSub").textContent=_crumb;
   document.getElementById("expFig").innerHTML=expContent(d);
   document.getElementById("expBody").innerHTML=detailHtml(d,false);
   /* B4 · P1-12 双向关联：从材料直达相关练习（题目由平台壳从同一 DATA 派生） */
@@ -1930,8 +1939,27 @@ function resetMaterialOverlays(){
   /* B2：切板块时同步清空浮层栈，避免背景 inert / overflow / 运行时层级残留 */
   if(window.OverlayManager) window.OverlayManager.reset();
   const ec=document.getElementById("expcard"), em=document.getElementById("expmask");
-  if(ec) ec.classList.remove("show");
-  if(em) em.classList.remove("show");
+  /* v2.27.2 修复（练一练跳题库返回后完整说明卡浮在列表上）：
+     原逻辑只摘 .show，但展开卡若停在说明面，expcard 上残留 .flipped、inline opacity/transform
+     与 fill:forwards 的 WAAPI 打开动画（onfinish 的 land()  setTimeout 还会把 opacity 钉回 1）。
+     返回材料库后 .show 已摘但 opacity/transform 仍生效 → 卡片浮在材料列表上方。
+     这里在切板块时做「硬复位」：递增 expToken 使在途 land()/动画回调失效，停掉动画，
+     清 .flipped 与全部 inline 样式，并清逻辑状态 expSrc/expCur（等价于 closeExpand 的收尾）。 */
+  try{ if(typeof expToken!=="undefined") expToken++; }catch(e){}
+  try{ omStopAnim(); }catch(e){}
+  try{ omStopMaskAnim(); }catch(e){}
+  if(ec){
+    try{ if(ec.getAnimations) ec.getAnimations().slice().forEach(a=>{try{a.cancel();}catch(e){}}); }catch(e){}
+    ec.classList.remove("show","flipped","noimg");
+    ec.removeAttribute("tabindex");
+    ec.style.transition="none";ec.style.opacity="0";ec.style.transform="";
+    void ec.offsetWidth;
+    ec.style.opacity="";ec.style.transition="";
+  }
+  const eb=document.getElementById("expBack");
+  if(eb){if(eb._ss){eb.removeEventListener("scroll",eb._ss);eb._ss=null;}eb.classList.remove("end","no-scroll");}
+  if(em){ em.classList.remove("show"); em.style.transition=""; }
+  try{ expSrc=null; expCur=null; }catch(e){}
   document.body.classList.remove("exp-open");
   document.body.style.overflow="";
 }
@@ -2072,6 +2100,24 @@ if(window.ResizeObserver){
   var fallback=document.getElementById("labFallback");
   var frames={};   /* key -> {frame,loaded}：每工具一个 iframe，常驻缓存 */
 
+  /* L-01：舞台全屏时会盖住下层工具卡，导致无法直接切换工具。
+     在舞台工具栏注入工具切换器，选中即复用 openTool 直接换工具（iframe 缓存不变），
+     无需先「返回功能实验区」。仅首次打开时构建，避免重复插入。 */
+  var stageBar=stage.querySelector(".lab-stage-bar"), toolSwitch=null;
+  function ensureToolSwitch(){
+    if(!stageBar||toolSwitch) return;
+    toolSwitch=document.createElement("select");
+    toolSwitch.className="lab-tool-switch";
+    toolSwitch.setAttribute("aria-label","切换工具");
+    toolSwitch.style.cssText="max-width:42vw;padding:6px 8px;border:1px solid var(--s-line,#cbd5e1);border-radius:8px;background:var(--s-card,#fff);color:var(--s-ink,#0f172a);font:inherit;font-size:var(--fs-2,13px);";
+    Object.keys(TOOLS).forEach(function(k){
+      var o=document.createElement("option"); o.value=k; o.textContent=TOOLS[k].title;
+      toolSwitch.appendChild(o);
+    });
+    toolSwitch.addEventListener("change",function(){ openTool(toolSwitch.value,openerCard); });
+    if(stageTitle) stageBar.insertBefore(toolSwitch,openNew); else stageBar.appendChild(toolSwitch);
+  }
+
   /* iframe 缓存池：进入实验区即后台预热，切换只显隐、不销毁 src —— 根治「每次进入闪一下」 */
   function getFrame(key){
     if(frames[key]) return frames[key];
@@ -2120,6 +2166,9 @@ if(window.ResizeObserver){
     }
     currentKey=key; openerCard=opener||null; pendingFocusTid=focusTid||"";
     if(stageTitle) stageTitle.textContent=t.title;
+    /* L-01：构建/同步工具切换器，选中态跟随当前工具 */
+    ensureToolSwitch();
+    if(toolSwitch) toolSwitch.value=key;
     if(openNew) openNew.onclick=function(){ window.open(t.url,"_blank","noopener"); };
     var rec=getFrame(key);
     showOnly(key);
@@ -2937,8 +2986,10 @@ if(window.ResizeObserver){
         '<div class="row"><span class="dot"></span>进度 '+st.pct+"% "+
           (st.review?'<span class="cv-badge review">'+st.review+" 待复习</span>":
            (st.pct===100?'<span class="cv-badge done">已完成</span>':""))+"</div>"+
-        '<div class="acts"><button class="btn primary cv-open" data-c="'+cid+'">开始学习</button>'+
-          '<button class="btn cv-reset" data-r="'+cid+'">重置进度</button></div>'+
+        /* C-02/C-03：按钮按进度状态化——0% 不显「重置进度」，进行中「继续学习」，已完成「复习巩固」 */
+        '<div class="acts"><button class="btn primary cv-open" data-c="'+cid+'">'+
+          (st.pct===100?"复习巩固":(st.pct>0?"继续学习":"开始学习"))+"</button>"+
+          (st.pct>0?'<button class="btn cv-reset" data-r="'+cid+'">重置进度</button>':"")+"</div>"+
       "</div>";
     });
     if(!vis.length) html+='<div class="cl-empty" role="status"><b>没找到匹配的课程</b><span>换个关键词，或把难度/进度筛选切回「全部」再试</span></div>';
@@ -3545,6 +3596,9 @@ function buildQuiz(){
 const QUIZ=buildQuiz();
 /* B4 · P1-12 双向关联：材料 -> 题目 */
 window.MAT_QUIZ_REF=name=>QUIZ.findIndex(q=>q.ref===name);
+/* 【M4 加载顺序契约】此旧 QUIZ 兜底实现（含本函数与 MAT_GO_QUIZ）在 app.js 内定义；
+   正常由后置加载的 question-bank 引擎在 init() 中覆写本函数、克隆替换 examTabs 接管四个面板。
+   若题库引擎加载失败，此处保证基础练习可用。故 app.js 必须先于 question-bank.js 加载，顺序不可调换。 */
 window.MAT_GO_QUIZ=i=>{
   go("exam");
   document.querySelectorAll("#examTabs .tab").forEach(t=>t.classList.toggle("active",t.dataset.tab==="quiz"));
@@ -3598,6 +3652,10 @@ function renderQuiz(){
   document.getElementById("nextBtn").addEventListener("click",()=>{qi++;renderQuiz();});
 }
 function resetQuiz(){qi=0;score=0;renderQuiz();}
+/* 【M4 加载顺序说明】此旧 QUIZ 系统（含下方 renderQuiz()）是「练习题全库」的兜底实现：
+   正常由 question-bank 引擎在 init() 中克隆替换 examTabs、覆写 MAT_GO_QUIZ 接管四个面板。
+   若题库引擎加载失败，此处保证页面仍有基础练习可用。故 app.js 必须先于 question-bank.js 加载，
+   两者顺序不可调换。中期目标：确认题库引擎稳定后移除此旧系统。 */
 renderQuiz();
 /* v2.26.96 修复3(P1/P3)：删除虚拟排名（张工98分等），改为自学定位的个人维度空状态。
    无账号体系时不臆造他人排名，也不编造本人分数。 */
@@ -3660,15 +3718,16 @@ document.querySelectorAll("#examTabs .tab").forEach(t=>t.addEventListener("click
   const tierLabel={high:'高可信',mid:'中可信',low:'供参考'};
 
   function cardHtml(x,idx){
-    const routes=(x._routes||[]).map(r=>'<span class="kb4-tag rt rt-'+({'关键词':'kw','语义':'sem','别名':'alias','整词':'term'}[r]||'kw')+'">'+(RT[r]||r)+'</span>').join('');
+    // F-07：数据字段统一转义（构建期静态数据，纵深防御）
+    const routes=(x._routes||[]).map(r=>'<span class="kb4-tag rt rt-'+esc(({'关键词':'kw','语义':'sem','别名':'alias','整词':'term'}[r]||'kw'))+'">'+esc(RT[r]||r)+'</span>').join('');
     // v4.2：整词命中理由（哪些领域词精确命中）
     const term=(x._termHits&&x._termHits.length)?'<span class="kb4-tag term-hit">命中「'+x._termHits.slice(0,3).map(esc).join('、')+'」</span>':'';
-    const tier='<span class="kb4-tier '+x._tier+'">'+tierLabel[x._tier]+'</span>';
-    const cat='<span class="kb4-tag cat">'+(x.cat||'课程知识')+'</span>';
+    const tier='<span class="kb4-tier '+esc(x._tier)+'">'+esc(tierLabel[x._tier])+'</span>';
+    const cat='<span class="kb4-tag cat">'+esc(x.cat||'课程知识')+'</span>';
     return '<div class="kb4-card" data-i="'+idx+'">'+
       '<div class="kb4-tags">'+cat+'<span class="kb4-tag cid">'+esc(x.c)+'</span>'+routes+term+tier+
-        '<span class="kb4-tag">'+(x.intent||'知识点')+'</span><span class="kb4-tag">'+esc(x.d)+'</span>'+
-        '<span class="kb4-score">匹配 '+x._sc+'%</span></div>'+
+        '<span class="kb4-tag">'+esc(x.intent||'知识点')+'</span><span class="kb4-tag">'+esc(x.d)+'</span>'+
+        '<span class="kb4-score">匹配 '+esc(x._sc)+'%</span></div>'+
       '<div class="kb4-q">'+esc(x.q)+'</div>'+
       '<div class="kb4-a"><span class="kb4-lab">精炼</span>'+esc(x.a)+'</div>'+
       '<div class="kb4-src">课程：'+esc(x.t)+' · 出处：'+esc(x.src)+'</div>'+
@@ -3717,8 +3776,40 @@ document.querySelectorAll("#examTabs .tab").forEach(t=>t.addEventListener("click
     kbMore.textContent='加载更多（还有 '+(current.length-shown)+' 条）';
   }
 
-  function ask(q){
-    if(!(q||'').trim()){qaSync();return;}
+  /* K-01：区分「用户提交新问题」与「筛选变更/域chip/空词浏览」三类来源。
+     仅提交新问题（enterbtn/回车/建议词）时重置筛选，避免上一次的域/课程筛选残留到新问题。
+     筛选变更与域 chip 传 keepFilters=true 保留筛选；空词浏览走 browseByFilter。 */
+  function clearKbFilters(){
+    if(kbFcat)kbFcat.value='';
+    if(kbFd)kbFd.value='';
+    if(kbFi)kbFi.value='';
+    if(kbFc)kbFc.value='';
+  }
+  function browseByFilter(){
+    /* K-03：空词时按当前筛选条件浏览条目，而非直接返回空 */
+    if(!hasEngine||!window.KB_DATA){qaAnswer.innerHTML='<div class="kb4-empty">检索内核未加载。</div>';return;}
+    const f={cat:(kbFcat&&kbFcat.value)||'',domain:kbFd.value,intent:kbFi.value,course:kbFc.value.trim()};
+    if(!(f.cat||f.domain||f.intent||f.course)){qaSync();return;}  // 无任何筛选，维持空态
+    currentRaw='';
+    shown=15;
+    current=(window.KB_DATA||[]).filter(function(x){
+      if(f.cat&&x.cat!==f.cat)return false;
+      if(f.domain&&x.d!==f.domain)return false;
+      if(f.intent&&x.intent!==f.intent)return false;
+      if(f.course&&String(x.c||'').toLowerCase().indexOf(String(f.course).toLowerCase())<0)return false;
+      return true;
+    }).slice(0,60).map(function(x){
+      return Object.assign({},x,{_sc:100,_tier:'high',_routes:['筛选浏览']});
+    });
+    kbUnder.style.display='none';
+    kbRecall.textContent='已按筛选条件浏览 · 共 '+current.length+' 条';
+    if(kbDomgrid)kbDomgrid.innerHTML='';
+    render();
+    qaAnswer.classList.add('show');
+  }
+  function ask(q,keepFilters){
+    if(!(q||'').trim()){browseByFilter();return;}        // K-03：空词且有筛选→按筛选浏览
+    if(!keepFilters) clearKbFilters();                    // K-01：新查询重置筛选
     if(!hasEngine){qaAnswer.innerHTML='<div class="kb4-empty">检索内核未加载。</div>';return;}
     currentRaw=q.trim();
     shown=15;
@@ -3738,7 +3829,9 @@ document.querySelectorAll("#examTabs .tab").forEach(t=>t.addEventListener("click
       const keys=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);
       kbDomgrid.innerHTML=keys.length>1?keys.slice(0,8).map(d=>'<span class="kb4-dom" data-d="'+esc(d)+'">'+esc(d)+' <b>'+cnt[d]+'</b></span>').join(''):'';
       kbDomgrid.querySelectorAll('.kb4-dom').forEach(el=>el.onclick=()=>{
-        kbFd.value=kbFd.value===el.dataset.d?'':el.dataset.d;ask(currentRaw);
+        kbFd.value=kbFd.value===el.dataset.d?'':el.dataset.d;
+        /* K-01：域 chip 属筛选操作，保留筛选；空词时进入按域浏览 */
+        if(currentRaw) ask(currentRaw,true); else browseByFilter();
       });
     }
     render();
@@ -3747,15 +3840,25 @@ document.querySelectorAll("#examTabs .tab").forEach(t=>t.addEventListener("click
 
   function qaSync(){
     const empty=!(qaIn.value||'').trim();
-    qaBtn.disabled=empty;qaBtn.setAttribute('aria-disabled',empty?'true':'false');
-    if(qaTip&&!qaTip.dataset.fb)qaTip.textContent=empty?'输入问题后回车检索 · 支持错字与口语说法':'按回车或点「检索」';
+    /* K-03：空词但已选筛选时启用检索按钮，允许「按域浏览」 */
+    const hasFilter=!!((kbFcat&&kbFcat.value)||kbFd.value||(kbFi&&kbFi.value)||(kbFc&&kbFc.value.trim()));
+    qaBtn.disabled=empty&&!hasFilter;qaBtn.setAttribute('aria-disabled',qaBtn.disabled?'true':'false');
+    if(qaTip&&!qaTip.dataset.fb)qaTip.textContent=(empty&&hasFilter)?'已选筛选，点「检索」按条件浏览':
+      (empty?'输入问题后回车检索 · 支持错字与口语说法':'按回车或点「检索」');
   }
   qaIn.addEventListener('input',qaSync);
   qaSync();
   qaBtn.addEventListener('click',()=>{qaTip.removeAttribute('data-fb');ask(qaIn.value.trim());});
   qaIn.addEventListener('keydown',e=>{if(e.key==='Enter'){qaTip.removeAttribute('data-fb');ask(e.target.value.trim());}});
-  [kbFcat,kbFd,kbFi].forEach(el=>el&&el.addEventListener('change',()=>{if(currentRaw)ask(currentRaw)}));
-  if(kbFc)kbFc.addEventListener('input',()=>{if(currentRaw)ask(currentRaw)});
+  /* K-01：筛选变更属筛选操作，保留筛选重检；K-03：输入框空词时筛选变更直接按筛选浏览
+     （以输入框实时值为准，而非 currentRaw，避免清空输入后旧词残留导致浏览失效） */
+  const filterChanged=function(){
+    qaSync();
+    const q=(qaIn.value||'').trim();
+    if(q) ask(q,true); else browseByFilter();
+  };
+  [kbFcat,kbFd,kbFi].forEach(el=>el&&el.addEventListener('change',filterChanged));
+  if(kbFc)kbFc.addEventListener('input',filterChanged);
   if(kbMore)kbMore.addEventListener('click',()=>{shown+=15;render();});
   window.kbAsk=ask;
 })();

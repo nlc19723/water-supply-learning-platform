@@ -4,7 +4,7 @@
 生成 window.CURRICULUM 与 window.__CURRICULUM_ASSERT__ 两个全局对象。
 结构字段(seq/lessonNo/family/anchors别名/boards)来自构建配置，正文来自采集包。
 """
-import json, sys, os
+import json, sys, os, re
 import openpyxl
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -63,6 +63,15 @@ def build(xlsx_path, cfg_path, out_path):
             'lessonNo': om.get('lessonNo', 1),
         })
 
+    # ---- sub -> board 映射（供题目派生 board 一级标签；board 来自构建配置） ----
+    sub2board = {}
+    board_name = {}
+    for b in cfg['boards']:
+        board_name[b['id']] = b.get('name', '')
+        for sub in b.get('subs', []):
+            sub2board[sub['id']] = b['id']
+    course_meta = {c['id']: c for c in courses}
+
     # ---- quizzes: 按课程顺序, 每课Q01..递增 ----
     cids = [c['id'] for c in courses]
     cidx = {cid: i for i, cid in enumerate(cids)}
@@ -78,6 +87,12 @@ def build(xlsx_path, cfg_path, out_path):
         qid = f"{cid}-Q{per_course_seq[cid]:02d}"
         qtype = s(xr['题型'])
         ans = [a.strip() for a in s(xr['正确答案']).split(',') if a.strip()]
+        cm = course_meta.get(cid, {})
+        sub = cm.get('sub', '')
+        board = sub2board.get(sub, '')
+        topic = cm.get('topic', '')
+        # 混合标签体系（决策4）：一级=板块, 二级=子类+知识主题, 三级留空待人工精标
+        tags = [t for t in (board_name.get(board, board), sub, topic) if t]
         quizzes.append({
             'id': qid,
             'courseId': cid,
@@ -90,13 +105,34 @@ def build(xlsx_path, cfg_path, out_path):
             'answer': ans,
             'explain': s(xr['为什么（解析）']),
             'multi': qtype == '多选',
+            'source': 'lesson',
+            'board': board,
+            'boardName': board_name.get(board, ''),
+            'subcat': sub,
+            'topic': topic,
+            'tags': tags,
         })
+
+    # 统一题库：随堂题为主体；示例题(source=demo)由前端 app.js 运行时生成并追加，
+    # 此处以空占位声明来源，避免真源链重复维护演示题。
+    def _cno(cid):
+        mm = re.search(r'(\d+)', str(cid))
+        return int(mm.group(1)) if mm else 10**6
+    def _qno(qid):
+        mm = re.search(r'-Q(\d+)', str(qid))
+        return int(mm.group(1)) if mm else 0
+    # v2.27.1：顺序练习按「课程顺序」排列 = 课程编号升序（C01→C211，天然板块分块），
+    # 同课内按 Q01/Q02/Q03 升序；仅重排数组，不改题目 id/内容，随堂题 quizzes 本体不动。
+    question_bank = [dict(q) for q in sorted(
+        quizzes, key=lambda q: (_cno(q['courseId']), _qno(q['id']))
+    )]
 
     curriculum = {
         'meta': cfg['meta'],
         'boards': cfg['boards'],
         'courses': courses,
         'quizzes': quizzes,
+        'questionBank': question_bank,
     }
 
     # ---- boards 派生字段重算: subs[].courseIds / quizCount, board.courseCount ----
@@ -164,6 +200,9 @@ def build(xlsx_path, cfg_path, out_path):
             len(q['answer']) > 0 and all(a in q['options'] for a in q['answer'])
             for q in quizzes
         ),
+        'quizBoardValid': all(q['board'] in board_name for q in quizzes),
+        'quizTagCoverage': round(sum(1 for q in quizzes if q['tags']) / len(quizzes), 4) if quizzes else 0,
+        'questionBankCount': len(question_bank),
         'subValid': all(c['sub'] in subs_with for c in courses),
         'headerValid': True,
         'lectureChars': lecture_chars,
@@ -179,6 +218,7 @@ def build(xlsx_path, cfg_path, out_path):
         '/* CURRICULUM_START */',
         '/* ⚠ 生成区｜curriculum_data.py ← data/课程采集包.xlsx · 请勿手改；改课程请编辑采集包并重跑构建链 */',
         'window.CURRICULUM = ' + dumps(curriculum) + ';',
+        'window.QUESTION_BANK = ' + dumps(question_bank) + ';',
         'window.__CURRICULUM_ASSERT__ = ' + dumps(assert_) + ';',
         '/* CURRICULUM_END */',
         '',
@@ -191,5 +231,5 @@ def build(xlsx_path, cfg_path, out_path):
 if __name__ == '__main__':
     xlsx = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'data', '课程采集包.xlsx')
     cfg = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, 'build_config.json')
-    out = sys.argv[3] if len(sys.argv) > 3 else os.path.join(HERE, 'static', 'curriculum.ad941a8930.js')
+    out = sys.argv[3] if len(sys.argv) > 3 else os.path.join(HERE, 'static', 'curriculum.2f55849e37.js')
     build(xlsx, cfg, out)

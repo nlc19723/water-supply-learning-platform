@@ -73,7 +73,9 @@ for root, dirs, files in os.walk(DIR):
 
 # ---- 仓库当前状态 ----
 base = api('GET', '/branches/master')['commit']['sha']
-tree = api('GET', f'/git/trees/{base}?recursive=1')
+# M3：base_tree 必须是 tree SHA（不是 commit SHA）；从 commit 详情取 tree.sha
+base_tree = api('GET', f'/git/commits/{base}')['tree']['sha']
+tree = api('GET', f'/git/trees/{base_tree}?recursive=1')
 assert not tree.get('truncated'), 'tree 超长，需分页处理'
 cur = {x['path']: x for x in tree['tree'] if x['type'] == 'blob'}
 
@@ -98,7 +100,7 @@ for rel, full in sorted(local.items()):
 if not changes:
     print('内容无变化，无需提交'); sys.exit(0)
 
-new_tree = api('POST', '/git/trees', {'base_tree': base, 'tree': changes})
+new_tree = api('POST', '/git/trees', {'base_tree': base_tree, 'tree': changes})
 commit = api('POST', '/git/commits', {'message': MSG, 'tree': new_tree['sha'], 'parents': [base]})
 api('PATCH', '/git/refs/heads/master', {'sha': commit['sha']})
 print(f'✅ 已同步 {len(changes)} 项变更，commit {commit["sha"][:10]}')

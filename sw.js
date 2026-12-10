@@ -7,7 +7,7 @@
  * 为什么图片能跨版本安全复用：图片文件名自带内容哈希（名称.哈希.jpg），
  * 内容变了文件名就变、URL 就变，缓存自然 miss 拿新图；内容没变则 URL 不变、命中缓存。
  */
-const APP_CACHE = 'water-learn-v2.26.97';
+const APP_CACHE = 'water-learn-v2.26.98';
 // XXXXXXXX 由 release.sh 根据 favicon + icons 内容指纹注入；图标不变则此名不变
 const ASSETS_CACHE = 'water-learn-assets-0e8c2d8b';
 
@@ -21,11 +21,12 @@ const APP_CORE = [
   './slang.html',
   './flange.html',
   './term.html',
-  './static/app.f4ea7159fb.css',
-  './static/app.c9ea04da93.js',
-  './static/kb-search.1e14157205.js',
-  './static/curriculum.765c8e0955f2.js',
-  './static/materials.1ff2e1adf0.js',
+  './static/app.2625c7a73a.css',
+  './static/app.7dfa16bf13.js',
+  './static/question-bank.073ad7ffc8.js',
+  './static/kb-search.0db6589cae.js',
+  './static/curriculum.2f55849e37.js',
+  './static/materials.4cf35c7c94.js',
   './static/slang-data.js',
   './static/flange-data.js',
   './static/term-data.js'
@@ -174,14 +175,18 @@ self.addEventListener('install', (e) => {
   e.waitUntil(
     Promise.all([
       caches.open(APP_CACHE).then((c) =>
-        Promise.all(APP_CORE.map((u) => c.add(u).catch(() => {})))),
+        Promise.all(APP_CORE.map((u) => c.add(u).catch((err) => {
+          console.warn('[SW] 核心资源预缓存失败:', u, err);
+        })))),
       caches.open(ASSETS_CACHE).then(async (c) => {
         const all = ASSET_CORE.concat(IMAGE_CORE);
         await Promise.all(all.map(async (u) => {
           try {
             const req = new Request(u);
             if (!(await c.match(req))) await c.add(req);  // 已缓存跳过，发版零重下
-          } catch (e) {}
+          } catch (err) {
+            console.warn('[SW] 资产预缓存失败:', u, err);
+          }
         }));
       })
     ]).then(() => self.skipWaiting())
@@ -232,11 +237,14 @@ self.addEventListener('fetch', (e) => {
   }
 
   // 其余资源：缓存优先（全局匹配，跨缓存命中），未命中则网络获取并写入对应缓存
+  // F-04：带 query 的请求（探针/时间戳等）只走网络不写缓存，避免缓存无限膨胀
   e.respondWith(
     caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-      if (res && res.ok) {
+      if (res && res.ok && !url.search) {
         const copy = res.clone();
-        caches.open(target).then((c) => c.put(req, copy));
+        caches.open(target).then((c) => c.put(req, copy)).catch((err) => {
+          console.warn('[SW] 缓存写入失败:', req.url, err);
+        });
       }
       return res;
     }))

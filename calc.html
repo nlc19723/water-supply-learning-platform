@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0B5CAD">
+<!-- F-03 CSP 纵深防御：工具页无外部资源，保留内联脚本兼容 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>口径计算器 · 供水行业专用</title>
 <style>
 /* ================================================================
@@ -1345,12 +1347,14 @@ function addHistory(){
   storeAdd(STORAGE.history,s,20);
   renderStorage();
 }
+// 低危自查型 XSS 防护：收藏/历史来自 localStorage（可被手工篡改），内插前统一转义
+function escHtml(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function renderStorage(){
   const fav=storeGet(STORAGE.fav),his=storeGet(STORAGE.history);
   const favEl=document.getElementById('favList');
   const hisEl=document.getElementById('historyList');
-  favEl.innerHTML=fav.length?fav.map((s,i)=>`<button class="chip fav" data-idx="${i}" data-kind="fav">DN${s.dn}·${s.material}·${s.mode==='flow'?'Q'+s.flow:'入口'+s.mode}</button>`).join(''):'<span class="empty-mini">暂无收藏</span>';
-  hisEl.innerHTML=his.length?his.slice(0,12).map((s,i)=>`<button class="chip" data-idx="${i}" data-kind="his">DN${s.dn}·${s.material}·${s.mode}</button>`).join(''):'<span class="empty-mini">暂无记录</span>';
+  favEl.innerHTML=fav.length?fav.map((s,i)=>`<button class="chip fav" data-idx="${i}" data-kind="fav">DN${escHtml(s.dn)}·${escHtml(s.material)}·${s.mode==='flow'?'Q'+escHtml(s.flow):'入口'+escHtml(s.mode)}</button>`).join(''):'<span class="empty-mini">暂无收藏</span>';
+  hisEl.innerHTML=his.length?his.slice(0,12).map((s,i)=>`<button class="chip" data-idx="${i}" data-kind="his">DN${escHtml(s.dn)}·${escHtml(s.material)}·${escHtml(s.mode)}</button>`).join(''):'<span class="empty-mini">暂无记录</span>';
 }
 function restoreFrom(kind,idx){
   const arr=storeGet(kind==='fav'?STORAGE.fav:STORAGE.history);

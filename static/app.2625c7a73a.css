@@ -2153,7 +2153,6 @@ html{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{width:0;h
   transform:translate(-50%,-50%);border-radius:50%}
 #mat-lib .ighot::after {content:"";position:absolute;left:50%;top:50%;width:100%;height:100%;
   border:2px solid rgba(240,60,40,.6);border-radius:50%;pointer-events:none;z-index:-1;
-  transform:translate(-50%,-50%);opacity:0;   /* 静态初态居中且隐藏：animation-delay 期间不显示错位圈 */
   animation:igHotRing 1.9s ease-in-out infinite}
 #mat-lib .ighot:nth-of-type(2n), #mat-lib .ighot:nth-of-type(2n)::after {animation-delay:.63s}
 #mat-lib .ighot:nth-of-type(3n), #mat-lib .ighot:nth-of-type(3n)::after {animation-delay:1.26s}
@@ -5197,7 +5196,7 @@ body.cv-focus #m-courses.module.active{
    v4.0 · 知识库问答正式板块（kb4）：1103 条真实检索 UI
    平台主题 token：冷调纸白/品牌蓝/20px 卡片/胶囊标签。纯展示层。
    ================================================================== */
-#m-kb .kb4{max-width:980px;margin:0 auto;padding:8px 2px 40px}
+#m-kb .kb4{max-width:980px;margin:0 auto;padding:8px var(--page-gutter) 40px}
 #m-kb .kb4-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
 #m-kb .kb4-title h2{margin:0 0 6px;font-size:24px;color:var(--s-ink,#1E293B)}
 #m-kb .kb4-title p{margin:0;font-size:13px;color:var(--s-ink-2,#475569)}
@@ -5269,3 +5268,55 @@ body.cv-focus #m-courses.module.active{
 #m-kb .kb4-fb-empty{border:1px dashed var(--s-line,#E2E8F0);background:#fff;color:var(--s-ink-2,#64748B);border-radius:10px;padding:8px 16px;font:400 12px/1.4 inherit;cursor:pointer}
 #m-kb .kb4-fb-empty:hover{border-color:var(--s-brand,#0B5CAD);color:var(--s-brand,#0B5CAD)}
 #m-kb .kb4-fb-empty.done{border-color:#16A34A;color:#16A34A}
+
+/* ==================================================================
+   v2.27 · 练习题全库：筛选器 / 多选题 / 错题标记 / 考试看板
+   ================================================================== */
+/* 排版优化：题库内容区统一容器宽度并居中，避免宽屏下卡片偏左、右侧大片留白 */
+#m-courses .qb-filters{max-width:880px;margin:0 auto 14px;display:flex;flex-wrap:wrap;gap:8px;padding:12px 14px;background:var(--s-surface,#F8FAFC);border:1px solid var(--s-line,#E2E8F0);border-radius:10px}
+#m-courses .qb-count{max-width:880px;margin:2px auto 12px}
+#m-courses .panel .quiz,#m-courses .panel .board{max-width:880px;margin-left:auto;margin-right:auto}
+@media(max-width:620px){
+  #m-courses .qb-filters,#m-courses .qb-count,#m-courses .panel .quiz,#m-courses .panel .board{max-width:none;margin-left:0;margin-right:0}
+}
+#m-courses .qb-filters label{display:flex;flex-direction:column;gap:3px;font-size:var(--fs-1);color:var(--s-ink-2,#64748B);min-width:120px;flex:1 1 130px}
+#m-courses .qb-filters select{width:100%;padding:7px 9px;border:1px solid var(--s-line,#E2E8F0);border-radius:7px;background:#fff;color:var(--s-ink,#1E293B);font-size:var(--fs-2);font-family:inherit;min-height:38px}
+#m-courses .qb-count{font-size:var(--fs-2);color:var(--s-ink-2,#64748B);margin:2px auto 12px}
+#m-courses .qb-count b{color:var(--s-brand,#0B5CAD)}
+#m-courses .opt.multi .mk{border-radius:5px}
+#m-courses .opt.sel{border-color:var(--s-brand,#0B5CAD);background:rgba(11,92,173,.06)}
+#m-courses .opt.sel .mk{background:var(--s-brand,#0B5CAD);border-color:var(--s-brand,#0B5CAD);color:#fff}
+#m-courses .qtext .qtype{display:inline-block;font-size:var(--fs-1);font-weight:600;color:var(--s-brand,#0B5CAD);background:rgba(11,92,173,.09);border-radius:5px;padding:2px 7px;margin-right:7px;vertical-align:middle}
+#m-courses .qmeta{font-size:var(--fs-1);color:var(--s-ink-2,#64748B);margin-top:2px}
+#m-courses .qrel{margin-top:14px;font-size:var(--fs-2);color:var(--s-ink-2,#64748B)}
+#m-courses .qexplain{margin-top:12px;padding:11px 13px;border-left:3px solid var(--s-brand,#0B5CAD);background:var(--s-surface,#F8FAFC);border-radius:0 7px 7px 0;font-size:var(--fs-2);line-height:var(--lh-body);color:var(--s-ink,#1E293B)}
+#m-courses .qexplain b{color:var(--s-brand,#0B5CAD)}
+#m-courses .qb-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#m-courses .qb-actions .btn{flex:0 0 auto}
+#m-courses .wrong-flag{display:inline-block;font-size:var(--fs-1);color:#B45309;background:rgba(180,83,9,.1);border-radius:5px;padding:2px 7px;margin-left:6px}
+#m-courses .exam-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+#m-courses .exam-timer{font-size:var(--fs-3);font-weight:700;color:#B45309;font-variant-numeric:tabular-nums}
+#m-courses .exam-timer.low{color:#dc2626}
+#m-courses .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:14px 0}
+#m-courses .stat-card{background:#fff;border:1px solid var(--s-line,#E2E8F0);border-radius:10px;padding:14px;text-align:center}
+#m-courses .stat-card .n{font-size:var(--fs-5);font-weight:700;color:var(--s-brand,#0B5CAD);font-variant-numeric:tabular-nums}
+#m-courses .stat-card .t{font-size:var(--fs-1);color:var(--s-ink-2,#64748B);margin-top:3px}
+#m-courses .empty{padding:36px 20px;text-align:center;color:var(--s-ink-2,#64748B);font-size:var(--fs-3)}
+#m-courses .empty .e-ic{font-size:34px;opacity:.5;margin-bottom:8px}
+@media(max-width:420px){
+  #m-courses .qb-filters label{min-width:calc(50% - 4px);flex:1 1 calc(50% - 4px)}
+}
+
+/* ==================================================================
+   v2.27.2 三项修复
+   ① 成绩看板内容收缩：统计卡/元信息/按钮区与顶部提示条同为 16px 左右内边距，
+      避免内容贴住 .board 边界（原 stat-grid/qmeta/qb-actions 无左右 padding）
+   ③ 桌面端 Tab 栏居中：题库内容统一 880px 居中，Tab 按钮组与看板卡片同轴；
+      移动端(<=620px)保留 nowrap 横向滚动与左对齐，不做居中以免首屏 Tab 被裁
+   ================================================================== */
+#m-courses .board .stat-grid,
+#m-courses .board .qmeta,
+#m-courses .board .qb-actions{padding-left:16px;padding-right:16px}
+@media(min-width:621px){
+  #m-courses #examTabs{justify-content:center}
+}
