@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-version" content="2.26.98">
+<meta name="app-version" content="2.26.99">
 <!-- F-03 纵深防御：CSP 限制外部脚本/框架/object 注入。
      站内存在内联 script 与少量 onX 事件（历史实现），故 script/style 暂保留 'unsafe-inline'；
      待事件绑定全部收敛到 addEventListener 后可收紧为 nonce 或 'self'。 -->
@@ -31,7 +31,7 @@ if ('serviceWorker' in navigator) {
     console.warn('SW注册失败:', e);
   });
 }
-// v2.26.98 修复6/15：阅读偏好早于 body 渲染应用，避免深色/字号闪烁。
+// v2.26.99 修复6/15：阅读偏好早于 body 渲染应用，避免深色/字号闪烁。
 (function(){
   try{
     var fs=localStorage.getItem('rd_fs')||'m';
@@ -41,7 +41,7 @@ if ('serviceWorker' in navigator) {
   }catch(e){}
 })();
 </script>
-  <link rel="stylesheet" href="static/app.2625c7a73a.css">
+  <link rel="stylesheet" href="static/app.b4e7a4d91a.css">
   <style>
   /* 合版说明：材料库「材料图库/安装图库」与课程体系「课程分类库/练习题全库」两个切换器
      统一视觉——胶囊外框包住两个按钮、居中、加大一号；移动端随内容滚动不吸顶；桌面端下滑吸顶固定（见下方 media 规则）。
@@ -171,7 +171,7 @@ if ('serviceWorker' in navigator) {
   .empty-cross.slang-tip a{color:var(--s-brand,#0B5CAD)}
 
   /* ============================================================
-     v2.26.98 课程体系体验体检修复（375 竖屏专项）
+     v2.26.99 课程体系体验体检修复（375 竖屏专项）
      覆盖样式置于 link 之后，特异性/顺序胜出，无需改动带哈希 app.css。
      覆盖项：修复3看板/角标 · 修复5结果数 · 修复6字号三档+最小字号 ·
              修复11序号双轨+计数防挤压 · 修复14答题提示 · 修复15深色模式
@@ -319,7 +319,7 @@ if ('serviceWorker' in navigator) {
         <span>功能实验区</span><span class="tag plan">实验中</span>
       </div>
     </nav>
-    <div class="side-foot">版本 v2.26.98<br>© 供水公司培训中心</div>
+    <div class="side-foot">版本 v2.26.99<br>© 供水公司培训中心</div>
   </aside>
 
   <!-- 主区 -->
@@ -331,7 +331,7 @@ if ('serviceWorker' in navigator) {
         <div class="msub" id="topSub">供水材料的图鉴与认知 · 点卡片看大图与完整说明</div>
       </div>
       <div class="spacer"></div>
-      <span class="ver-chip" id="verChip">v2.26.98</span>
+      <span class="ver-chip" id="verChip">v2.26.99</span>
       <span class="pill ok" id="stagePill" role="status" data-state="ok">阶段一 · 已上线</span>
     </div>
     <div class="content" id="mainContent" tabindex="-1">
@@ -705,7 +705,7 @@ if ('serviceWorker' in navigator) {
   </main>
 </div>
 
-<!-- v2.26.98 阅读设置：字号三档 + 深色模式（修复6/15） -->
+<!-- v2.26.99 阅读设置：字号三档 + 深色模式（修复6/15） -->
 <div id="rdTools">
   <div id="rdPanel" role="group" aria-label="阅读设置">
     <div class="rd-h">阅读设置</div>
@@ -748,7 +748,7 @@ if ('serviceWorker' in navigator) {
   <script src="static/slang-data.js"></script>
   <script src="static/term-data.js"></script>
   <script src="static/kb-search.0db6589cae.js"></script>
-  <!-- v2.26.98 阅读设置控件绑定（字号三档 + 深色模式） -->
+  <!-- v2.26.99 阅读设置控件绑定（字号三档 + 深色模式） -->
   <script>
   (function(){
     var root=document.documentElement,
@@ -787,7 +787,7 @@ if ('serviceWorker' in navigator) {
     });
   })();
   </script>
-  <script src="static/app.7dfa16bf13.js"></script>
+  <script src="static/app.b69cb46338.js"></script>
   <!-- 练习题全库引擎：接管顺序练习/模拟考试/错题本/成绩看板（独立模块，避免改 app.js 闭包） -->
   <script src="static/question-bank.073ad7ffc8.js"></script>
 </body>

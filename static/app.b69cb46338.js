@@ -533,21 +533,25 @@ document.getElementById("pcount").textContent = DATA.length + " 项（主材+管
   },{
     id:"outdoor-meter-well-01",
     title:"室外水表井安装总成",
-    sub:"室外井 · 法兰连接 · 计量+防倒流+过滤+排气 · 示意装配图",
-    img:"images/gallery/室外水表井安装总成.5294bb762c.png",
-    thumb:"images/gallery/室外水表井安装总成.5294bb762c.thumb.jpg",
-    flow:"黄铜排气阀 → 表前磁加密闸阀 → 过滤阀 → 螺翼式机械水表 → 低阻力倒流防止器 → 橡胶伸缩器 → 闸阀",
-    source:"组装后由市政供水从井内主管下端进入，依次经过滤阀拦截杂质、螺翼式机械水表计量、低阻力倒流防止器阻断倒流污染，再由橡胶伸缩器补偿位移、闸阀控制启闭；表前磁加密闸阀便于水表检修切断，井内最高点的黄铜排气阀自动排除管内积气。",
-    foot:"图中标注为装配示意，具体阀门类型/型号以现场实际配置为准；点部件名可跳转对应材料卡。",
-    /* x/y 热点中心＝新图（474×974）蓝色序号数字字形的像素级质心测量，圆盖住数字字形、不压中文说明 */
+    sub:"室外井 · 法兰连接 · 三通+排气+过滤+计量+防倒流 · 示意装配图",
+    img:"images/gallery/室外水表井安装总成.709f625370.png",
+    thumb:"images/gallery/室外水表井安装总成.709f625370.thumb.jpg",
+    flow:"三盘三通 → 堵板 → 排气阀组 → 表前阀 → y型过滤器 → 双盘短管 → 水平螺翼式机械水表 → 低阻力倒流防止器 → 橡胶伸缩器 → 闸阀",
+    source:"组装后由市政供水从三盘三通进入，立管顶端以堵板封闭、排气阀组自动排除管内积气；主管经表前阀检修切断、y型过滤器拦截杂质、双盘短管过渡后，由水平螺翼式机械水表计量，再经低阻力倒流防止器阻断倒流污染、橡胶伸缩器补偿位移，最后以闸阀控制启闭后供水。",
+    foot:"图中标注为装配示意，序号 1-10 为图示装配顺序，具体阀门类型/型号以现场实际配置为准；点部件名可跳转对应材料卡。",
+    /* x/y 热点中心＝新图（1920×1425）黑底白字序号圆的像素级精测中心（环模板黑像素占比 1.00 校验），
+       呼吸热点圆覆盖原图序号圆、不压中文；序号 1-10 按图示装配顺序排列 */
     parts:[
-      {no:1,name:"闸阀",              x:22.8,y:92.8,note:"井内主管启闭检修，图示法兰闸阀",       mat:"弹性座封闸阀（暗杆式）"},
-      {no:2,name:"橡胶伸缩器",        x:22.8,y:77.7,note:"补偿位移与减振，便于拆装",             mat:"可曲挠式橡胶接头"},
-      {no:3,name:"低阻力倒流防止器",  x:22.9,y:64.7,note:"防止管网水倒流污染，水表前设",         mat:"低阻力倒流防止器"},
-      {no:4,name:"螺翼式机械水表",    x:69.7,y:38.8,note:"大流量计量，图示水平螺翼式",           mat:"水平螺翼机械水表"},
-      {no:5,name:"磁加密闸阀（表前阀）",x:69.6,y: 9.3,note:"水表前检修切断，图示磁加密闸阀",      mat:"黄铜加密闸阀"},
-      {no:6,name:"黄铜排气阀",        x:22.7,y: 2.7,note:"排除管内积气，装于井内最高点",         mat:"小口径黄铜自动排气阀"},
-      {no:7,name:"过滤阀",            x:16.8,y:16.2,note:"拦截杂质保护水表，图示法兰Y型过滤器",  mat:"法兰Y型过滤器"}
+      {no:1,name:"三盘三通",          x: 2.60,y:65.54,note:"主管分流三通，法兰三盘连接",           mat:"三盘三通"},
+      {no:2,name:"堵板",              x: 3.85,y:36.00,note:"法兰盲板封闭立管顶端，便于排气阀组安装", mat:"钢法兰盲板"},
+      {no:3,name:"排气阀组",          x:17.92,y:13.33,note:"装于立管最高点，自动排除管内积气",     mat:"", ig:"air-vent-riser-01"},
+      {no:4,name:"表前阀",            x:19.32,y:28.84,note:"水表前检修切断，图示法兰闸阀",         mat:"加密闸阀"},
+      {no:5,name:"y型过滤器",         x:10.89,y:59.09,note:"拦截杂质保护水表与倒流防止器",         mat:"法兰Y型过滤器"},
+      {no:6,name:"双盘短管",          x:25.00,y:75.02,note:"法兰短节过渡连接，调整管段长度",       mat:"双盘短管"},
+      {no:7,name:"水平螺翼式机械表",  x:48.80,y:43.79,note:"大流量计量，图示水平螺翼式",           mat:"水平螺翼机械水表"},
+      {no:8,name:"低阻力倒流防止器",  x:74.84,y:55.44,note:"防止管网水倒流污染，水表后设",         mat:"低阻力倒流防止器"},
+      {no:9,name:"橡胶伸缩器",        x:80.99,y:94.04,note:"补偿位移与减振，便于拆装",             mat:"可曲挠式橡胶接头"},
+      {no:10,name:"闸阀",             x:93.18,y:55.37,note:"总成末端启闭检修，图示法兰闸阀",       mat:"弹性座封闸阀（暗杆式）"}
     ]
   },{
     id:"air-vent-riser-01",
@@ -762,6 +766,7 @@ document.getElementById("pcount").textContent = DATA.length + " 项（主材+管
       'onkeydown="if(event.key===\'Enter\'){event.preventDefault();IG_focus('+p.no+')}">'+
         '<span class="igpno">'+p.no+'</span>'+
         '<span class="igptxt"><b>'+p.name+'</b><span>'+p.note+'</span>'+
+        (p.ig?'<button type="button" class="igpjump igp-igbtn" onclick="event.stopPropagation();IGrelOpen(\''+p.ig+'\',this)">看安装图 ↗</button>':'')+
         (p.mat?'<button type="button" class="igpjump" onclick="event.stopPropagation();IG_jump(\''+p.mat+'\',this)">查看材料卡</button>':'')+
         '</span></div>').join("");
     /* 图上热点（相对 igStage 定位，与图片同坐标系） */
@@ -772,10 +777,10 @@ document.getElementById("pcount").textContent = DATA.length + " 项（主材+管
       h.className="ighot"; h.textContent=p.no;
       h.setAttribute("data-no",p.no);
       h.style.left=p.x+"%"; h.style.top=p.y+"%";
-      h.setAttribute("aria-label",p.no+" "+p.name+"，查看部件详情与材料卡");
+      h.setAttribute("aria-label",p.no+" "+p.name+(p.ig?"，查看部件详情与关联安装图":"，查看部件详情与材料卡"));
       h.onclick=e=>{e.stopPropagation();
         if(window.matchMedia("(max-width:720px)").matches) IGsOpenPart(p.no);
-        else { IG_focus(p.no); if(p.mat) IG_jump(p.mat,h); }  /* 桌面：先看部件详情，同时直接弹出对应材料卡 */
+        else { IG_focus(p.no); if(p.ig) IGrelOpen(p.ig,h); else if(p.mat) IG_jump(p.mat,h); }  /* 桌面：先看部件详情，有安装图开图、否则弹材料卡 */
       };
       stage.appendChild(h);
     });
@@ -818,6 +823,7 @@ document.getElementById("pcount").textContent = DATA.length + " 项（主材+管
     body.innerHTML=
       '<div class="igsd-part"><div class="igsd-no">'+p.no+'</div>'+
       '<div class="igsd-info"><b>'+p.name+'</b><p>'+p.note+'</p></div></div>'+
+      (p.ig?'<button type="button" class="igsd-cta igsd-igbtn" onclick="IGsJumpIG(this,\''+p.ig+'\')">看安装图 ↗</button>':'')+
       (p.mat?'<button type="button" class="igsd-cta" onclick="IGsJump(this,\''+p.mat+'\')">查看材料卡</button>':'');
     const idx=IG_cur.parts.findIndex(x=>x.no==no), total=IG_cur.parts.length;
     $("igsNav").innerHTML=
@@ -892,10 +898,79 @@ document.getElementById("pcount").textContent = DATA.length + " 项（主材+管
     if(typeof openDetail==="function") openDetail(name);
   };
 
+  /* ===== 关联安装图弹窗 IGrel：部件有 ig 字段时，从底部升起展示该总成完整内容。
+     桌面左右两栏（图 + 流程/部件），移动单栏滚动；与 igsSheet 同升起机制、独立层级。
+     DOM 动态注入，不改 index.html 生成区。 ===== */
+  (function injectIGrelDom(){
+    if(document.getElementById("igrelSheet")) return;
+    const wrap=document.createElement("div");
+    wrap.innerHTML=
+      '<div class="igrel-mask" id="igrelMask" aria-hidden="true" onclick="IGrelClose()"></div>'+
+      '<section class="igrel-sheet" id="igrelSheet" role="dialog" aria-modal="true" aria-labelledby="igrelTitle" aria-hidden="true">'+
+        '<div class="igrel-grab" aria-hidden="true"></div>'+
+        '<button type="button" class="igrel-close" id="igrelClose" aria-label="关闭关联安装图" onclick="IGrelClose()">×</button>'+
+        '<div class="igrel-head"><h3 class="igrel-title" id="igrelTitle"></h3><div class="igrel-sub" id="igrelSub"></div></div>'+
+        '<div class="igrel-body" id="igrelBody"></div>'+
+        '<div class="igrel-nav"><button type="button" class="igrel-done" onclick="IGrelClose()">看完关闭</button></div>'+
+      '</section>';
+    const host=document.getElementById("igView")||document.body;
+    while(wrap.firstChild) host.appendChild(wrap.firstChild);
+  })();
+  let IGrelLast=null;
+  window.IGrelOpen=function(id,btn){
+    const it=IG_DATA.find(x=>x.id===id); if(!it)return;
+    if($("igsSheet")&&$("igsSheet").classList.contains("igs-on")) IGsClose(true);
+    IGrelLast=btn||document.activeElement;
+    $("igrelTitle").textContent=it.title;
+    $("igrelSub").textContent=it.sub;
+    const steps=it.flow.split("→").map(s=>s.trim()).filter(Boolean);
+    $("igrelBody").innerHTML=
+      '<div class="igrel-main">'+
+        '<figure class="igrel-figure"><img src="'+it.img+'" alt="'+it.title+'">'+
+          '<figcaption>图示装配顺序 1–'+it.parts.length+'</figcaption></figure>'+
+        '<div class="igrel-side">'+
+          '<div class="igrel-flow-t">安装流程</div>'+
+          '<div class="igrel-flow">'+steps.map((s,i)=>
+            (i?'<span class="igarr" aria-hidden="true">›</span>':'')+'<span class="igstep">'+s+'</span>').join("")+'</div>'+
+          (it.source?'<p class="igrel-src"><span class="igflow-src-ico">💧</span>'+it.source+'</p>':'')+
+          '<h4 class="igrel-list-t">图中部件 · '+it.parts.length+' 项</h4>'+
+          '<div class="igrel-parts">'+it.parts.map(p=>
+            '<div class="igrel-row"><span class="igrel-no">'+p.no+'</span>'+
+            '<span class="igrel-info"><b>'+p.name+'</b><span>'+p.note+'</span>'+
+            (p.mat?'<button type="button" onclick="IGrelJumpMat(this,\''+p.mat+'\')">查看材料卡</button>':'')+
+            '</span></div>').join("")+'</div>'+
+          '<p class="igrel-foot">'+it.foot+'</p>'+
+        '</div>'+
+      '</div>';
+    const mask=$("igrelMask"), sheet=$("igrelSheet");
+    mask.classList.add("igrel-on"); sheet.classList.add("igrel-on");
+    sheet.setAttribute("aria-hidden","false");
+    document.body.style.overflow="hidden";
+    requestAnimationFrame(function(){ mask.classList.add("igrel-in"); sheet.classList.add("igrel-in"); });
+    setTimeout(function(){ try{$("igrelClose").focus({preventScroll:true});}catch(e){} },60);
+  };
+  window.IGrelClose=function(immediate){
+    const mask=$("igrelMask"), sheet=$("igrelSheet");
+    if(!sheet||!sheet.classList.contains("igrel-on"))return;
+    mask.classList.remove("igrel-in"); sheet.classList.remove("igrel-in");
+    sheet.setAttribute("aria-hidden","true");
+    document.body.style.overflow="";
+    const done=function(){ mask.classList.remove("igrel-on"); sheet.classList.remove("igrel-on"); };
+    if(immediate) done(); else setTimeout(done,280);
+    if(IGrelLast&&IGrelLast.isConnected&&IGrelLast.focus) try{IGrelLast.focus({preventScroll:true});}catch(e){}
+    IGrelLast=null;
+  };
+  window.IGrelJumpMat=function(btn,name){ IGrelClose(true); IG_jump(name,btn); };
+  window.IGsJumpIG=function(btn,id){ IGsClose(true); IGrelOpen(id,btn); };
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape" && $("igrelSheet") && $("igrelSheet").classList.contains("igrel-on")) IGrelClose();
+  });
+
   /* 返回图库列表 */
   window.IG_back=function(){
     const d=$("igDetail");
     if(!d.classList.contains("igd-on"))return;
+    if($("igrelSheet").classList.contains("igrel-on"))IGrelClose(true);
     if($("igsSheet").classList.contains("igs-on"))IGsClose();
     d.classList.remove("igd-on");
     $("igGrid").classList.remove("igd-hidden");
