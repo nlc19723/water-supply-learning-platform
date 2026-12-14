@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-version" content="2.26.102">
+<meta name="app-version" content="2.26.103">
 <!-- F-03 纵深防御：CSP 限制外部脚本/框架/object 注入。
      站内存在内联 script 与少量 onX 事件（历史实现），故 script/style 暂保留 'unsafe-inline'；
      待事件绑定全部收敛到 addEventListener 后可收紧为 nonce 或 'self'。 -->
@@ -31,7 +31,7 @@ if ('serviceWorker' in navigator) {
     console.warn('SW注册失败:', e);
   });
 }
-// v2.26.102 修复6/15：阅读偏好早于 body 渲染应用，避免深色/字号闪烁。
+// v2.26.103 修复6/15：阅读偏好早于 body 渲染应用，避免深色/字号闪烁。
 (function(){
   try{
     var fs=localStorage.getItem('rd_fs')||'m';
@@ -171,7 +171,7 @@ if ('serviceWorker' in navigator) {
   .empty-cross.slang-tip a{color:var(--s-brand,#0B5CAD)}
 
   /* ============================================================
-     v2.26.102 课程体系体验体检修复（375 竖屏专项）
+     v2.26.103 课程体系体验体检修复（375 竖屏专项）
      覆盖样式置于 link 之后，特异性/顺序胜出，无需改动带哈希 app.css。
      覆盖项：修复3看板/角标 · 修复5结果数 · 修复6字号三档+最小字号 ·
              修复11序号双轨+计数防挤压 · 修复14答题提示 · 修复15深色模式
@@ -560,17 +560,23 @@ if ('serviceWorker' in navigator) {
   #examTabs .tab{flex:0 0 auto;padding:8px 11px;font-size:var(--fs-2,13px);white-space:nowrap}
   #examTabs .tab.soon::after{top:-6px;right:-4px;font-size:9px;padding:2px 4px}
 
-  /* --- 阅读设置控件（字号三档 + 深色模式），固定右下，不遮挡底部导航 --- */
-  #rdTools{position:fixed;right:12px;bottom:78px;z-index:var(--z-sticky,20);
-    display:flex;flex-direction:column;align-items:flex-end;gap:8px;font-family:var(--font-sans)}
+  /* --- 阅读设置控件（字号三档 + 深色模式），可自由拖动、禁止进入底部导航 --- */
+  #rdTools{position:fixed;left:0;top:0;width:44px;height:44px;z-index:80;
+    font-family:var(--font-sans);touch-action:none;-webkit-user-select:none;user-select:none}
   #rdToggle{width:44px;height:44px;border-radius:50%;border:1px solid var(--s-line,#E2E8F0);
-    background:var(--s-surface,#fff);color:var(--s-brand,#0B5CAD);cursor:pointer;
-    box-shadow:0 4px 14px rgba(16,32,58,.18);font-size:19px;font-weight:700;line-height:1}
+    background:var(--s-surface,#fff);color:var(--s-brand,#0B5CAD);cursor:grab;
+    box-shadow:0 4px 14px rgba(16,32,58,.18);font-size:19px;font-weight:700;line-height:1;touch-action:none}
   #rdToggle:focus-visible{outline:2px solid var(--s-brand,#0B5CAD);outline-offset:2px}
+  #rdTools.dragging #rdToggle{cursor:grabbing;transform:scale(1.08);box-shadow:0 6px 22px rgba(16,32,58,.32)}
+  /* 面板相对按钮定位：默认弹在上方；空间不足时翻到下方；靠左时向右展开 */
+  #rdPanel{position:absolute;right:0;bottom:calc(100% + 10px)}
   #rdPanel{display:none;flex-direction:column;gap:10px;padding:12px 14px;border-radius:14px;
     background:var(--s-surface,#fff);border:1px solid var(--s-line,#E2E8F0);
     box-shadow:0 8px 28px rgba(16,32,58,.22);min-width:200px}
   #rdPanel.open{display:flex}
+  #rdTools.panel-below #rdPanel{bottom:auto;top:calc(100% + 10px)}
+  #rdTools.panel-align-left #rdPanel{right:auto;left:0}
+  #rdPanel{z-index:2;touch-action:auto}
   #rdPanel .rd-h{font-size:var(--fs-2,13px);font-weight:700;color:var(--s-ink,#1E293B)}
   #rdPanel .rd-row{display:flex;align-items:center;gap:6px}
   #rdPanel .rd-row>span{font-size:var(--fs-2,13px);color:var(--s-ink-2,#475569);min-width:38px}
@@ -583,7 +589,6 @@ if ('serviceWorker' in navigator) {
   #rdPanel .rd-theme switch{display:none}
   #rdThemeBtn{padding:7px 12px;border-radius:8px;border:1px solid var(--s-line,#E2E8F0);
     background:var(--s-surface,#fff);color:var(--s-ink,#1E293B);cursor:pointer;font-size:13px;font-weight:600}
-  @media(max-width:860px){ #rdTools{bottom:76px} }
   </style>
 </head>
 <body>
@@ -619,7 +624,7 @@ if ('serviceWorker' in navigator) {
         <span>功能实验区</span><span class="tag plan">实验中</span>
       </div>
     </nav>
-    <div class="side-foot">版本 v2.26.102<br>© 供水公司培训中心</div>
+    <div class="side-foot">版本 v2.26.103<br>© 供水公司培训中心</div>
   </aside>
 
   <!-- 主区 -->
@@ -631,7 +636,7 @@ if ('serviceWorker' in navigator) {
         <div class="msub" id="topSub">供水材料的图鉴与认知 · 点卡片看大图与完整说明</div>
       </div>
       <div class="spacer"></div>
-      <span class="ver-chip" id="verChip">v2.26.102</span>
+      <span class="ver-chip" id="verChip">v2.26.103</span>
       <span class="pill ok" id="stagePill" role="status" data-state="ok">阶段一 · 已上线</span>
     </div>
     <div class="content" id="mainContent" tabindex="-1">
@@ -1005,7 +1010,7 @@ if ('serviceWorker' in navigator) {
   </main>
 </div>
 
-<!-- v2.26.102 阅读设置：字号三档 + 深色模式（修复6/15） -->
+<!-- v2.26.103 阅读设置：字号三档 + 深色模式（修复6/15） -->
 <div id="rdTools">
   <div id="rdPanel" role="group" aria-label="阅读设置">
     <div class="rd-h">阅读设置</div>
@@ -1048,10 +1053,11 @@ if ('serviceWorker' in navigator) {
   <script src="static/slang-data.js"></script>
   <script src="static/term-data.js"></script>
   <script src="static/kb-search.0db6589cae.js"></script>
-  <!-- v2.26.102 阅读设置控件绑定（字号三档 + 深色模式） -->
+  <!-- v2.26.103 阅读设置控件绑定（字号三档 + 深色模式 + 可拖动） -->
   <script>
   (function(){
     var root=document.documentElement,
+        box=document.getElementById('rdTools'),
         tog=document.getElementById('rdToggle'),
         panel=document.getElementById('rdPanel'),
         themeBtn=document.getElementById('rdThemeBtn'),
@@ -1063,9 +1069,102 @@ if ('serviceWorker' in navigator) {
       if(themeBtn){themeBtn.textContent=night?'关闭':'开启';themeBtn.setAttribute('aria-pressed',String(night));}
     }
     reflect();
-    if(tog) tog.addEventListener('click',function(){
-      var open=panel.classList.toggle('open');
-      tog.setAttribute('aria-expanded',String(open));
+
+    /* ===== v2.26.103 设置按钮自由拖动（禁止进入底部导航区）=====
+       位置存 localStorage.rd_pos（相对视口的 left/top）；拖动用 Pointer Events，
+       桌面鼠标与移动触摸统一处理。下边界取「当前可见底部导航」真实顶边，
+       课程专注态取 .cv-foot，普通态取 .sidebar，确保按钮永不压住导航。 */
+    var POS='rd_pos', SIZE=44, GAP=8;
+    function readPos(){
+      try{var p=JSON.parse(localStorage.getItem(POS)||'null');
+        if(p&&typeof p.x==='number'&&typeof p.y==='number') return p;}catch(e){}
+      return null;
+    }
+    function savePos(x,y){ try{localStorage.setItem(POS,JSON.stringify({x:x,y:y}));}catch(e){} }
+    function bottomBound(){
+      // 返回此状态下禁止进入的底部导航顶边（视口坐标）；无可见导航则返回视口高
+      var vh=window.innerHeight, cands=[];
+      var sb=document.querySelector('.sidebar');
+      if(sb && getComputedStyle(sb).position==='fixed') cands.push(sb);
+      // 课程专注态的悬浮底栏（上一步/下一步）
+      var foot=(document.querySelector('#courseView .cv-foot')||document.querySelector('#m-courses .cv-foot'));
+      if(foot){
+        var cs=getComputedStyle(foot);
+        if(cs.position==='fixed'||cs.position==='sticky') cands.push(foot);
+      }
+      var bound=vh;
+      cands.forEach(function(el){
+        var r=el.getBoundingClientRect();
+        if(r.width>0 && r.height>0 && r.bottom>vh*0.5){ // 只认贴底的那条
+          bound=Math.min(bound, r.top);
+        }
+      });
+      return bound;
+    }
+    function clamp(x,y){
+      var vw=window.innerWidth, vh=window.innerHeight;
+      x=Math.max(GAP, Math.min(x, vw-SIZE-GAP));
+      var top=GAP, bot=bottomBound()-SIZE-GAP;
+      if(bot<top) bot=top;
+      y=Math.max(top, Math.min(y, bot));
+      return {x:x,y:y};
+    }
+    function place(x,y){
+      x=Math.round(x); y=Math.round(y);
+      box.style.transform='translate('+x+'px,'+y+'px)';
+      // 面板方向：上方空间不足(<220)翻到下方；按钮靠右边界外沿不足则向右展开
+      var ph=220;
+      box.classList.toggle('panel-below', y < ph+GAP);
+      box.classList.toggle('panel-align-left', x + SIZE - 200 < GAP);
+      return {x:x,y:y};
+    }
+    var cur=readPos()||{x:window.innerWidth-SIZE-12, y:bottomBound()-SIZE-18};
+    cur=clamp(cur.x,cur.y); place(cur.x,cur.y);
+
+    if(tog){
+      var dragging=false, moved=false, sx=0, sy=0, ox=0, oy=0;
+      function togglePanel(){
+        var open=panel.classList.toggle('open');
+        tog.setAttribute('aria-expanded',String(open));
+        if(open){ cur=clamp(cur.x,cur.y); place(cur.x,cur.y); }
+      }
+      tog.addEventListener('pointerdown',function(e){
+        if(e.button!==undefined && e.button!==0) return;
+        dragging=true; moved=false;
+        sx=e.clientX; sy=e.clientY; ox=cur.x; oy=cur.y;
+        try{tog.setPointerCapture(e.pointerId);}catch(err){}
+      });
+      tog.addEventListener('pointermove',function(e){
+        if(!dragging) return;
+        var dx=e.clientX-sx, dy=e.clientY-sy;
+        if(!moved && Math.abs(dx)+Math.abs(dy)<6) return; // 阈值：区分点击与拖动
+        moved=true;
+        box.classList.add('dragging');
+        if(panel) panel.classList.remove('open');
+        tog.setAttribute('aria-expanded','false');
+        var p=clamp(ox+dx, oy+dy);
+        cur=place(p.x,p.y);
+      });
+      function endDrag(e){
+        if(!dragging) return;
+        dragging=false;
+        box.classList.remove('dragging');
+        try{tog.releasePointerCapture(e.pointerId);}catch(err){}
+        if(moved){ savePos(cur.x,cur.y); }  // 拖动：仅保存位置
+        else { togglePanel(); }             // 未拖动：视作点击，开合面板
+      }
+      tog.addEventListener('pointerup',endDrag);
+      tog.addEventListener('pointercancel',endDrag);
+      // 键盘无障碍：Enter/Space 仍可开合
+      tog.addEventListener('keydown',function(e){
+        if(e.key==='Enter'||e.key===' '){ e.preventDefault(); togglePanel(); }
+      });
+    }
+    // 视口变化（旋转/键盘弹出）后重新约束位置
+    var rzTimer=null;
+    window.addEventListener('resize',function(){
+      clearTimeout(rzTimer);
+      rzTimer=setTimeout(function(){ cur=clamp(cur.x,cur.y); place(cur.x,cur.y); },120);
     });
     fsBtns.forEach(function(b){b.addEventListener('click',function(){
       var fs=b.getAttribute('data-fs');
