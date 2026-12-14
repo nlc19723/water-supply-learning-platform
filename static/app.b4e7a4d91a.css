@@ -2148,12 +2148,15 @@ html{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{width:0;h
   font-size:13px;font-weight:var(--fw-b,700);
   cursor:pointer;box-shadow:0 2px 8px rgba(240,60,40,.55),0 0 0 4px rgba(240,60,40,.18);padding:0;line-height:1;text-align:center;
   display:flex;align-items:center;justify-content:center;
-  animation:igHotBreath 1.9s ease-in-out infinite;transition:background .15s,box-shadow .15s}
+  animation:igHotBreath 1.9s ease-in-out infinite backwards;transition:background .15s,box-shadow .15s}
 #mat-lib .ighot::before {content:"";position:absolute;left:50%;top:50%;width:40px;height:40px;
   transform:translate(-50%,-50%);border-radius:50%}
+/* 修复首帧错位红圈：delay 期无 fill-mode 时 ::after 会停在 left/top:50% 向右下偏移。
+   基础 transform + backwards 保证动画启动前也严格居中，环被实心圆盖住不外露。 */
 #mat-lib .ighot::after {content:"";position:absolute;left:50%;top:50%;width:100%;height:100%;
+  transform:translate(-50%,-50%) scale(1);opacity:.7;
   border:2px solid rgba(240,60,40,.6);border-radius:50%;pointer-events:none;z-index:-1;
-  animation:igHotRing 1.9s ease-in-out infinite}
+  animation:igHotRing 1.9s ease-in-out infinite backwards}
 #mat-lib .ighot:nth-of-type(2n), #mat-lib .ighot:nth-of-type(2n)::after {animation-delay:.63s}
 #mat-lib .ighot:nth-of-type(3n), #mat-lib .ighot:nth-of-type(3n)::after {animation-delay:1.26s}
 #mat-lib .ighot:hover, #mat-lib .ighot.ig-active {background:#c81f10;animation-play-state:paused;transform:translate(-50%,-50%) scale(1.2);

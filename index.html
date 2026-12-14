@@ -9,7 +9,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<meta name="app-version" content="2.26.99">
+<meta name="app-version" content="2.26.102">
 <!-- F-03 纵深防御：CSP 限制外部脚本/框架/object 注入。
      站内存在内联 script 与少量 onX 事件（历史实现），故 script/style 暂保留 'unsafe-inline'；
      待事件绑定全部收敛到 addEventListener 后可收紧为 nonce 或 'self'。 -->
@@ -31,7 +31,7 @@ if ('serviceWorker' in navigator) {
     console.warn('SW注册失败:', e);
   });
 }
-// v2.26.99 修复6/15：阅读偏好早于 body 渲染应用，避免深色/字号闪烁。
+// v2.26.102 修复6/15：阅读偏好早于 body 渲染应用，避免深色/字号闪烁。
 (function(){
   try{
     var fs=localStorage.getItem('rd_fs')||'m';
@@ -41,7 +41,7 @@ if ('serviceWorker' in navigator) {
   }catch(e){}
 })();
 </script>
-  <link rel="stylesheet" href="static/app.b4e7a4d91a.css">
+  <link rel="stylesheet" href="static/app.b4c22ac70b.css">
   <style>
   /* 合版说明：材料库「材料图库/安装图库」与课程体系「课程分类库/练习题全库」两个切换器
      统一视觉——胶囊外框包住两个按钮、居中、加大一号；移动端随内容滚动不吸顶；桌面端下滑吸顶固定（见下方 media 规则）。
@@ -171,7 +171,7 @@ if ('serviceWorker' in navigator) {
   .empty-cross.slang-tip a{color:var(--s-brand,#0B5CAD)}
 
   /* ============================================================
-     v2.26.99 课程体系体验体检修复（375 竖屏专项）
+     v2.26.102 课程体系体验体检修复（375 竖屏专项）
      覆盖样式置于 link 之后，特异性/顺序胜出，无需改动带哈希 app.css。
      覆盖项：修复3看板/角标 · 修复5结果数 · 修复6字号三档+最小字号 ·
              修复11序号双轨+计数防挤压 · 修复14答题提示 · 修复15深色模式
@@ -254,6 +254,306 @@ if ('serviceWorker' in navigator) {
   html[data-theme="night"] #m-courses .cl-tag,
   html[data-theme="night"] .cl-mat-chip{background:var(--s-sunken);color:var(--s-ink-2);border-color:var(--s-line)}
 
+  /* ════ v2.27.5 深色模式彻底化：材料库专项 ════
+     材料认知库用两套硬编码浅色：① v3 蓝色系 --v3-soft/sunk/raise/line/hair/ink；
+     ② v2.24.x 月牙白 #F5F8FD + 冷灰 #E1E8F3（均带 !important）。
+     前者重定义 token，后者用同等 !important + 更高特异性覆盖。仅 night 生效，浅色零影响。 */
+  html[data-theme="night"]{
+    --v3-soft:#16232B; --v3-sunk:#141D22; --v3-raise:#202C33;
+    --v3-line:#2C3A3F; --v3-hair:#243036;
+    --v3-ink:#EDF1EF; --v3-ink2:#C2CCC9; --v3-ink3:#9AA8A4}
+  html[data-theme="night"] #courseView .cv-main{background:#182127!important;border-color:#2C3A3F!important}
+  html[data-theme="night"] #m-courses .cv-opt:not(.picked):not(.right):not(.wrong),
+  html[data-theme="night"] #m-courses .cl-opt:not(.picked):not(.right):not(.wrong){
+    background:#202C33!important;border-color:#2C3A3F!important}
+  html[data-theme="night"] #mat-lib .gwrap{background:var(--s-surface)!important}
+  html[data-theme="night"] #mat-lib .sec.sel{background:var(--s-surface)!important;border-color:var(--s-line)!important}
+  html[data-theme="night"] #mat-lib .cell-spec,
+  html[data-theme="night"] #mat-lib .chips span{background:var(--s-sunken)!important;border-color:var(--s-line)!important}
+  html[data-theme="night"] #mat-lib .ginner .card,
+  html[data-theme="night"] #mat-lib .card .imgcard,
+  html[data-theme="night"] #mat-lib .card .fcap{background:#182127!important;border-color:#2C3A3F!important}
+  html[data-theme="night"] #mat-lib .imgcard,
+  html[data-theme="night"] #mat-lib .photo,
+  html[data-theme="night"] #mat-lib .photo .ph,
+  html[data-theme="night"] #mat-lib .photo .shot{background:var(--s-sunken)!important}
+  html[data-theme="night"] #mat-lib .exp-mask{background:var(--s-paper)!important}
+  html[data-theme="night"] #mat-lib .exp-card,
+  html[data-theme="night"] #mat-lib .exp-head,
+  html[data-theme="night"] #mat-lib .exp-figure,
+  html[data-theme="night"] #mat-lib .exp-back,
+  html[data-theme="night"] #mat-lib .modal{background:var(--s-surface)!important}
+  html[data-theme="night"] #mat-lib .exp-fig .shot{background:var(--s-sunken)!important}
+  html[data-theme="night"] #mat-lib .exp-fig .ph{background:var(--s-sunken)!important}
+  html[data-theme="night"] #mat-lib .filterbar{background:rgba(24,33,39,.96)!important}
+  html[data-theme="night"] #mat-lib .exp-body .principle,
+  html[data-theme="night"] #mat-lib .modal .principle,
+  html[data-theme="night"] #mat-lib .principle,
+  html[data-theme="night"] #mat-lib .d-sec .principle{background:var(--s-raised)!important;color:var(--s-ink)!important}
+  html[data-theme="night"] #mat-lib .exp-body dl.kv,
+  html[data-theme="night"] #mat-lib .exp-body dl.kv dt,
+  html[data-theme="night"] #mat-lib .exp-body summary{background:var(--s-sunken)!important;color:var(--s-ink-2)!important}
+  html[data-theme="night"] #mat-lib .st-badge{color:var(--v3-b5)!important}
+  html[data-theme="night"] #mat-lib .igrel-figure img{background:var(--s-sunken)!important}
+
+  /* ════ v2.27.6 全平台深色根治 · 主平台剩余盲区集中覆盖 ════
+     覆盖课程板块标签/统计卡、知识库问答 kb4 全系列硬编码浅色。仅 night 生效。 */
+  /* 课程板块：板块 tag、学习总览数字卡、课程列表白底小标签 */
+  html[data-theme="night"] #m-courses .cl-btag{background:var(--s-sunken)!important;color:var(--s-ink-2)!important;border-color:var(--s-line)!important}
+  /* 四大板块卡描述条：span:nth-child(3) 有 --v3/color-mix(#fff) 高特异性 !important 规则，需同等特异性覆盖 */
+  html[data-theme="night"] #m-courses .cl-bmeta span{background:var(--s-sunken)!important;color:var(--s-ink-2)!important;border-radius:5px}
+  html[data-theme="night"] #m-courses .cl-board .cl-bmeta span:nth-child(3),
+  html[data-theme="night"] #m-courses .cl-board:nth-child(2) .cl-bmeta span:nth-child(3),
+  html[data-theme="night"] #m-courses .cl-board:nth-child(3) .cl-bmeta span:nth-child(3),
+  html[data-theme="night"] #m-courses .cl-board:nth-child(4) .cl-bmeta span:nth-child(3){background:var(--s-sunken)!important;color:var(--s-ink-2)!important}
+
+  /* ════ v2.27.7 沉浸式课程详情文字对比度根治 ════
+     cv-main 内多个组件用 !important + 字面量 #fff / color-mix(#fff) 硬编码白底，
+     深色主题下形成"白底浅字"不可读。用同等/更高特异性 + !important 覆盖。 */
+  /* 课程引导段：var(--s-surface) 未跟随深色 → 强制深色底 + 浅字 */
+  html[data-theme="night"] #courseView .cl-lead{background:var(--s-raised)!important;color:var(--s-ink)!important;border-left-color:var(--s-brand)!important}
+  html[data-theme="night"] #m-courses .cl-lead{background:var(--s-raised)!important;color:var(--s-ink)!important}
+  /* 警示/要点框：#courseView .v3-danger 字面量 #fff!important */
+  html[data-theme="night"] #courseView .v3-danger,
+  html[data-theme="night"] .v3-danger{background:var(--s-raised)!important;color:var(--s-ink)!important;border-color:var(--s-line)!important}
+  html[data-theme="night"] #courseView .v3-danger b,
+  html[data-theme="night"] .v3-danger b{color:var(--s-brand)!important}
+  /* 材料锚点芯片：linear-gradient(...,#fff)!important */
+  html[data-theme="night"] #courseView .v3-anchors .v3-anchor-chip,
+  html[data-theme="night"] #courseView .cv-md .cl-chip{background:var(--s-sunken)!important;color:var(--s-ink)!important;border-color:var(--s-line)!important}
+  html[data-theme="night"] #courseView .v3-anchors .v3-anchor-chip::before{background:var(--s-brand)!important}
+  /* v3-reader 内其它可能白底的说明块/键值行 */
+  html[data-theme="night"] #courseView .cl-kv,
+  html[data-theme="night"] #courseView .cl-carryrow,
+  html[data-theme="night"] #courseView .v3-note,
+  html[data-theme="night"] #courseView .v3-tip{background:var(--s-sunken)!important;color:var(--s-ink)!important;border-color:var(--s-line)!important}
+  /* 深色底上的深蓝小标题（--v3-b0/--v3-bi/brand）改亮色，保证可读 */
+  html[data-theme="night"] #courseView .cl-kv b,
+  html[data-theme="night"] #courseView .cl-blkh,
+  html[data-theme="night"] #courseView .v3-reader b{color:var(--s-ink)!important}
+  html[data-theme="night"] #courseView .v3-danger b,
+  html[data-theme="night"] .v3-danger b{color:#8FC0F5!important}
+
+  /* ════ v2.27.8 全局深底深字根治 ════
+     深色令牌 --v3-b0/b1/b2 与 --s-brand 仍是浅色模式深蓝(#062F5E/#0B5CAD)，
+     大量标题/数字/徽章/按钮文字落在深色底上对比度不足(<2.6)。
+     因这些令牌同时用于 95 处背景（按钮/进度条），不宜全局改令牌；
+     此处针对纯文字场景统一提亮，一次性根治全局深底深字。 */
+  html[data-theme="night"] #mat-lib .ghead.top,
+  html[data-theme="night"] #mat-lib .ghead3,
+  html[data-theme="night"] #mat-lib .ghead,
+  html[data-theme="night"] #mat-lib div.n,
+  html[data-theme="night"] #mat-lib b,
+  html[data-theme="night"] #mat-lib .st-badge,
+  html[data-theme="night"] #mat-lib .st-badge.st-main,
+  html[data-theme="night"] #mat-lib .st-badge.st-spec,
+  html[data-theme="night"] #mat-lib .st-badge.st-warn,
+  html[data-theme="night"] #mat-lib .st-badge.st-check{color:#8FC0F5!important}
+  html[data-theme="night"] #m-courses .cl-bcode,
+  html[data-theme="night"] #m-courses .cl-pct,
+  html[data-theme="night"] #m-courses .cv-back,
+  html[data-theme="night"] #m-courses .cv-back::before,
+  html[data-theme="night"] #m-courses #cvPrev.btn{color:#8FC0F5!important}
+
+  /* ════ v2.27.9 课程专注态 顶栏/底栏/知识框架表 白底根治 ════
+     .cv-bar(顶) / .cv-foot(底) 有 background:#fff 硬编码；
+     .v3-dark(知识框架表) 用未重定义的 --v3-darkbg，浅色下为白/浅蓝。 */
+  html[data-theme="night"] #m-courses .cv-bar,
+  html[data-theme="night"] #m-courses .cv-foot,
+  html[data-theme="night"] #courseView .cv-bar,
+  html[data-theme="night"] #courseView .cv-foot{background:var(--s-surface)!important;border-color:var(--s-line)!important}
+  html[data-theme="night"] #m-courses .cv-foot::before,
+  html[data-theme="night"] #courseView .cv-foot::before{background:var(--s-surface)!important}
+  /* 知识框架深蓝表：确保在深色主题下仍是深底浅字（不依赖 --v3-darkbg 默认值） */
+  html[data-theme="night"] .v3-dark,
+  html[data-theme="night"] #courseView .v3-dark{background:#0E1B33!important;color:var(--s-ink)!important}
+  html[data-theme="night"] .v3-dark h4,
+  html[data-theme="night"] .v3-dark-row.head,
+  html[data-theme="night"] .v3-dark-row .dk,
+  html[data-theme="night"] .v3-dark-row span:not(.dk){color:#A9C8F2!important}
+
+  /* ════ v2.27.10 知识框架 cl-frame 白底根治（截图核心问题）════
+     #courseView .cv-md .cl-frame / .cl-kv / .cl-kv span 多层 !important 白底，
+     必须用同等选择器 + !important + 后置覆盖。 */
+  html[data-theme="night"] #courseView .cv-md .cl-frame{background:#182127!important;border-color:var(--s-line)!important}
+  html[data-theme="night"] #courseView .cv-md .cl-kv,
+  html[data-theme="night"] #courseView .cv-md .cl-kv span,
+  html[data-theme="night"] #courseView .cv-md .cl-kv span.cl-kvn{background:#202C33!important;color:var(--s-ink)!important;border-color:var(--s-line)!important}
+  html[data-theme="night"] #courseView .cv-md .cl-kv b{color:#8FC0F5!important}
+  /* 退出专注按钮：白底深蓝字 → 深底亮蓝字 */
+  html[data-theme="night"] #m-courses .cv-focus-exit,
+  html[data-theme="night"] #courseView .cv-focus-exit{background:var(--s-sunken)!important;color:#8FC0F5!important;border-color:var(--s-line)!important}
+  html[data-theme="night"] #m-courses .cv-focus-exit:hover{background:var(--s-raised)!important}
+  html[data-theme="night"] #m-courses .cl-overview{background:var(--s-surface)!important;border-color:var(--s-line)!important}
+  html[data-theme="night"] #m-courses .cl-ov-cell{background:var(--s-sunken)!important}
+  html[data-theme="night"] #m-courses .cl-ov-cell b{color:var(--s-brand)!important}
+  html[data-theme="night"] #m-courses .cl-ov-cell span{color:var(--s-ink-2)!important}
+  html[data-theme="night"] #m-courses .cl-overview .cl-ov-h span{color:var(--s-ink-2)!important}
+  /* 知识库问答：搜索框/下拉/输入、筛选胶囊、结果卡、标签、空结果、按钮 */
+  html[data-theme="night"] #m-kb .kb4-search input,
+  html[data-theme="night"] #m-kb .kb4-filters select,
+  html[data-theme="night"] #m-kb .kb4-filters input{background:var(--s-sunken)!important;color:var(--s-ink)!important;border-color:var(--s-line)!important}
+  html[data-theme="night"] #m-kb .kb4-under{background:var(--s-raised)!important;border-color:var(--s-line)!important;color:var(--s-ink-2)!important}
+  html[data-theme="night"] #m-kb .kb4-dom,
+  html[data-theme="night"] #m-kb .kb4-card,
+  html[data-theme="night"] #m-kb .kb4-empty,
+  html[data-theme="night"] #m-kb .kb4-more,
+  html[data-theme="night"] #m-kb .kb4-fb{background:var(--s-surface)!important;border-color:var(--s-line)!important;color:var(--s-ink)!important}
+  html[data-theme="night"] #m-kb .kb4-dom:hover,
+  html[data-theme="night"] #m-kb .kb4-more:hover,
+  html[data-theme="night"] #m-kb .kb4-fb:hover{background:var(--s-raised)!important}
+  html[data-theme="night"] #m-kb .kb4-tag{background:var(--s-sunken)!important;color:var(--s-ink-2)!important}
+  html[data-theme="night"] #m-kb .kb4-tag.cid,
+  html[data-theme="night"] #m-kb .kb4-tag.cat,
+  html[data-theme="night"] #m-kb .kb4-tag.term-hit,
+  html[data-theme="night"] #m-kb .kb4-tag.rt-term{background:var(--s-brand)!important;color:#fff!important}
+  html[data-theme="night"] #m-kb .kb4-tag.rt-kw{background:var(--s-raised)!important;color:var(--s-brand)!important}
+  html[data-theme="night"] #m-kb .kb4-tag.rt-sem{background:#2b2140!important;color:#c4a6f0!important}
+  html[data-theme="night"] #m-kb .kb4-tag.rt-alias{background:#3a2e18!important;color:#f0c987!important}
+  html[data-theme="night"] #m-kb .kb4-tag.rt-rt{background:#16304f!important;color:#8fc0f5!important}
+  html[data-theme="night"] #m-kb .kb4-tag.term-hit,
+  html[data-theme="night"] #m-kb .kb4-lab{background:var(--s-raised)!important;color:var(--s-brand)!important}
+  html[data-theme="night"] #m-kb .kb4-tier.high{background:#153a26!important;color:#7ee2a0!important}
+  html[data-theme="night"] #m-kb .kb4-tier.mid{background:#3a2e18!important;color:#f0c987!important}
+  html[data-theme="night"] #m-kb .kb4-tier.low{background:var(--s-sunken)!important;color:var(--s-ink-2)!important}
+  html[data-theme="night"] #m-kb .kb4-fb.done{background:#153a26!important;color:#7ee2a0!important}
+  html[data-theme="night"] #m-kb .kb4-sug{background:var(--s-sunken)!important;border-color:var(--s-line)!important;color:var(--s-ink-2)!important}
+  html[data-theme="night"] #m-kb .kb4-q,
+  html[data-theme="night"] #m-kb .kb4-a{color:var(--s-ink)!important}
+  html[data-theme="night"] #m-kb .kb4-empty-t{color:var(--s-ink)!important}
+
+  /* ════ v2.27.11 全局根治：课程讲授正文整组字面量浅色统一 ════
+     根因：主 CSS 的 #courseView .cv-md .cl-* 一整组用字面量 #fff/#000/var(--v3-b0)
+     硬编码，不跟随 --s-* 令牌，深色下形成「白底浅字」。此前逐条补漏必漏（.cl-blk
+     整组就没覆盖到）。此处按「整组一次性覆盖」统一：背景 surface/raised/sunken、
+     文字 ink/亮蓝、边框 line。全部只在 [data-theme=night] 生效，浅色零影响。 */
+  /* ① 逐块讲透卡片 + 表格数据格：白底 → 深色面，黑字 → 正文墨 */
+  html[data-theme="night"] #courseView .cv-md .cl-blk,
+  html[data-theme="night"] #courseView .cv-md .cl-blk .cl-tbl-wrap,
+  html[data-theme="night"] #courseView .cv-md .cl-blk .cl-tbl tbody td,
+  html[data-theme="night"] #courseView .cv-md .cl-blk .cl-tbl tbody tr:nth-child(even),
+  html[data-theme="night"] #courseView .cv-md .cl-tbl-wrap,
+  html[data-theme="night"] #courseView .cv-md .cl-tbl tbody td{background:var(--s-surface)!important;border-color:var(--s-line)!important;color:var(--s-ink)!important}
+  /* ② 表头/行首/悬停行：浅底深字 → 抬升面正文墨 */
+  html[data-theme="night"] #courseView .cv-md .cl-blk .cl-tbl thead th,
+  html[data-theme="night"] #courseView .cv-md .cl-tbl thead th,
+  html[data-theme="night"] #courseView .cv-md .cl-tbl tbody th,
+  html[data-theme="night"] #courseView .cv-md .cl-blk .cl-tbl tbody tr:hover,
+  html[data-theme="night"] #courseView .cv-md .cl-tbl tbody tr:hover{background:var(--s-raised)!important;color:var(--s-ink)!important;border-color:var(--s-line)!important}
+  /* ③ 警示/防雷/备注/带走区/合规说明：白底 → 内嵌深色面 */
+  html[data-theme="night"] #courseView .cv-md .cl-pit,
+  html[data-theme="night"] #courseView .cv-md .cl-compliance,
+  html[data-theme="night"] #courseView .cv-md .cl-remark,
+  html[data-theme="night"] #courseView .cv-md .cl-carryrow,
+  html[data-theme="night"] #courseView .v3-danger{background:var(--s-sunken)!important;color:var(--s-ink)!important;border-color:var(--s-line)!important}
+  /* ④ 深蓝字 → 亮蓝（加粗/小标题/材料签/框架表头）；蓝底白字徽章 .cl-blkh 保持继承浅字，不改 */
+  html[data-theme="night"] #courseView .cv-md p strong,
+  html[data-theme="night"] #courseView .cv-md p b,
+  html[data-theme="night"] #courseView .cv-md .cl-pit strong,
+  html[data-theme="night"] #courseView .cv-md .cl-pit b,
+  html[data-theme="night"] #courseView .cv-md .cl-inline-mat,
+  html[data-theme="night"] #courseView .v3-ch-b{color:#8FC0F5!important}
+  /* ⑤ 材料卡弹窗：白底 + 渐变白字头 → 深色面 */
+  html[data-theme="night"] .cl-mat,
+  html[data-theme="night"] .cl-mat-head,
+  html[data-theme="night"] .cl-mat-close{background:var(--s-surface)!important;color:var(--s-ink)!important;border-color:var(--s-line)!important}
+  /* ⑥ 课程列表：学习路径子卡/计划说明/续学条/板块标签 白底 → 内嵌深色面 */
+  html[data-theme="night"] #m-courses .cl-sub,
+  html[data-theme="night"] #m-courses .cl-sub.is-plan,
+  html[data-theme="night"] #m-courses .cl-resume,
+  html[data-theme="night"] #m-courses .cl-plan-note,
+  html[data-theme="night"] #pathGrid .cl-board .cl-btag,
+  html[data-theme="night"] #pathGrid .cl-board>.cl-bmeta span:nth-child(3){background:var(--s-sunken)!important;color:var(--s-ink-2)!important;border-color:var(--s-line)!important}
+  /* ⑦ 选项三态：此前只覆盖未选态，选中/对/错仍是白底深字，补齐 */
+  html[data-theme="night"] #m-courses .cv-opt.picked,
+  html[data-theme="night"] #m-courses .cl-opt.picked{background:#1C3550!important;color:#BBD8F7!important;border-color:#3A6FA8!important}
+  html[data-theme="night"] #m-courses .cv-opt.right,
+  html[data-theme="night"] #m-courses .cl-opt.right{background:#153A26!important;color:#7EE2A0!important;border-color:#2E6E48!important}
+  html[data-theme="night"] #m-courses .cv-opt.wrong,
+  html[data-theme="night"] #m-courses .cl-opt.wrong{background:#3A1C1C!important;color:#F2A0A0!important;border-color:#7A3535!important}
+
+  /* ════ v2.27.12 深底深字最后一组：品牌深蓝作纯文字统一提亮 ════
+     全平台对比度扫描后仅剩 #0B5CAD 文字落在深底（对比度 2.45）：Aa 悬浮按钮、
+     材料库侧栏引导数字、题库统计数/题型标签。品牌令牌不能全局改（按钮底色依赖），
+     此处只针对纯文字场景提亮为亮蓝，浅色零影响。 */
+  html[data-theme="night"] #rdToggle,
+  html[data-theme="night"] #introBar .intro-tx b,
+  html[data-theme="night"] .qb-count b,
+  html[data-theme="night"] .qtype{color:#8FC0F5!important}
+
+  /* ════ v2.27.5 材料卡关联练习「精简答题视图」════
+     移动端：底部升起弹窗；桌面端：独立全屏练习页。两端共用 #qfocus DOM 与答题器。 */
+  /* v2.27.13 修复「点击练题无反应」：原 z-index:calc(var(--z-modal,70)+N) 因 + 两侧无空格
+     被判无效 → auto，材料卡 expcard(z=61)/cl-mat(z=121) 盖住弹窗，看似点击无反应。
+     改用明确数值 200/201，高于所有材料卡层级，确保弹窗浮在最上。 */
+  .qfocus-mask{display:none;position:fixed;inset:0;z-index:200;
+    background:rgba(15,23,42,.52);opacity:0;transition:opacity .28s ease}
+  .qfocus-mask.qfocus-on{display:block}
+  .qfocus-mask.qfocus-in{opacity:1}
+  .qfocus{display:none;position:fixed;z-index:201;flex-direction:column;
+    background:var(--s-surface,#fff);color:var(--s-ink,#1E293B);
+    border:1px solid var(--s-line,#E2E8F0);box-shadow:0 -8px 40px rgba(15,23,42,.28)}
+  .qfocus.qfocus-on{display:flex}
+  .qfocus-grab{display:none;width:40px;height:4px;border-radius:4px;background:var(--s-line,#E2E8F0);margin:8px auto 2px}
+  .qfocus-close{position:absolute;top:12px;right:14px;width:40px;height:40px;border:1px solid var(--s-line,#E2E8F0);
+    background:var(--s-surface,#fff);color:var(--s-ink-2,#475569);border-radius:50%;font-size:22px;line-height:1;cursor:pointer;z-index:2}
+  .qfocus-close:focus-visible,.fq-opt:focus-visible,.qfocus button:focus-visible{outline:2px solid var(--s-brand,#0B5CAD);outline-offset:2px}
+  .qfocus-head{padding:14px 56px 12px 18px;border-bottom:1px solid var(--s-line,#E2E8F0)}
+  .qfocus-head h3{margin:0;font-size:var(--fs-4,17px);font-weight:700;color:var(--s-ink,#1E293B)}
+  .qfocus-sub{display:block;margin-top:3px;font-size:var(--fs-2,13px);color:var(--s-ink-2,#475569)}
+  .qfocus-body{flex:1;min-height:0;overflow-y:auto;padding:16px 18px 28px;-webkit-overflow-scrolling:touch}
+  .fq-nav{display:flex;align-items:center;justify-content:space-between;font-size:var(--fs-2,13px);color:var(--s-ink-2,#475569)}
+  .fq-nav b{color:var(--s-brand,#0B5CAD);font-size:var(--fs-3,15px)}
+  .fq-type{display:inline-block;padding:2px 10px;border-radius:var(--r-pill,999px);background:var(--s-sunken,#EDF3FB);color:var(--s-brand,#0B5CAD);font-weight:600}
+  .fq-meta{margin-top:8px;font-size:var(--fs-1,13px);color:var(--s-ink-3,#64748B);line-height:1.5}
+  .fq-stem{margin:14px 0 16px;font-size:var(--fs-3,15px);line-height:1.75;color:var(--s-ink,#1E293B);font-weight:600}
+  .fq-opts{display:flex;flex-direction:column;gap:10px}
+  .fq-opt{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid var(--s-line,#E2E8F0);
+    border-radius:var(--r-sm,10px);background:var(--s-sunken,#EDF3FB);cursor:pointer;line-height:1.6;font-size:var(--fs-2,13px);color:var(--s-ink,#1E293B)}
+  .fq-opt .mk{flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--s-surface,#fff);border:1px solid var(--s-line,#E2E8F0);
+    display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--s-ink-2,#475569)}
+  .fq-opt.sel{border-color:var(--s-brand,#0B5CAD);background:var(--s-accent-soft,#E7F0FC)}
+  .fq-opt.sel .mk{background:var(--s-brand,#0B5CAD);color:#fff;border-color:var(--s-brand,#0B5CAD)}
+  .fq-opt.right{border-color:#15803D;background:rgba(21,128,61,.1)}
+  .fq-opt.right .mk{background:#15803D;color:#fff;border-color:#15803D}
+  .fq-opt.wrong{border-color:#DC2626;background:rgba(220,38,38,.09)}
+  .fq-opt.wrong .mk{background:#DC2626;color:#fff;border-color:#DC2626}
+  .fq-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+  .fq-hint{font-size:var(--fs-2,13px);color:var(--s-ink-2,#475569)}
+  .fq-fb{margin-top:16px;padding:10px 14px;border-radius:var(--r-sm,10px);font-size:var(--fs-2,13px);font-weight:600}
+  .fq-fb.ok{background:rgba(21,128,61,.1);color:var(--s-ok,#15803D)}
+  .fq-fb.bad{background:rgba(220,38,38,.09);color:var(--s-danger,#DC2626)}
+  .fq-explain{margin-top:10px;padding:12px 14px;border-left:3px solid var(--s-accent,#2E7BD6);background:var(--s-raised,#E6EDF7);
+    border-radius:0 10px 10px 0;font-size:var(--fs-2,13px);line-height:1.75;color:var(--s-ink,#1E293B)}
+  .fq-actions{display:flex;gap:10px;margin-top:18px}
+  .fq-actions .btn{flex:1}
+  .fq-done{text-align:center;padding:28px 12px}
+  .fq-done-ic{width:60px;height:60px;border-radius:50%;background:rgba(21,128,61,.12);color:var(--s-ok,#15803D);
+    display:flex;align-items:center;justify-content:center;font-size:30px;margin:0 auto 14px}
+  .fq-done h4{margin:0 0 10px;font-size:var(--fs-4,17px);color:var(--s-ink,#1E293B)}
+  .fq-score{font-size:34px;font-weight:700;color:var(--s-brand,#0B5CAD)}
+  .fq-done p{font-size:var(--fs-2,13px);color:var(--s-ink-2,#475569);margin:8px 0 20px}
+  .fq-done-acts{display:flex;gap:10px;justify-content:center}
+  /* 移动端：底部升起弹窗 */
+  @media(max-width:860px){
+    .qfocus{left:0;right:0;bottom:0;max-height:88vh;max-height:88dvh;border-radius:18px 18px 0 0;
+      transform:translateY(100%);transition:transform .3s cubic-bezier(.22,.61,.36,1)}
+    .qfocus.qfocus-in{transform:translateY(0)}
+    .qfocus-grab{display:block}
+  }
+  /* 桌面端：独立全屏练习页（只显示题目，无筛选栏/子页切换） */
+  @media(min-width:861px){
+    .qfocus{inset:0;border:0;border-radius:0;box-shadow:none}
+    .qfocus-head{padding-left:max(18px,calc((100vw - 720px)/2));padding-right:max(56px,calc((100vw - 720px)/2))}
+    .qfocus-body{padding-left:max(18px,calc((100vw - 720px)/2));padding-right:max(18px,calc((100vw - 720px)/2))}
+    .qfocus-close{right:max(16px,calc((100vw - 720px)/2 - 44px))}
+  }
+  html[data-theme="night"] .qfocus,
+  html[data-theme="night"] .qfocus-close{background:#182127}
+  html[data-theme="night"] .fq-opt{background:#202C33}
+  html[data-theme="night"] .fq-opt.sel{background:#1C2B31}
+  html[data-theme="night"] .fq-explain{background:#202C33}
+
   /* 修复3排版补丁：四个 Tab 强制单行（缩小内边距/字号），角标移入 tab 内，避免换行错位压到上一行 */
   #examTabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}
   #examTabs::-webkit-scrollbar{display:none}
@@ -319,7 +619,7 @@ if ('serviceWorker' in navigator) {
         <span>功能实验区</span><span class="tag plan">实验中</span>
       </div>
     </nav>
-    <div class="side-foot">版本 v2.26.99<br>© 供水公司培训中心</div>
+    <div class="side-foot">版本 v2.26.102<br>© 供水公司培训中心</div>
   </aside>
 
   <!-- 主区 -->
@@ -331,7 +631,7 @@ if ('serviceWorker' in navigator) {
         <div class="msub" id="topSub">供水材料的图鉴与认知 · 点卡片看大图与完整说明</div>
       </div>
       <div class="spacer"></div>
-      <span class="ver-chip" id="verChip">v2.26.99</span>
+      <span class="ver-chip" id="verChip">v2.26.102</span>
       <span class="pill ok" id="stagePill" role="status" data-state="ok">阶段一 · 已上线</span>
     </div>
     <div class="content" id="mainContent" tabindex="-1">
@@ -705,7 +1005,7 @@ if ('serviceWorker' in navigator) {
   </main>
 </div>
 
-<!-- v2.26.99 阅读设置：字号三档 + 深色模式（修复6/15） -->
+<!-- v2.26.102 阅读设置：字号三档 + 深色模式（修复6/15） -->
 <div id="rdTools">
   <div id="rdPanel" role="group" aria-label="阅读设置">
     <div class="rd-h">阅读设置</div>
@@ -743,12 +1043,12 @@ if ('serviceWorker' in navigator) {
 
 <!-- V28_GESTURE_END -->
 
-  <script src="static/curriculum.2f55849e37.js"></script>
+  <script src="static/curriculum.9ac0696853.js"></script>
   <script src="static/materials.4cf35c7c94.js"></script>
   <script src="static/slang-data.js"></script>
   <script src="static/term-data.js"></script>
   <script src="static/kb-search.0db6589cae.js"></script>
-  <!-- v2.26.99 阅读设置控件绑定（字号三档 + 深色模式） -->
+  <!-- v2.26.102 阅读设置控件绑定（字号三档 + 深色模式） -->
   <script>
   (function(){
     var root=document.documentElement,
@@ -778,7 +1078,26 @@ if ('serviceWorker' in navigator) {
       if(night) root.setAttribute('data-theme','night'); else root.removeAttribute('data-theme');
       try{localStorage.setItem('rd_theme',night?'night':'day');}catch(e){}
       reflect();
+      /* v2.27.6 全平台深色统一：切换主题时同步到所有工具页 iframe */
+      syncThemeToFrames(night?'night':'day');
     });
+    /* v2.27.6：主题同步给工具页 iframe（localStorage 同源共享为主，postMessage 为双保险） */
+    function syncThemeToFrames(val){
+      try{
+        Array.prototype.forEach.call(document.querySelectorAll('iframe'),function(f){
+          if(f.contentWindow) f.contentWindow.postMessage({type:'rd_theme_sync',value:val},'*');
+        });
+      }catch(e){}
+    }
+    /* 工具页 iframe 加载完成后立即补发当前主题，避免缓存池预热时不同步 */
+    document.addEventListener('load',function(e){
+      if(e.target&&e.target.tagName==='IFRAME'){
+        var v=root.getAttribute('data-theme')==='night'?'night':'day';
+        try{e.target.contentWindow.postMessage({type:'rd_theme_sync',value:v},'*');}catch(err){}
+      }
+    },true);
+    syncThemeToFrames(root.getAttribute('data-theme')==='night'?'night':'day');
+
     /* 点击面板外收起 */
     document.addEventListener('click',function(e){
       if(!panel||!panel.classList.contains('open')) return;
@@ -787,8 +1106,8 @@ if ('serviceWorker' in navigator) {
     });
   })();
   </script>
-  <script src="static/app.b69cb46338.js"></script>
+  <script src="static/app.c52e514de8.js"></script>
   <!-- 练习题全库引擎：接管顺序练习/模拟考试/错题本/成绩看板（独立模块，避免改 app.js 闭包） -->
-  <script src="static/question-bank.073ad7ffc8.js"></script>
+  <script src="static/question-bank.e8bd5a2210.js"></script>
 </body>
 </html>

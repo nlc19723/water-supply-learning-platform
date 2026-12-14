@@ -7,6 +7,25 @@
 <!-- F-03 CSP 纵深防御：工具页无外部资源，保留内联脚本兼容 -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <title>口径计算器 · 供水行业专用</title>
+<script>
+/* v2.27.6 全平台深色统一：以主平台 rd_theme 为唯一真相源（同源 localStorage 共享） */
+(function(){
+  function apply(t){
+    document.documentElement.setAttribute('data-theme', t==='night'?'night':'day');
+  }
+  var t; try{ t=localStorage.getItem('rd_theme'); }catch(e){}
+  if(!t){ /* 首次访问无偏好：跟随系统 */
+    try{ t=window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches?'night':'day'; }catch(e){ t='day'; }
+  }
+  apply(t);
+  window.addEventListener('message',function(e){
+    if(e&&e.data&&e.data.type==='rd_theme_sync') apply(e.data.value);
+  });
+  window.addEventListener('storage',function(e){
+    if(e&&e.key==='rd_theme') apply(e.newValue||'day');
+  });
+})();
+</script>
 <style>
 /* ================================================================
    口径计算器 · 视觉系统 v2
@@ -433,6 +452,22 @@ table.tbl td.cur{background:var(--blue-050);font-weight:700;color:var(--blue)}
 @media (max-width: 768px){
   input,textarea,select{font-size:16px!important}
 }
+  /* ════ v2.27.6 全平台深色统一 · data-theme 令牌覆盖 ════ */
+  html[data-theme="night"]{
+    --paper:#0F1623;--surface:#16202F;--raised:#1E2A3B;--sunken:#121B29;
+    --ink:#E6EDF6;--ink-2:#B4C1D2;--ink-3:#8695AA;--line:#263349;--hair:#1F2A3B;
+    --accent:#5A9BEE;--accent-soft:#16304F;
+    --blue-100:#1E3B5C;--blue-200:#2A5480;
+    --gold:#F0C987;--gold-lt:#F0C987;--gold-bg:#2A2216;--gold-line:#4A3B22;
+    --ok:#4ADE80;--ok-bg:#153A26;--warn:#F0C987;--err:#FCA5A5;--err-bg:#33201F;
+    color-scheme:dark}
+  /* calc 特有：结果卡深蓝头部在深色下保持品牌色，补浅色硬编码场景 */
+  html[data-theme="night"] .section-title{color:var(--ink)}
+  html[data-theme="night"] .term-body,
+  html[data-theme="night"] .mat-card,
+  html[data-theme="night"] .btn-copy{background:var(--surface)!important;border-color:var(--line)!important;color:var(--ink)!important}
+  html[data-theme="night"] table.tbl th{background:var(--raised)!important;color:var(--ink-2)!important}
+  html[data-theme="night"] #toast.toast{background:var(--raised)!important;color:var(--ink)!important}
 </style>
 </head>
 <body>

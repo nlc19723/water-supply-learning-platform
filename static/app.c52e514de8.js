@@ -1522,16 +1522,54 @@ function openExpand(d,card){
   document.getElementById("expSub").textContent=_crumb;
   document.getElementById("expFig").innerHTML=expContent(d);
   document.getElementById("expBody").innerHTML=detailHtml(d,false);
-  /* B4 · P1-12 双向关联：从材料直达相关练习（题目由平台壳从同一 DATA 派生） */
+  /* v2.27.3 · 材料卡「关联学习」区：相关课程 + 相关练习 + 相关材料，全部复用平台现有按钮风格 */
   (function(){
-    const eb=document.getElementById("expBody");
-    const rel=window.MAT_QUIZ_REF?window.MAT_QUIZ_REF(d.name):-1;
-    if(rel<0||!eb) return;
-    const a=document.createElement("button");
-    a.className="morebtn quiz-link"; a.type="button";
-    a.textContent="✎ 练一练相关题";
-    a.addEventListener("click",()=>{ if(window.MAT_GO_QUIZ) window.MAT_GO_QUIZ(rel); });
-    eb.appendChild(a);
+    const eb=document.getElementById("expBody"); if(!eb) return;
+    const L=(window.MAT_LINKS&&window.MAT_LINKS[d.name])||{courses:[],quizzes:[],related:[],inheritFrom:""};
+    const CUR=(window.CURRICULUM&&window.CURRICULUM.courses)||[];
+    const cById={};CUR.forEach(function(c){cById[c.id]=c;});
+    const hasC=L.courses&&L.courses.length, hasQ=L.quizzes&&L.quizzes.length, hasR=L.related&&L.related.length;
+    if(!hasC&&!hasQ&&!hasR) return;
+    const wrap=document.createElement("div");
+    wrap.className="mate-links";
+    let h='<div class="ml-head"><span class="ml-ic">◎</span><b>关联学习</b>';
+    if(L.inheritFrom) h+='<span class="ml-inherit">同族参考 · 源自 '+L.inheritFrom+'</span>';
+    h+='</div>';
+    // 相关课程
+    if(hasC){
+      h+='<div class="ml-group"><div class="ml-label">相关课程 <span class="ml-n">'+L.courses.length+'</span></div><div class="ml-chips">';
+      L.courses.slice(0,8).forEach(function(cid){
+        const c=cById[cid];if(!c)return;
+        h+='<button type="button" class="ml-chip ml-course" data-cid="'+cid+'" title="'+c.topic.replace(/"/g,"&quot;")+'">'+
+           '<span class="ml-cid">'+c.sub+'</span>'+c.topic.replace(/</g,"&lt;")+'</button>';
+      });
+      h+='</div></div>';
+    }
+    // 相关练习（题题来自上述课程，L1点名/L2同族）
+    if(hasQ){
+      const ids=L.quizzes.map(function(x){return x.id;});
+      const named=L.quizzes.filter(function(x){return x.level==="点名";}).length;
+      h+='<div class="ml-group"><div class="ml-label">相关练习 <span class="ml-n">'+L.quizzes.length+' 题</span>'+
+         '<span class="ml-reason">'+(named?named+' 题点名本材料':'同族课程题')+'</span></div>'+
+         '<button type="button" class="morebtn quiz-link ml-quiz" data-ids="'+ids.join(",")+'">✎ 练这 '+L.quizzes.length+' 道相关题</button></div>';
+    }
+    // 相关材料（共现）
+    if(hasR){
+      h+='<div class="ml-group"><div class="ml-label">常一起出现</div><div class="ml-chips">';
+      L.related.slice(0,6).forEach(function(nm){
+        h+='<button type="button" class="ml-chip ml-mat" data-mat="'+nm.replace(/"/g,"&quot;")+'">'+nm.replace(/</g,"&lt;")+'</button>';
+      });
+      h+='</div></div>';
+    }
+    wrap.innerHTML=h;
+    eb.appendChild(wrap);
+    // 事件委托：课程 / 练习 / 相关材料
+    wrap.addEventListener("click",function(e){
+      const cb=e.target.closest(".ml-course"),qb=e.target.closest(".ml-quiz"),mb=e.target.closest(".ml-mat");
+      if(cb){ if(window.MAT_GO_COURSE) window.MAT_GO_COURSE(cb.getAttribute("data-cid"),d.name); }
+      else if(qb){ const ids=qb.getAttribute("data-ids").split(",").filter(Boolean); if(window.MAT_GO_QUIZ) window.MAT_GO_QUIZ(ids,d.name); }
+      else if(mb){ if(window.IG_jump) window.IG_jump(mb.getAttribute("data-mat"),mb); }
+    });
   })();
   expCard.classList.toggle("noimg", !shotFile(d.img));
   // B3 · P1-05：默认落点统一为「有图→实物图面 / 无图→说明面」，与设备无关，
@@ -2080,6 +2118,9 @@ function _ensureNavSentinel(){
 }
 function go(mod,opts){
   opts=opts||{};
+  /* v2.27.4：离开课程板块时清除材料卡来源标记，防止深链再次进入同一门课时返回误判。
+     从材料卡进入时走的是 go("courses")，不会被这里清除。 */
+  if(mod!=="courses") window.MAT_COURSE_ORIGIN=null;
   /* 合版说明：考核练习并入课程体系，exam 作为 courses 的别名。
      - 旧深链 #exam、材料卡「找练习」跳转、b4-state 里的 mod:"exam" 都落到本板块。
      - 通过 sub 指定进入哪个子页（lib=课程分类库 / practice=练习题全库）。 */
@@ -2120,6 +2161,10 @@ function go(mod,opts){
     /* v2.26.67：不再压哨兵，历史栈保持单条 */
   }
   syncNav();
+  /* v2.27.3：从材料卡关联跳转出去后返回材料库，自动重开来源材料卡（同一面/原滚动位置） */
+  if(mod==="materials"&&window.MAT_RETURN&&window.MAT_RETURN.name){
+    requestAnimationFrame(function(){ setTimeout(function(){ if(window.MAT_RETURN_OPEN) window.MAT_RETURN_OPEN(); },30); });
+  }
 }
 window.addEventListener("popstate",()=>{
   /* v2.26.67：系统级侧滑/返回键触发后退时弹回当前视图。
@@ -3352,7 +3397,7 @@ if(window.ResizeObserver){
         "</div></div>"+
       "</div>"+asideHtml(ss,c,st,s)+"</div>";
     cv.innerHTML=html;
-    var back=function(){justCompleted=false;showCourses(curSub);};
+    var back=function(){justCompleted=false;if(matBackToOrigin())return;showCourses(curSub);};
     var jump=function(id){justCompleted=false;curStep=id;hash(curCourse,curStep);renderCv();scrollTop();};
     cv.querySelectorAll(".cv-sitem[data-s]").forEach(function(el){
       el.addEventListener("click",function(){jump(el.dataset.s);});});
@@ -3363,7 +3408,7 @@ if(window.ResizeObserver){
         ex=cv.querySelector("#cvExit");
     if(b2) b2.addEventListener("click",back);
     if(bl) bl.addEventListener("click",back);
-    if(ex) ex.addEventListener("click",function(){justCompleted=false;showBoards();});
+    if(ex) ex.addEventListener("click",function(){justCompleted=false;if(matBackToOrigin())return;showBoards();});
     /* B1-C2：再学一遍 = 真重学。清空该课 done/answers/completed 与临时答案、退出步骤，
        再跳回第 1 步，避免跳回 s1 却仍显示 100% 已完成。 */
     if(rp) rp.addEventListener("click",function(){
@@ -3469,9 +3514,20 @@ if(window.ResizeObserver){
     applyFocus();   /* v2.8.17：DOM 重建后重新应用专注模式（含三端差异） */
   }
 
+  /* v2.27.4：课程「返回」原路返回判定——若本门课由材料卡关联区进入，
+     则回材料库并重开来源卡；否则按原逻辑回课程列表。命中后清标记，避免下次普通进入仍误判。 */
+  function matBackToOrigin(){
+    var o=window.MAT_COURSE_ORIGIN;
+    if(o&&o.cid===curCourse&&o.name){
+      window.MAT_COURSE_ORIGIN=null;
+      if(window.go) window.go("materials");
+      return true;
+    }
+    return false;
+  }
   function bindCv(ss,idx,cur,st){
     var b2=cv.querySelector("#cvBack");
-    if(b2){var f=function(){ackSegStep();showCourses(curCourse?subById[courseById[curCourse].sub].id:"");};
+    if(b2){var f=function(){ackSegStep();if(matBackToOrigin())return;showCourses(curCourse?subById[courseById[curCourse].sub].id:"");};
       b2.addEventListener("click",f);
       b2.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();f();}});}
     cv.querySelectorAll(".cv-sitem").forEach(function(el){
@@ -3483,7 +3539,7 @@ if(window.ResizeObserver){
       el.addEventListener("click",function(){ackSegStep();guardRest=null;curStep=el.dataset.goto;hash(curCourse,curStep);renderCv();scrollTop();});});
     /* P2-08：学习态轻量退出入口 */
     var ex=cv.querySelector("#cvExit");
-    if(ex) ex.addEventListener("click",function(){ackSegStep();guardRest=null;justCompleted=false;showBoards();});
+    if(ex) ex.addEventListener("click",function(){ackSegStep();guardRest=null;justCompleted=false;if(matBackToOrigin())return;showBoards();});
     cv.querySelectorAll(".cl-chip[data-m], .cl-inline-mat[data-m]").forEach(function(b){
       b.addEventListener("click",function(){openMat(b.dataset.m,b);});});
     cv.querySelectorAll(".cl-opt").forEach(function(b){
@@ -3669,16 +3725,134 @@ function buildQuiz(){
   });
 }
 const QUIZ=buildQuiz();
-/* B4 · P1-12 双向关联：材料 -> 题目 */
-window.MAT_QUIZ_REF=name=>QUIZ.findIndex(q=>q.ref===name);
+/* ============================================================================
+ * v2.27.3 · 材料卡「关联学习」运行时索引（材料 ↔ 课程 ↔ 题目）
+ * 原则：不改任何数据源，运行时从 CURRICULUM / QUESTION_BANK / DATA 派生。
+ * 关联键：课程 anchors[].ref（人工维护、权威）；题目靠 L1点名/L2同族分级。
+ * 以后加课只要配好 anchors，这里自动生效，前端零改动。
+ * ========================================================================== */
+window.MAT_LINKS=(function(){
+  var CUR=(window.CURRICULUM&&window.CURRICULUM.courses)||[];
+  var QB=window.QUESTION_BANK||[];
+  var MATS=(typeof DATA!=="undefined")?DATA:[];
+  if(!CUR.length||!MATS.length) return {};
+  function norm(s){return String(s==null?"":s).replace(/\s+/g,"").replace(/（/g,"(").replace(/）/g,")");}
+  function variants(name){
+    var v={},n=norm(name);v[n]=1;
+    var nb=n.replace(/\([^)]*\)/g,""); if(nb.length>=2)v[nb]=1;
+    var m=n.match(/\(([^)]*)\)/); if(m&&m[1].length>=2)v[m[1]]=1;
+    String(n).split(/[\/／]/).forEach(function(seg){if(seg.length>=2)v[seg]=1;});
+    return Object.keys(v).filter(function(x){return x.length>=2;});
+  }
+  var FITTINGS=['三通','弯头','直接','大小头','异径','活接','堵头','法兰','盲板','过滤器','止回阀','蝶阀','减压阀','排气阀','水表','闸阀','球阀','伸缩','井盖','螺栓','生料带','鞍型','分水鞍'];
+  var BRANDS=['PE','PPR','沟槽','衬塑','球墨','钢','螺纹','黄铜','复合','不锈钢'];
+  function l1(name,t){var vs=variants(name);for(var i=0;i<vs.length;i++)if(t.indexOf(vs[i])>=0)return true;return false;}
+  function l2(name,t){
+    var n=norm(name),brand="";for(var i=0;i<BRANDS.length;i++)if(n.indexOf(BRANDS[i])===0){brand=BRANDS[i];break;}
+    if(!brand||t.indexOf(brand)<0)return false;
+    var cores=FITTINGS.filter(function(f){return n.indexOf(f)>=0;});
+    for(var j=0;j<cores.length;j++)if(t.indexOf(cores[j])>=0)return true;
+    return false;
+  }
+  function qtext(q){
+    var o=(q.options&&typeof q.options==="object")?Object.keys(q.options).map(function(k){return q.options[k];}):(q.options||[]);
+    return norm([q.stem||"",o.join(" "),q.explain||"",q.topic||"",(q.tags||[]).join(" ")].join(" "));
+  }
+  var qByCourse={},qText={};
+  QB.forEach(function(q){(qByCourse[q.courseId]=qByCourse[q.courseId]||[]).push(q);qText[q.id]=qtext(q);});
+  var cById={};CUR.forEach(function(c){cById[c.id]=c;});
+  var byName={};MATS.forEach(function(d){byName[d.name]=d;});
+  var links={};
+  MATS.forEach(function(d){
+    var name=d.name,vs=variants(name),cids=[];
+    CUR.forEach(function(c){
+      var refs={};(c.anchors||[]).forEach(function(a){if(a&&a.ref)refs[norm(a.ref)]=1;});
+      for(var i=0;i<vs.length;i++)if(refs[vs[i]]){cids.push(c.id);break;}
+    });
+    var l1ids={},l2ids={};
+    cids.forEach(function(cid){
+      (qByCourse[cid]||[]).forEach(function(q){
+        var t=qText[q.id]||"";
+        if(l1(name,t))l1ids[q.id]=1;
+        else if(l2(name,t))l2ids[q.id]=1;
+      });
+    });
+    // 题目按课程顺序排列（保持"顺序练习按课程顺序"既有约定），L1 优先，上限 8
+    var rank={};cids.forEach(function(cid,i){rank[cid]=i;});
+    var idList=Object.keys(l1ids).concat(Object.keys(l2ids));
+    idList.sort(function(a,b){
+      var qa=QB.find(function(q){return q.id===a;}),qb=QB.find(function(q){return q.id===b;});
+      var la=l1ids[a]?0:1,lb=l1ids[b]?0:1;
+      if(la!==lb)return la-lb;
+      return (rank[qa&&qa.courseId]||99)-(rank[qb&&qb.courseId]||99);
+    });
+    var quizzes=idList.slice(0,8).map(function(id){return {id:id,level:l1ids[id]?"点名":"同族"};});
+    // 相关材料：从关联课程的 anchors 里取同课的其它材料（共现），按共现次数排序，取 6
+    var co={};
+    cids.forEach(function(cid){var c=cById[cid];if(!c)return;
+      (c.anchors||[]).forEach(function(a){
+        var ref=norm(a&&a.ref);if(!ref||vs.indexOf(ref)>=0)return;
+        var other=Object.keys(byName).find(function(nm){return variants(nm).indexOf(ref)>=0;});
+        if(other&&other!==name)co[other]=(co[other]||0)+1;
+      });
+    });
+    var related=Object.keys(co).sort(function(a,b){return co[b]-co[a];}).slice(0,6);
+    links[name]={courses:cids,quizzes:quizzes,related:related,inheritFrom:""};
+  });
+  /* 同族兜底：5个细分材料课程里只有通称、无精确锚点。
+     继承同族兄弟（同前缀）中关联最丰富的那个，标注来源，避免空白体验。 */
+  var FAM_FALLBACK={'PE内丝弯头':'PE弯头','PE外丝弯头':'PE弯头',
+    'PPR异径管（大小头）':'PPR弯头','PPR直接':'PPR弯头','三盘三通':'承插三通'};
+  Object.keys(FAM_FALLBACK).forEach(function(name){
+    var src=FAM_FALLBACK[name],s=links[src];
+    if(!links[name]||!s)return;
+    if(!links[name].courses.length&&!links[name].quizzes.length){
+      links[name].courses=s.courses.slice();
+      links[name].quizzes=s.quizzes.slice();
+      links[name].related=s.related.slice();
+      links[name].inheritFrom=src;   /* UI 标注「同族参考：源自 XX」 */
+    }
+  });
+  return links;
+})();
+/* B4 · P1-12 双向关联：材料 -> 题目（返回题目 ID 数组，兼容旧调用） */
+window.MAT_QUIZ_REF=name=>{
+  var l=window.MAT_LINKS[name];
+  return (l&&l.quizzes&&l.quizzes.length)?l.quizzes.map(function(x){return x.id;}):[];
+};
+/* v2.27.3 · 材料卡关联跳转：记住来源材料，跳课程/练习后返回能重开同一张卡 */
+window.MAT_RETURN={name:"",face:""};   /* 由关联区跳转时写入 */
+window.MAT_GO_COURSE=function(cid,fromMat){
+  if(!cid)return;
+  window.MAT_RETURN={name:fromMat||"",face:(document.getElementById("expcard")||{}).classList&&document.getElementById("expcard").classList.contains("flipped")?"desc":"fig"};
+  /* v2.27.4：标记本门课由材料卡关联区进入，课程返回按钮据此原路返回材料卡 */
+  window.MAT_COURSE_ORIGIN={cid:cid,name:fromMat||""};
+  go("courses",{course:cid});
+};
+/* 返回材料库后重开来源材料卡（在 go('materials') 渲染完成后由路由调用） */
+window.MAT_RETURN_OPEN=function(){
+  var ret=window.MAT_RETURN||{},nm=ret.name,face=ret.face;
+  window.MAT_COURSE_ORIGIN=null;   /* v2.27.4：已回到材料库，清除课程来源标记 */
+  if(!nm)return;
+  window.MAT_RETURN={name:"",face:""};
+  try{
+    if(window.MAT_RENDER) window.MAT_RENDER();
+    var card=document.querySelector('[data-name="'+nm.replace(/"/g,'\\"')+'"]')||document.body;
+    if(typeof window.IG_jump==="function") window.IG_jump(nm,card);
+    /* 恢复到离开时的那一面（说明面/实物图面） */
+    if(face==="desc"){ var ec=document.getElementById("expcard"); if(ec&&!ec.classList.contains("flipped")&&typeof expFlip==="function") expFlip(true); }
+  }catch(e){}
+};
 /* 【M4 加载顺序契约】此旧 QUIZ 兜底实现（含本函数与 MAT_GO_QUIZ）在 app.js 内定义；
    正常由后置加载的 question-bank 引擎在 init() 中覆写本函数、克隆替换 examTabs 接管四个面板。
    若题库引擎加载失败，此处保证基础练习可用。故 app.js 必须先于 question-bank.js 加载，顺序不可调换。 */
-window.MAT_GO_QUIZ=i=>{
+window.MAT_GO_QUIZ=function(i,fromMat){
+  window.MAT_RETURN={name:fromMat||"",face:(document.getElementById("expcard")||{}).classList&&document.getElementById("expcard").classList.contains("flipped")?"desc":"fig"};
   go("exam");
   document.querySelectorAll("#examTabs .tab").forEach(t=>t.classList.toggle("active",t.dataset.tab==="quiz"));
   document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("show",p.id==="p-quiz"));
-  qi=Math.max(0,Math.min(i,QUIZ.length-1)); score=0; renderQuiz();
+  var idx=Array.isArray(i)?0:i;             /* 兜底实现只取首题；数组由 question-bank 引擎完整处理 */
+  qi=Math.max(0,Math.min(idx,QUIZ.length-1)); score=0; renderQuiz();
   const q=document.getElementById("p-quiz"); if(q) q.scrollIntoView({behavior:"smooth",block:"start"});
 };
 function quizToMaterial(name){
